@@ -17,7 +17,7 @@ Orden de la jornada:
 
 ## Antes de empezar (esta mañana, 30 minutos)
 
-- [ ] **Tu Codespace/entorno** al día: `git pull origin develop` (debes estar en `f7bb7a0` o posterior) y `bash .devcontainer/verificar.sh` (cinco `[OK   ]` y «Fallos: 0»).
+- [ ] **Tu Codespace/entorno** al día: `git pull origin develop` (debes estar en `3c46cd4` o posterior) y `bash .devcontainer/verificar.sh` (cinco `[OK   ]` y «Fallos: 0»).
 - [ ] **Modelo y datos de la muestra:** `cd 04-Proyecto-Base`, `python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline` (unos 30 s) y `ls models/modelo_mlflow models/metadatos.json`.
 - [ ] **El laboratorio A necesita los datos completos para la «v2 de verdad»:** `python -m ia_mlops.dataset descargar` y `python -m ia_mlops.pipeline --fuente completo` tardó **437 s** en el ensayo (≈7 min). Déjalo para **después** de L1 y L2 (esos usan la muestra) o lánzalo en una segunda terminal mientras hablas. **Cuidado:** tras `--fuente completo`, volver a `--fuente muestra` falla con R03 si no borras antes `data/processed/curso.db` (guía del laboratorio, apartado 4.6).
 - [ ] **El registro de MLflow sin alias `champion`** (es el estado de partida del laboratorio A): comprueba con `python -m ia_mlops.alias_modelo mostrar` («Alias: ninguno»).
@@ -44,7 +44,7 @@ Orden de la jornada:
 
 **Lo que cambió** (cuéntalo con un dibujo en la pizarra): antes la imagen **copiaba tu carpeta**; ahora, por defecto, **clona el repositorio en el commit exacto** (`FUENTE=git`, `REF=${GITHUB_SHA}` en Actions) dentro de una etapa que se **descarta** (no queda `git` ni el clon en la imagen final). El **modelo** entra **aparte** (`--build-context modelo=...`) porque la API **no entrena**: lleva el que validó la puerta de calidad. El token de un fork privado va como **secreto de BuildKit**, nunca como `ARG` ni `ENV`. En desarrollo (Codespace/compose) se usa `FUENTE=contexto`.
 
-**Ya está ensayado:** el workflow **«Validar API e interfaz en dos contenedores»** pasó en verde sobre `f7bb7a0` (27/11/2026, run 46003093657) con las imágenes **construidas por clon del commit**, el secreto de BuildKit y los dos compose con `FUENTE=git`. **Sin ensayar todavía:** el resto de workflows que cambiaron la línea del build (`puntuar-lote`, `nueva-version`, `desplegar-gcp`, los del agente y `ci.yml`).
+**Ya está ensayado:** el workflow **«Validar API e interfaz en dos contenedores»** pasó en verde sobre `3c46cd4` (27/11/2026, run 46003093657) con las imágenes **construidas por clon del commit**, el secreto de BuildKit y los dos compose con `FUENTE=git`. **Sin ensayar todavía:** el resto de workflows que cambiaron la línea del build (`puntuar-lote`, `nueva-version`, `desplegar-gcp`, los del agente y `ci.yml`).
 
 ### 1A.1 · La imagen en tu Codespace (modo desarrollo)
 - **Di:** «Una imagen es una receta congelada: código + dependencias + modelo. Aquí construimos desde nuestra carpeta; en Actions se construirá desde el commit».
@@ -62,7 +62,7 @@ Orden de la jornada:
 
 ### 1A.3 · Lo mismo en Actions, con el commit exacto
 - **Haz:** el workflow vive en `develop` (no en `main`, que es la rama por defecto de un *fork*), así que **el botón «Run workflow» no aparece**. Se dispara con un `push` a `develop` que toque `04-Proyecto-Base/deploy/docker/**` o el propio workflow. En tu fork, desde la raíz del repositorio: `echo "# ensayo" >> .github/workflows/validar-dos-contenedores.yml`, `git add .github/workflows/validar-dos-contenedores.yml`, `git commit -m "Ensayo: validar API e interfaz en dos contenedores"` y `git push origin develop`. Mientras corre, abre el YAML: señala `--build-arg REF="${GITHUB_SHA}"`, `--build-context modelo=models`, `--secret id=git_token,env=GIT_TOKEN` y, en el paso de compose, `FUENTE: git`.
-- **Debes ver:** todos los pasos en verde (en el repositorio del profesor lo fue en `f7bb7a0`). El *Job Summary* resume lo comprobado.
+- **Debes ver:** todos los pasos en verde (en el repositorio del profesor lo fue en `3c46cd4`). El *Job Summary* resume lo comprobado.
 - **Di (la lección):** «La imagen que se prueba es **el commit**, no “lo que tengo en mi carpeta”: reproducible y auditable».
 - **Si falla:** lee el paso que falló; sospecha primero de la **red** (el clon) o de que `models/` no se generó en el job. Anótalo en el registro de incidencias.
 
