@@ -1,6 +1,6 @@
 # Rúbrica de la tarea S5 · entrega final (100 puntos)
 
-Es la rúbrica de la entrega final de tu caso: los mismos tres criterios y pesos que S1, S2 y S3 y que [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md). Esa hoja dice que **el peso de cada avance en la nota final y la rúbrica de la entrega final están por definir**: todo lo de aquí es una **propuesta** hasta que el instructor la confirme (plazo de entrega: **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)**). La parte de la nube se evalúa igual **con o sin** ella: no usarla no resta; fingir que se hizo algo, sí.
+Es la rúbrica de la entrega final de tu caso: los mismos tres criterios y pesos que S1, S2 y S3 y que [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md). Los pesos (20/40/40) son los vigentes; el peso de cada avance en la nota final está por definir (plazo de entrega: **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18**). La parte de la nube se evalúa igual **con o sin** ella: no usarla no resta; fingir que se hizo algo, sí.
 
 | Criterio | Peso | Qué se observa |
 |---|---|---|
@@ -8,7 +8,7 @@ Es la rúbrica de la entrega final de tu caso: los mismos tres criterios y pesos
 | **Técnica** | 40 | Pipeline y pruebas en verde (`duration` fuera, con su prueba); **una nueva versión con puerta de calidad** escrita antes del resultado, que decide con una ficha de referencia; **aprobación humana** y PR; **rollback** sin borrar nada y comprobado; **comprobación de deriva o de monitoreo** con umbral y alerta; permisos mínimos; ningún secreto; nada vivo en la nube. |
 | **Análisis y decisión** | 40 | Una decisión (aceptada o rechazada) **explicada con cifras**: métrica, tolerancia, cambio observado y alternativas; qué significa la deriva en tu caso y por qué el rendimiento se mide tarde; limitaciones y costes; **lo que no se hizo, con el error exacto**; ayuda recibida (incluida IA) citada. |
 
-## Qué se observa en cada parte (propuesta)
+## Qué se observa en cada parte
 
 | | Lo mínimo para «Logrado» | Lo que lleva a «Sobresaliente» |
 |---|---|---|
@@ -42,17 +42,17 @@ Elige los que correspondan a tu caso y explica qué harías:
 - Lo que **no** pudiste hacer y el error exacto.
 
 ## Descuentos y alertas
-Topes **propuestos** para esta entrega, en línea con los de [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md) y [S3](../../S3-Despliegue-y-Redes-Neuronales/tarea/rubrica.md):
+Topes para esta entrega, en línea con los de [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md) y [S3](../../S3-Despliegue-y-Redes-Neuronales/tarea/rubrica.md):
 - **Una credencial o un token en el repositorio** (también en un workflow, en su registro o en capturas): la técnica no supera 25.
 - **`duration`, o cualquier variable que no se conozca antes de llamar, entra en el modelo**: la técnica no supera 15, aunque mejore la métrica.
 - **Un workflow que nunca se ejecutó, o que solo se demuestra con capturas** sin enlace a las ejecuciones: la reproducibilidad no supera 8.
 - **Sin cita de la fuente del dato**: la reproducibilidad no supera 15.
 - **Presentar como hecho lo que no se hizo** (un rojo que no existe, una aprobación que nadie dio, un rollback que no se ensayó, una ejecución que no está) **u ocultar un fallo**: el análisis no supera 20. **Declarar con el error exacto lo no ejecutado no resta.**
-- **El verde o la decisión se consiguieron cambiando la puerta o la prueba después de ver el resultado**, sin decirlo: la técnica no supera 25 (propuesta).
+- **El verde o la decisión se consiguieron cambiando la puerta o la prueba después de ver el resultado**, sin decirlo: la técnica no supera 25.
 - **No se dice que la partición aleatoria es optimista** al comparar con la evaluación por orden de filas: el análisis no supera 25.
-- **Recursos de la nube sin borrar** o con facturación y **sin presupuesto previo**: el análisis no supera 25 (propuesta). No se aplica si no se creó nada.
-- **Datos de clientes en los registros** o en la evidencia: la técnica no supera 25 (propuesta).
-- **No citar la ayuda recibida** (incluida la de IA): la reproducibilidad no supera 15 (propuesta).
+- **Recursos de la nube sin borrar** o con facturación y **sin presupuesto previo**: el análisis no supera 25. No se aplica si no se creó nada.
+- **Datos de clientes en los registros** o en la evidencia: la técnica no supera 25.
+- **No citar la ayuda recibida** (incluida la de IA): la reproducibilidad no supera 15.
 
 ## Lo que no se evalúa
 - Que tu métrica sea alta. No hay modelo de referencia: una decisión de «rechazada» bien argumentada vale tanto como una de «aceptada».

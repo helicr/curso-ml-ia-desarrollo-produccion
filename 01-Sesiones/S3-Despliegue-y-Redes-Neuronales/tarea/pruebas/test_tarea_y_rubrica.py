@@ -63,10 +63,10 @@ def test_la_entrega_es_el_miercoles_de_s4_a_las_10_hora_de_peru():
     assert 'mié 25 nov, 10:00' in leer(ALUMNO / 'tu-caso-bank-marketing.md')
 
 
-def test_se_entrega_con_el_formulario_sin_enlaces_inventados():
+def test_se_entrega_en_el_classroom_sin_enlaces_inventados():
     for ruta in [TAREA, EVIDENCIA, GUION]:
         t = leer(ruta)
-        assert 'ormulario de Google' in t, ruta.name
+        assert 'Classroom' in t, ruta.name
         assert not re.search(r'forms\.gle|docs\.google\.com/forms', t)
 
 

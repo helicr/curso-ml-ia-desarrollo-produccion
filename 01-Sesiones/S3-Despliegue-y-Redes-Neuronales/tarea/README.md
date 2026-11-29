@@ -2,7 +2,7 @@
 
 **Esta tarea es el avance 3 de tu caso propio (Bank Marketing).** No hay un ejercicio aparte sobre Online Retail II.
 
-**Entrega:** a las 10:00 (hora de Perú) del **miércoles 25 de noviembre**, antes de que empiece S4 · repositorio personal de tu caso con la rama `avance-3` (o carpeta comprimida si no hay repositorio, aunque entonces la parte (a) no se puede demostrar: ver «Honestidad»). Se entrega con el **formulario de Google del curso** (el instructor da el enlace en clase): tu nombre, el número de avance (3), el enlace a tu rama o carpeta y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase) para que pueda ver el código y las ejecuciones. Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
+**Entrega:** a las 10:00 (hora de Perú) del **miércoles 25 de noviembre**, antes de que empiece S4 · repositorio personal de tu caso con la rama `avance-3` (o carpeta comprimida si no hay repositorio, aunque entonces la parte (a) no se puede demostrar: ver «Honestidad»). Se entrega en el **Classroom del curso**: tu nombre, el número de avance (3), el enlace a tu rama o carpeta y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase) para que pueda ver el código y las ejecuciones. Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
 
 > **Cambio de plan, dicho claro.** La versión anterior de esta tarea era «migrar tu caso a GCP y desplegar el servicio». **Ya no vale:** la migración a GCP pasa a **S4**. En S3 se repasó S2 (interfaz, API y variables de FS calculadas al vuelo) y se hizo el laboratorio de GitHub Actions; GCP solo se explicó de palabra para que llegues a S4 con la cuenta preparada.
 
@@ -38,7 +38,7 @@ Recomendado, no obligatorio, para llegar más rápido a S4: crear el proyecto de
 6. **Verde:** sube el commit que lo arregla. Copia el enlace de la ejecución en verde.
 7. Activa Google Cloud con tu cuenta de Google (presupuesto con alertas antes, si el alta pide facturación). **Nada más.**
 8. Completa [`evidencias/plantilla-avance-3.md`](../evidencias/plantilla-avance-3.md) (cópiala a tu repositorio) y la sección «Avance 3» de [`plantilla-avance.md`](../../../02-Proyecto-Transversal/alumno/plantilla-avance.md).
-9. Comprueba que la última ejecución de `avance-3` está en verde y entrega con el formulario.
+9. Comprueba que la última ejecución de `avance-3` está en verde y entrega en el Classroom.
 
 ## Evidencia mínima
 - El archivo del workflow en tu rama `avance-3`.

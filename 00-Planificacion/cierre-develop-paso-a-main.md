@@ -56,4 +56,6 @@ Revisión hecha el 28/11/2026 sobre `develop` = `11cb2b8` y `main` = `6f33465`. 
 
 Respaldo: las ramas `lab/*` y `referencia*` borradas el 27/11 están en `C:\bk\HC-Cursos\respaldo-ramas-lab-27-11-2026.bundle` (fuera del repositorio).
 
-29/11/2026: Decisión del profesor: entrega final: cualquier día de la semana del 18 de diciembre, como máximo el viernes 18 (hora por confirmar); el punto 2 de la sección 6 queda así resuelto en lo esencial.
+29/11/2026: Decisión del profesor: entrega final: cualquier día de la semana del 18 de diciembre, como máximo el viernes 18; hora límite cerrada: no hay hora concreta; el punto 2 de la sección 6 queda así resuelto en lo esencial.
+
+29/11/2026: Decisiones cerradas: canal = Classroom; rama del avance 2 = avance-2; pesos de rúbricas = los vigentes (20/40/40); demostración y recorte de GCP/Airflow quedan como están.

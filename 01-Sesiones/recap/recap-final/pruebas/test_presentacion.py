@@ -137,12 +137,12 @@ def test_mensaje_classroom_y_fecha_limite(doc, slides):
     assert 'Sube tu tarea al Classroom' in t
     sola = [s for s in slides if s['title'] == 'Sube tu tarea al Classroom']
     assert len(sola) == 1
-    assert 'Entrega final: hasta el vie 18 dic (hora por confirmar)' in texto(sola[0]['html'])
+    assert 'Entrega final: hasta el vie 18 dic' in texto(sola[0]['html'])
     assert 'ENVIAR lo solicitado en la tarea y SUBIRLO al CLASSROOM' in t
     assert t.count('18 de diciembre') >= 2
     # la fecha límite coincide con la del repositorio
-    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in leer('01-Sesiones/S5-MLOps-y-Operacion/tarea/README.md')
-    assert 'hasta el vie 18 dic (hora por confirmar)' in leer('02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md')
+    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18' in leer('01-Sesiones/S5-MLOps-y-Operacion/tarea/README.md')
+    assert 'hasta el vie 18 dic' in leer('02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md')
     import datetime
     assert datetime.date(2026, 12, 18).weekday() == 4          # viernes que da nombre a la semana de la entrega
 
@@ -152,7 +152,7 @@ def test_calendario_de_sesiones_y_avances(doc):
     assert ('S0 el miércoles 11 de noviembre, S1 el viernes 13, S2 el miércoles 18, S3 el viernes 20, S4 el miércoles 25 y S5 el viernes 27') in hoja
     for f in ('mié 11/11', 'vie 13/11', 'mié 18/11', 'vie 20/11', 'mié 25/11', 'vie 27/11'):
         assert f in doc
-    for fila in ('mié 18 nov, 10:00', 'vie 20 nov, 10:00', 'mié 25 nov, 10:00', 'vie 27 nov, 10:00', 'hasta el vie 18 dic (hora por confirmar)'):
+    for fila in ('mié 18 nov, 10:00', 'vie 20 nov, 10:00', 'mié 25 nov, 10:00', 'vie 27 nov, 10:00', 'hasta el vie 18 dic'):
         assert fila in hoja
     assert 'de 10:00 a 14:00 (hora de Perú)' in doc and 'miércoles y viernes, de 10:00 a 14:00' in hoja
 
@@ -167,16 +167,16 @@ def test_tabla_de_entregas_con_ramas_y_plantillas(doc):
     assert '`avance-5`' in leer('01-Sesiones/S5-MLOps-y-Operacion/tarea/README.md')
     assert 'avance-4' in leer('01-Sesiones/S4-Orquestacion-y-CI-CD/tarea/README.md')
     assert 'avance-3' in leer('01-Sesiones/S3-Despliegue-y-Redes-Neuronales/tarea/README.md')
-    assert 'tarea-s2' in leer('01-Sesiones/S2-API-y-Docker/tarea/README.md')
+    assert 'avance-2' in leer('01-Sesiones/S2-API-y-Docker/tarea/README.md') and 'tarea-s2' not in leer('01-Sesiones/S2-API-y-Docker/tarea/README.md')
 
 
-def test_pesos_solo_los_de_las_rubricas_y_marcados_propuesta(doc, slides):
+def test_pesos_solo_los_de_las_rubricas_y_definitivos(doc, slides):
     t = ' '.join(texto(s['html']) for s in slides)
     assert '20 % reproducibilidad, 40 % técnica y 40 % análisis y decisión' in t
     for r in ('S1-Datos-y-Entrenamiento', 'S5-MLOps-y-Operacion'):
         rub = leer(f'01-Sesiones/{r}/tarea/rubrica.md')
         assert 'Reproducibilidad' in rub and '| 20 |' in rub and '| 40 |' in rub
-    assert 'propuesta' in t and 'por confirmar' in t
+    assert 'por confirmar' in t and 'propuesta): 20' not in t and '40 % análisis y decisión propuesta' not in t
     # ningún otro porcentaje inventado: solo 20, 40 y 40
     porcentajes = set(re.findall(r'(?<![\d,.])(\d+)\s?%', t))   # sin los decimales de las capturas (79,9 %)
     assert porcentajes <= {'20', '40'}, porcentajes

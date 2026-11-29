@@ -12,8 +12,8 @@ Plan de hoy (10:00–14:00, hora de Perú): teoría corta, laboratorio de MLOps 
 - [ ] **Ninguna ejecución esperando aprobación** de otra prueba (bloquea a las demás del grupo): cancelarla o aprobarla.
 - [ ] **Laboratorio de MLOps clásico** (`laboratorio-mlops/`) con su guía revisada y su material probado; qué hace falta en el Codespace, según esa guía. *(En construcción cuando se escribió este checklist: comprobar su estado.)*
 - [ ] Capturas de respaldo abiertas en pestañas ([`laboratorio-agentes/img/`](laboratorio-agentes/img/) y las de S4).
-- [ ] **Decidir y anunciar**: cómo es la demostración (vídeo o sesión en vivo), los pesos de la rúbrica final y quién lee el formulario.
-- [ ] Tener a mano el enlace del **formulario de Google del curso** y el usuario de GitHub del instructor (para repositorios privados).
+- [ ] **Decidir y anunciar**: cómo es la demostración (vídeo o sesión en vivo), los pesos de la rúbrica final y quién revisa las entregas en el Classroom.
+- [ ] Tener a mano el acceso al **Classroom del curso** y el usuario de GitHub del instructor (para repositorios privados).
 - [ ] Repasar el bloque de costes **sin cifras**: nada de precios, créditos ni cuotas de GCP: «sin verificar; consulta la página oficial».
 - [ ] Enlaces abiertos: [`teoria/README.md`](teoria/README.md), [`tarea/README.md`](tarea/README.md), [`tarea/rubrica.md`](tarea/rubrica.md), [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md) y este checklist.
 
@@ -34,14 +34,14 @@ Plan de hoy (10:00–14:00, hora de Perú): teoría corta, laboratorio de MLOps 
 - [ ] Tarea (a) a (f) entendida y [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md) descargada.
 - [ ] Ninguna run en espera de aprobación al terminar.
 
-## Después de la sesión (alumnado, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18; hora por confirmar)
+## Después de la sesión (alumnado, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18)
 - [ ] Rama `avance-5` con el `README.md` reproducible, los workflows y las pruebas en verde (última ejecución enlazada).
 - [ ] Una nueva versión con **puerta escrita antes**, decisión explicada (aceptada o rechazada), aprobación y **rollback** comprobado.
 - [ ] Una comprobación de **deriva o monitoreo** de tu caso (con umbral y alerta) y/o la evaluación por orden de filas.
 - [ ] Informe corto y demostración (vídeo o sesión, según indique el instructor).
 - [ ] **Sin secretos**, sin datos del cliente en los registros, sin claves en capturas.
 - [ ] **Limpieza:** cancelar los runs esperando aprobación; cerrar los PR de ensayo sin fusionar; **parar o borrar el Codespace**; y **borrar lo creado en la nube** (en S5 no hace falta crear nada: comprobar que no queda nada vivo y que, si usaste facturación, hay un presupuesto con alertas, que **avisa pero no corta el gasto**).
-- [ ] Evidencia completada y entrega con el formulario de Google del curso.
+- [ ] Evidencia completada y entrega en el Classroom del curso.
 
 ## Después de la sesión (docente)
 - [ ] **Parar o borrar** el Codespace propio y el de pruebas.

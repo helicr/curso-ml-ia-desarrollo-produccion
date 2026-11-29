@@ -27,7 +27,7 @@ RAIZ = AQUI.parents[2]                      # curso-ml-ia-desarrollo-produccion
 SES = RAIZ / '01-Sesiones'
 BASE = RAIZ / '04-Proyecto-Base'
 REPO_URL = 'https://github.com/helicr/curso-ml-ia-desarrollo-produccion'
-ENTREGA_FINAL = 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)'
+ENTREGA_FINAL = 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18'
 EXCLUIR = {'_trabajo', '__pycache__', 'mlruns', 'node_modules', '.pytest_cache', '.ipynb_checkpoints'}
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -598,7 +598,7 @@ def svg_entregas():
         c += tx(cx, 124, f, 't1') + tx(cx, 158, t, 't2')
         if ult:
             c += tx(cx, 202, '10:00 · hora de Perú', 'tg')
-    return dg(svg(W, H, c, 'Línea de entregas: cuatro avances los días 18, 20, 25 y 27 de noviembre y la entrega final, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18 (hora por confirmar)', i))
+    return dg(svg(W, H, c, 'Línea de entregas: cuatro avances los días 18, 20, 25 y 27 de noviembre y la entrega final, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18', i))
 
 
 def svg_repo():
@@ -1025,22 +1025,22 @@ def construir_entrega():
           '<div class="bandera"><b>Para la nota final del curso hay que ENVIAR lo solicitado en la tarea y SUBIRLO al CLASSROOM.</b></div>'
           + svg_entregas()
           + '<p class="fte centro">Fechas del calendario del repositorio; los avances se entregan a las 10:00 (hora de Perú) del día de la sesión en que se presentan. Fuente: 02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md, apartado 9.</p>',
-          nota('Este es el mensaje que no puede perderse: para la nota final hay que enviar lo que pide cada tarea y subirlo al Classroom. La línea muestra las fechas: cuatro avances y la entrega final, que es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).',
+          nota('Este es el mensaje que no puede perderse: para la nota final hay que enviar lo que pide cada tarea y subirlo al Classroom. La línea muestra las fechas: cuatro avances y la entrega final, que es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18.',
                'Entre S2 y S3 y entre S4 y S5 solo hay dos días: por eso los avances 2 y 4 conviene empezarlos en cuanto termina la sesión.',
                '¿Qué avance tienes ya entregado y cuál te falta?'))
     filas = [('Tarea de S1 (Online Retail II)', '`tarea-s1`', 'una variable nueva en FS, comparación de dos ejecuciones en MLflow, decisión escrita y la traducción a `.py`', 'plantilla-decision.md', f'{S1}/evidencias/plantilla-decision.md'),
              ('Avance 1 (Bank Marketing)', '`avance-1`', 'capas RAW → MASTER → FS → ML, entrenamiento y métricas, como cuadernos', 'plantilla-avance.md', '02-Proyecto-Transversal/alumno/plantilla-avance.md'),
-             ('Avance 2 (= Ruta B de la tarea de S2)', '`avance-2` (la tarea de S2 dice `tarea-s2`)', 'pipeline en Python, API, contenedor y pruebas', 'plantilla-api-y-contenedor.md', f'{S2}/evidencias/plantilla-api-y-contenedor.md'),
+             ('Avance 2 (= Ruta B de la tarea de S2)', '`avance-2`', 'pipeline en Python, API, contenedor y pruebas', 'plantilla-api-y-contenedor.md', f'{S2}/evidencias/plantilla-api-y-contenedor.md'),
              ('Avance 3 (= tarea de S3)', '`avance-3`', 'workflow que ejecuta tus pruebas, rojo → verde con enlaces, y cuenta de Google Cloud activada', 'plantilla-avance-3.md', f'{S3}/evidencias/plantilla-avance-3.md'),
              ('Avance 4 (= tarea de S4)', '`avance-4`', 'pipeline orquestado en Actions: etapas, al menos dos trabajos con `needs:`, historial y una decisión', 'plantilla-avance-4.md', f'{S4}/evidencias/plantilla-avance-4.md'),
              ('ENTREGA FINAL (= tarea de S5)', '`avance-5`', 'repositorio consolidado, workflows en verde con enlaces, nueva versión con puerta, aprobación y rollback, deriva o monitoreo, informe de 3 a 5 páginas y demostración', 'plantilla-avance-5.md', f'{S5}/evidencias/plantilla-avance-5.md')]
     cuerpo = tabla(['Entrega', 'Rama', 'Qué lleva', 'Plantilla de evidencia'],
                    [[a, b, c, f'!{ruta(r, d)}'] for a, b, c, d, r in filas], 'entr')
     cuerpo += (f'<div class="calma"><b>Cada entrega se evalúa con su rúbrica</b> ({ruta(S1 + "/tarea/rubrica.md", "tarea/rubrica.md")} de cada sesión): 20 % reproducibilidad, 40 % técnica y 40 % análisis y decisión '
-               + tag('propuesta', 'warn') + '. El peso de cada avance en la nota final y la rúbrica de la entrega final están ' + tag('por confirmar', 'warn') + '.</div>')
+               + '. La rúbrica de la entrega final es la misma. El peso de cada avance en la nota final está ' + tag('por confirmar', 'warn') + '.</div>')
     slide('E', 2, 'Qué se entrega, tarea a tarea', 'Lo que pide cada tarea', 'Qué se entrega, tarea a tarea', cuerpo,
-          nota('Una fila por entrega: la rama, lo que lleva y la plantilla de evidencia que hay que completar. No inventamos pesos: las rúbricas proponen 20/40/40 y el peso de cada avance en la nota final está por confirmar.',
-               'La tarea de S2 dice rama `tarea-s2` y la hoja del caso dice `avance-2`: es una incoherencia del repositorio que el profesor debe aclarar.',
+          nota('Una fila por entrega: la rama, lo que lleva y la plantilla de evidencia que hay que completar. No inventamos pesos: las rúbricas usan 20/40/40 y el peso de cada avance en la nota final está por confirmar.',
+               'La rama del avance 2 es `avance-2`, y todas las entregas se suben al Classroom del curso.',
                '¿Qué plantilla te ha costado más rellenar y por qué?'))
     casillas = ['Mi rama `avance-5` está subida y la última ejecución es verde.',
                 'El README permite reproducirlo desde una copia limpia: pregunta, estructura, versiones y comandos en orden.',
@@ -1050,15 +1050,14 @@ def construir_entrega():
                 'Añadí la comprobación de deriva o de monitoreo, con un umbral que justifico.',
                 'Sin secretos: ni claves, ni tokens, ni `.env`, ni mi correo, ni el ID de mi proyecto.',
                 'Borré lo creado en la nube (o escribí «ninguno») y anoté lo que no pude ejecutar, con el error exacto.',
-                'Lo subí al Classroom dentro del plazo (como máximo el viernes 18 de diciembre; hora por confirmar).']
+                'Lo subí al Classroom dentro del plazo (como máximo el viernes 18 de diciembre).']
     chk = ''.join(f'<label class="chk"><input type="checkbox"><span class="caja" aria-hidden="true"></span><span>{md(c)}</span></label>' for c in casillas)
     slide('E', 2, 'Checklist de entrega', 'Antes de pulsar «entregar»', 'Checklist de la entrega final',
           '<div class="split2d"><div class="col"><div class="chks" role="group" aria-label="Checklist de entrega">' + chk + '</div>'
           f'<p class="small cuenta"><b id="chk-n">0</b> de {len(casillas)} marcadas · las casillas no se guardan</p></div>'
           '<div class="col"><div class="pendiente"><h3>Por confirmar por el profesor</h3>' + lista([
-              'El peso de cada avance en la nota final y la rúbrica de la entrega final.',
-              'Dónde y cómo se hace la demostración: vídeo corto (orientativo, unos 5 minutos) o sesión en vivo.',
-              'El canal exacto de entrega: el Classroom (como se pide aquí) o el formulario de Google del curso que citan las tareas.']) + '</div>'
+              'El peso de cada avance en la nota final.',
+              'Dónde y cómo se hace la demostración: vídeo corto (orientativo, unos 5 minutos) o sesión en vivo.',]) + '</div>'
           + callout('Si algo no lo pudiste hacer, **cuéntalo con el error exacto**: declararlo no resta; fingirlo, sí.') + '</div></div>',
           nota('Usad la lista para repasar en voz alta: no se guarda nada, es para vosotros. Las nueve casillas salen de la tarea y de la rúbrica de la entrega final.',
                'Una captura sin enlace no demuestra una ejecución: por eso cada ejecución citada lleva su enlace. Y «ninguno» es una respuesta válida para los recursos de nube.',
@@ -1066,8 +1065,8 @@ def construir_entrega():
     slide('E', 1, 'Sube tu tarea al Classroom', 'El mensaje', 'Sube tu tarea al Classroom',
           '<div class="solo"><p class="solo1">Sube tu tarea al <span>Classroom</span></p>'
           '<p class="solo2">Para la nota final del curso hay que <b>enviar lo solicitado en la tarea</b> y <b>subirlo al Classroom</b>.</p>'
-          '<p class="solo3"><span class="chip grande">Entrega final: hasta el vie 18 dic (hora por confirmar)</span></p></div>',
-          nota('Una sola idea, repetida despacio: enviar lo que pide la tarea y subirlo al Classroom. La entrega final es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).',
+          '<p class="solo3"><span class="chip grande">Entrega final: hasta el vie 18 dic</span></p></div>',
+          nota('Una sola idea, repetida despacio: enviar lo que pide la tarea y subirlo al Classroom. La entrega final es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18.',
                'El rojo, el error exacto y lo que no pudiste hacer también se entregan: no restan, y suman honestidad.',
                '¿Alguien tiene alguna duda sobre dónde o cómo subir su entrega?'), 'slide-solo')
 

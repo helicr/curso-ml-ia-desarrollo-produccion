@@ -14,11 +14,11 @@ Plan (miércoles 25 de noviembre, 10:00–14:00, hora de Perú, según el calend
 - [ ] **Capturas de respaldo abiertas** de las piezas B y C (están en las carpetas `img/` de cada laboratorio).
 - [ ] Enlaces abiertos: [`teoria/README.md`](teoria/README.md), [`clase-onpremise-a-nube/index.html`](clase-onpremise-a-nube/index.html), [`laboratorio-produccion-e2e/index.html`](laboratorio-produccion-e2e/index.html), [`laboratorio-cloud-journey/index.html`](laboratorio-cloud-journey/index.html), [`tarea/README.md`](tarea/README.md) y [`guion.md`](guion.md).
 - [ ] Repasar el bloque de Google Cloud sin cifras: nada de precios, créditos ni cuotas; «consulta la página oficial». Tener presente que el crédito de la prueba **no cubre Vertex AI ni Gemini** en cuentas dadas de alta desde el 16/11/2026 y que Gemini **no está en Santiago**.
-- [ ] Tener a mano el enlace del formulario de Google del curso y el usuario de GitHub del instructor (para los repositorios privados).
+- [ ] Tener a mano el acceso al Classroom del curso y el usuario de GitHub del instructor (para los repositorios privados).
 - [ ] Decidir el recorte de las piezas de Google Cloud (ver la hoja de ruta, apartado 3).
 
 ## Antes de la sesión (alumnado)
-- [ ] Avance 3 entregado (miércoles 25, 10:00, hora de Perú) con el formulario de Google del curso.
+- [ ] Avance 3 entregado (miércoles 25, 10:00, hora de Perú) en el Classroom del curso.
 - [ ] Cuenta de GitHub con la sesión iniciada y un *fork* del repositorio del curso (rama `main`), con **Actions activado**.
 - [ ] Codespace del curso que arranca.
 - [ ] Cuenta de Google con Google Cloud activado (según [`preparar-gcp-para-s4.md`](../S3-Despliegue-y-Redes-Neuronales/preparar-gcp-para-s4.md)); si no, lo dices y sigues como observador.
@@ -46,7 +46,7 @@ Plan (miércoles 25 de noviembre, 10:00–14:00, hora de Perú, según el calend
 - [ ] Al menos dos fallos documentados con síntoma, causa y arreglo.
 - [ ] Permisos mínimos y ningún secreto, clave ni token en el repositorio ni en el registro; capturas con correo e identificadores tapados.
 - [ ] (Opcional) *Environment* con aprobación comprobada. (Opcional) Si usaste Google Cloud: **borraste todo** con los scripts y revisaste la factura; si no pudiste, el motivo exacto.
-- [ ] Evidencia y sección «Avance 4» de la plantilla del caso completadas; entrega con el formulario de Google del curso.
+- [ ] Evidencia y sección «Avance 4» de la plantilla del caso completadas; entrega en el Classroom del curso.
 - [ ] **Codespace borrado o parado** al terminar.
 
 ## Registro de incidencias

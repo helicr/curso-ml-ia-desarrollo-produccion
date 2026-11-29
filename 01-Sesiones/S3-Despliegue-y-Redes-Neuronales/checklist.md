@@ -9,11 +9,11 @@ Plan de hoy (viernes 20 de noviembre, 10:00–14:00, hora de Perú): recap de S2
 - [ ] **Capturas de respaldo abiertas** en pestañas: las de los dos laboratorios y las ejecuciones roja y verde del *fork* del docente.
 - [ ] Enlaces abiertos: [`laboratorio-recap-s2/index.html`](laboratorio-recap-s2/index.html), [`laboratorio-recap-s2/guia.md`](laboratorio-recap-s2/guia.md), [`laboratorio-github-actions/index.html`](laboratorio-github-actions/index.html), [`laboratorio-github-actions/guia.md`](laboratorio-github-actions/guia.md), [`preparar-gcp-para-s4.md`](preparar-gcp-para-s4.md), [`tarea/README.md`](tarea/README.md) y este [`guion.md`](guion.md).
 - [ ] Repasar el bloque de GCP sin cifras: nada de precios, créditos ni cuotas; «sin verificar; consulta la página oficial».
-- [ ] Tener a mano el enlace del formulario de Google del curso y el usuario de GitHub del instructor (para los repositorios privados).
+- [ ] Tener a mano el acceso al Classroom del curso y el usuario de GitHub del instructor (para los repositorios privados).
 - [ ] Parar el Codespace al terminar la sesión.
 
 ## Antes de la sesión (alumnado)
-- [ ] Avance 2 entregado (vie 20, 10:00, hora de Perú) con el formulario de Google del curso.
+- [ ] Avance 2 entregado (vie 20, 10:00, hora de Perú) en el Classroom del curso.
 - [ ] Codespace del curso que arranca, con `04-Proyecto-Base` y el entorno de S2 (si es nuevo: `python -m ia_mlops.operacional` y `python -m ia_mlops.pipeline`).
 - [ ] Cuenta de GitHub con la sesión iniciada y un *fork* del repositorio del curso (si no lo tienes, lo creas en la pausa).
 - [ ] El repositorio de tu caso propio en GitHub (el de los avances 1 y 2): lo necesitarás para la tarea.
@@ -31,7 +31,7 @@ Plan de hoy (viernes 20 de noviembre, 10:00–14:00, hora de Perú): recap de S2
 - [ ] Enlaces a la ejecución en rojo (por esa prueba) y a la verde del arreglo; la última ejecución de `avance-3`, en verde.
 - [ ] Ninguna clave ni token en el repositorio ni en el registro del workflow.
 - [ ] GCP preparado con [`preparar-gcp-para-s4.md`](preparar-gcp-para-s4.md): cuenta, proyecto desechable, presupuesto con alertas si hay facturación, **ningún recurso creado**, `gcloud` con sesión en el Codespace (o la ruta sin facturación, declarada).
-- [ ] Evidencia y sección «Avance 3» de la plantilla del caso completadas; entrega con el formulario de Google del curso.
+- [ ] Evidencia y sección «Avance 3» de la plantilla del caso completadas; entrega en el Classroom del curso.
 - [ ] Codespace parado al terminar.
 
 ## Registro de incidencias

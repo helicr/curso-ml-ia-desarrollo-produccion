@@ -90,7 +90,7 @@ Mensajes, en este orden (3–4 diapositivas del recap; el resto, tú):
 1. **Qué hicimos:** orquestar el pipeline con Actions; de «lo corro yo» a «lo corre un workflow» con **puerta de calidad** y **aprobación humana**.
 2. **Qué te llevas:** leer un workflow (`on`, `jobs`, `environment`, `concurrency`); **identidad sin claves (WIF)**; imagen reproducible por commit (hoy); desplegar en Cloud Run y **borrar lo creado**.
 3. **El momento difícil:** el *environment* mal nombrado y las ramas que ya existen. Es normal.
-4. **Tarea (avance 4):** vence **hoy a las 10:00**; qué se entrega y cómo (ver [`tarea/README.md`](../S4-Orquestacion-y-CI-CD/tarea/README.md)). Lo no confirmado (canal Classroom/formulario, pesos) lo decides tú.
+4. **Tarea (avance 4):** vence **hoy a las 10:00**; qué se entrega y cómo (ver [`tarea/README.md`](../S4-Orquestacion-y-CI-CD/tarea/README.md)). Lo no confirmado (el peso de cada avance en la nota) lo decides tú.
 5. **Puente a S5:** «ya sabéis desplegar; hoy aprendemos a **operar**: qué hay en producción, si sigue funcionando, cómo lo cambio y cómo lo deshago».
 
 ## Parte 3 · S5: por dónde empezar
@@ -126,8 +126,8 @@ Seguimos el orden de [`guion.md`](guion.md) de S5 (bloques 3 a 8), con estos lan
 - **Extras** (para casa, un minuto de menciones): dos MCP en notebooks con interfaz web, lote con Airflow/Composer y del champion a Vertex.
 
 ### 3.3 · Tarea (avance 5) y cierre
-- **Qué se entrega:** repositorio, informe y demostración; entrega final **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)** (decisión del profesor del 29/11; no inventes la hora). Plantilla: [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md); rúbrica: [`tarea/rubrica.md`](tarea/rubrica.md) (**pesos por decidir**).
-- **Decide antes y dilo:** cómo y dónde es la **demostración** (vídeo o en vivo) y el **canal** (Classroom o formulario).
+- **Qué se entrega:** repositorio, informe y demostración; entrega final **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18** (decisión del profesor del 29/11; no inventes la hora). Plantilla: [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md); rúbrica: [`tarea/rubrica.md`](tarea/rubrica.md) (**pesos por decidir**).
+- **Decide antes y dilo:** cómo y dónde es la **demostración** (vídeo o en vivo) y recuerda que el **canal** de entrega es el Classroom.
 - **Costes y limpieza:** borrar lo creado, parar el Codespace, revisar la factura de Google Cloud (debe marcar 0 €).
 - **Honestidad:** declarar lo no hecho no resta; fingirlo, sí.
 

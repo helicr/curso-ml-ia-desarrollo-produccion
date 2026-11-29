@@ -6,7 +6,7 @@
 - [ ] `slides/index.html` abre sin conexión; probar las diapositivas 5, 10, 13 y 17 (interactivas).
 - [ ] Desde `04-Proyecto-Base`, `python -m ia_mlops.mlflow_ui`: elegir **Model training**, ver las ejecuciones de `retencion-90d` y la versión de `retencion-90d` en **Model registry**.
 - [ ] Confirmar la lista de quién no pasó la verificación de entorno en S0.
-- [ ] Crear el formulario de Google de entregas (nombre, avance o tarea de S1, enlace a la rama o carpeta comprimida, «qué no pude ejecutar») con la hoja de respuestas en hora de Lima, y tener el enlace listo para dar en S1.
+- [ ] Preparar en el Classroom del curso las tareas de entrega de cada avance y de la tarea de S1 (enlace a la rama o carpeta comprimida, «qué no pude ejecutar»), con las fechas en hora de Lima, y comprobar que el alumnado tiene acceso antes de S1.
 
 ## Durante la sesión (alumnado)
 - [ ] Entorno verificado (`prueba_de_humo.py` y `pytest` en verde).

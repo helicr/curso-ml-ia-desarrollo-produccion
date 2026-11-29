@@ -18,7 +18,7 @@ Material: [`teoria/README.md`](teoria/README.md) · [`practica/guia-laboratorio.
 
 | Hora | Min | Bloque | Qué decir | Qué demostrar en vivo |
 |---|---|---|---|---|
-| 10:00–10:15 | 15 | **0 · Apertura y avance 4** | Es la última sesión. Qué se hace hoy y qué se entrega después (cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar): repositorio, informe y demostración). Quién tiene problemas con Actions o el *environment*. | Nada: ver quién tiene su fork con `main`, Actions y `produccion` configurados ([`checklist.md`](checklist.md)). |
+| 10:00–10:15 | 15 | **0 · Apertura y avance 4** | Es la última sesión. Qué se hace hoy y qué se entrega después (cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18: repositorio, informe y demostración). Quién tiene problemas con Actions o el *environment*. | Nada: ver quién tiene su fork con `main`, Actions y `produccion` configurados ([`checklist.md`](checklist.md)). |
 | 10:15–10:35 | 20 | **1 · Teoría corta** | Las cinco preguntas; huella → ficha → imagen; servicio frente a calidad; PSI y su umbral como **convención**; por qué la etiqueta tarda 90 días. | Abrir `models/referencia.json` y `historial_versiones.json` de `04-Proyecto-Base` y recorrer huella, etiqueta de imagen y estado. |
 | 10:35–11:25 | 50 | **2 · Laboratorio A: MLOps clásico** | Detectar un cambio en los datos, mover el alias del campeón y volver atrás, leer el monitoreo con alertas. Las salidas esperadas están en su guía. | Lo que diga la guía del laboratorio. Si no está listo: ver «Si algo falla». |
 | 11:25–11:40 | 15 | **Pausa** | Pedir que, en la pausa, hagan el apartado 7.1 de la guía de agentes (la rama `lab/agente-s5` con los workflows copiados; **no lanza nada**). | — |
@@ -69,10 +69,10 @@ En Bank Marketing, la evaluación por orden de filas muestra una deriva muy fuer
 
 ## Decisiones abiertas (del profesor)
 - **Cómo y dónde es la demostración** (vídeo o sesión en vivo): decídelo y dilo en el cierre; la tarea dice «la que indique el instructor».
-- **Pesos y topes de la rúbrica de la entrega final:** propuestos; confirmar.
+- **Pesos y topes de la rúbrica de la entrega final:** los vigentes (20/40/40); no hay nada que confirmar.
 - **Reparto de tiempos** del apartado anterior: propuesta; sobre todo, L2 y L6.
 - **Cuánto del laboratorio A** y qué sale en su guía: pendiente de su cierre.
-- **Nombre de la rama** (`avance-5`) y el plazo de entrega (cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)).
+- **Nombre de la rama** (`avance-5`) y el plazo de entrega (cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18).
 
 ## Registro de incidencias
 Paso / esperado / obtenido / mensaje / acción. Sin credenciales ni identificadores. Prestar atención a: Actions en los fork, ejecuciones en cola, el *environment* sin revisores y el Codespace.

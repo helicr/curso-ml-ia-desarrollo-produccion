@@ -290,7 +290,7 @@ SESIONES = [
             alumno('Checklist de S5', f'{S5}/checklist.md'),
             instructor('Guion de S5', f'{S5}/guion.md'),
             deck('Recap final del curso: lo que ya sabes hacer (S0 a S5, diapositivas)', '01-Sesiones/recap/recap-final/index.html',
-                 '48 diapositivas, ~71 min: el viaje de las 6 sesiones, mitos desmontados, qué te llevas de cada sesión con capturas reales, consejos, qué entregar (subir la tarea al Classroom, entrega final hasta el viernes 18 de diciembre, hora por confirmar) y el repositorio que te llevas.', volver=True),
+                 '48 diapositivas, ~71 min: el viaje de las 6 sesiones, mitos desmontados, qué te llevas de cada sesión con capturas reales, consejos, qué entregar (subir la tarea al Classroom, entrega final hasta el viernes 18 de diciembre) y el repositorio que te llevas.', volver=True),
             deck('Clase: fundamentos de IA, LLM, RAG, agentes y sistemas agénticos (diapositivas)', f'{S5}/clase-fundamentos-ia-agentes/index.html',
                  '41 diapositivas, unos 64 min (propuesta; será la sesión de cierre y puede alargarse), de lo general a lo concreto: IA/ML/DL, transformers, LLM, embeddings, RAG, dato y contexto, herramientas y MCP, agentes, y dónde vive cada cosa en Google Cloud (12 capturas reales de la consola); notas del profesor en cada una.', volver=True),
             alumno('Clase de fundamentos: glosario', f'{S5}/clase-fundamentos-ia-agentes/glosario.md', 'Los términos de lo general a lo concreto, con un ejemplo de nuestro caso.'),

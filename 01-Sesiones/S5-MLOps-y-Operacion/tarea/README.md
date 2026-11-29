@@ -2,9 +2,9 @@
 
 **Esta tarea es la entrega final de tu caso propio (Bank Marketing).** No hay un ejercicio aparte sobre Online Retail II: lo que has visto en los laboratorios del caso Retail lo aplicas a **tu** caso.
 
-**Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)** · tu repositorio personal, rama `avance-5` (o carpeta comprimida si no hay repositorio, aunque entonces las partes con Actions no se pueden demostrar: ver «Honestidad»). Se entrega con el **formulario de Google del curso** (el instructor da el enlace en clase): tu nombre, «entrega final», el enlace a tu rama o carpeta, el enlace al informe y a la demostración, y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase) para que pueda ver el código y las ejecuciones. Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
+**Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18** · tu repositorio personal, rama `avance-5` (o carpeta comprimida si no hay repositorio, aunque entonces las partes con Actions no se pueden demostrar: ver «Honestidad»). Se entrega en el **Classroom del curso**: tu nombre, «entrega final», el enlace a tu rama o carpeta, el enlace al informe y a la demostración, y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase) para que pueda ver el código y las ejecuciones. Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
 
-> **Sin sesión de presentación.** Tras S5 no hay sesión asignada en el calendario del curso. Dónde y cómo se hace la demostración (vídeo corto o sesión en vivo) **lo indica el instructor**; mientras tanto, prepara el vídeo, que sirve en los dos casos. La rúbrica y los pesos de la entrega final están marcados como **propuesta** hasta que el instructor los confirme.
+> **Sin sesión de presentación.** Tras S5 no hay sesión asignada en el calendario del curso. Dónde y cómo se hace la demostración (vídeo corto o sesión en vivo) **lo indica el instructor**; mientras tanto, prepara el vídeo, que sirve en los dos casos. La rúbrica de la entrega final es la de [`rubrica.md`](rubrica.md): los mismos criterios y pesos (20/40/40).
 
 ## Qué se pide
 
@@ -57,7 +57,7 @@ En los dos casos, **no se enseñan claves, tokens ni correos**.
 9. Escribe el **informe** y prepara la **demostración**.
 10. Completa [`evidencias/plantilla-avance-5.md`](../evidencias/plantilla-avance-5.md) (cópiala a tu repositorio). La [`plantilla-avance.md`](../../../02-Proyecto-Transversal/alumno/plantilla-avance.md) del caso aún no tiene una sección propia para la entrega final: si el instructor te la pide, usa sus apartados comunes (resultado, cómo se ejecuta, pruebas, decisión, lo que no pude ejecutar, fuentes) y enlaza esta evidencia.
 11. **Limpieza:** nada vivo en la nube, sin secretos en el repositorio, y el Codespace, parado o borrado.
-12. Comprueba que la última ejecución de `avance-5` está en verde y entrega con el formulario.
+12. Comprueba que la última ejecución de `avance-5` está en verde y entrega en el Classroom.
 
 ## Evidencia mínima
 - El archivo de cada workflow y **el enlace a cada ejecución citada** (verde y, si hubo, roja con la causa).
@@ -70,7 +70,7 @@ En los dos casos, **no se enseñan claves, tokens ni correos**.
 - `evidencias/plantilla-avance-5.md` completada.
 
 ## Rúbrica
-Ver [`rubrica.md`](rubrica.md): 20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión (**propuesta**).
+Ver [`rubrica.md`](rubrica.md): 20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión.
 
 ## Honestidad
 No se evalúa solo por capturas. Si algo no lo pudiste hacer (sin repositorio en GitHub, Actions desactivado, sin permiso para abrir PR, un *environment* sin revisores, la nube, un fallo de tu equipo), escríbelo con el **error exacto**: **declararlo no resta; fingirlo, sí** (un rojo que no existe, una ejecución que no hiciste, una aprobación que nadie dio o un rollback que no ensayaste). Si algo salió mal y lo arreglaste, cuéntalo: un rojo explicado vale más que un verde sin historia. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas). **Cita la ayuda que recibiste** (personas, documentación y herramientas, **incluidas las de IA**) y para qué; si una IA te escribió un fragmento, dilo y di qué comprobaste tú.
