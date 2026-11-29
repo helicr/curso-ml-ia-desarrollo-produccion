@@ -1,7 +1,7 @@
 # Imagen del LOTE: la imagen de la API (que ya lleva el modelo) + lo que necesita `python -m ia_mlops.explotacion`
 # para calcular las 13 variables de cada cliente: el SQL de la capa FS y la base de muestra (curso.db).
 #
-# Parte de la imagen de la API YA CONSTRUIDA, así que vale igual con el Dockerfile de develop (COPY del modelo) y con el
+# Parte de la imagen de la API YA CONSTRUIDA, así que vale igual con el Dockerfile anterior (COPY del modelo) y con el
 # multi-etapa de la rama dockerfile-clon (--build-context modelo=models): lo que cambia es cómo se hizo la imagen base, no esta.
 #
 # La API sola NO puede correr el lote: su imagen no lleva sql/ ni data/ (los excluye .dockerignore). Por eso este paso.

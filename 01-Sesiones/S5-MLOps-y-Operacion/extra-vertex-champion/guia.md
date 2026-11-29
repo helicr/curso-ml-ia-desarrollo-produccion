@@ -156,7 +156,7 @@ python comparar_paridad.py --respuesta respuesta.json --instancias instancias.js
 
 ### ¿Y si la API se construye con el Dockerfile multietapa?
 
-Hay dos formas de construir **la API**: la de `develop` (`COPY models/modelo_mlflow`) y la multietapa (`--build-context modelo=models`). `Dockerfile.vertex` **no depende de ninguna**: su contexto lo prepara `preparar_contexto.py` con el mismo `requirements-api.lock` y el modelo exportado del registro. Una prueba lo comprueba (`test_compatible_con_las_dos_formas_de_construir_la_api`).
+Hay dos formas de construir **la API**: la anterior (`COPY models/modelo_mlflow`) y la multietapa (`--build-context modelo=models`). `Dockerfile.vertex` **no depende de ninguna**: su contexto lo prepara `preparar_contexto.py` con el mismo `requirements-api.lock` y el modelo exportado del registro. Una prueba lo comprueba (`test_compatible_con_las_dos_formas_de_construir_la_api`).
 
 ## 5. Preparar Google Cloud y GitHub (una vez, quien administra el proyecto)
 

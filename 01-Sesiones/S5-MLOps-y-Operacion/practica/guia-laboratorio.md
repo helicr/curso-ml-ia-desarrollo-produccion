@@ -18,10 +18,10 @@ Esta guía **no repite** los pasos de cada laboratorio: dice en qué orden se ha
 
 Lo que necesita **todo** el que haga los laboratorios (el docente lo comprueba con [`checklist.md`](../checklist.md)):
 
-1. Un **fork** del repositorio del curso con la rama `develop` incluida: al crearlo, **desmarca «Copy the main branch only»**. Sin eso, el fork no tiene `develop`.
+1. Un **fork** del repositorio del curso con su rama `main` (la rama por defecto, que ya trae todo el material): al crearlo valen las opciones por defecto.
 2. **Actions activado** en el fork (pestaña **Actions**, aceptar el aviso).
 3. El *environment* `produccion` con **revisores** y el permiso «Allow GitHub Actions to create and approve pull requests»: [`CONFIGURAR-REPOSITORIO.md`](../laboratorio-agentes/CONFIGURAR-REPOSITORIO.md) (remite al de S4, con capturas). Si ya lo hiciste en S4, no hay nada que hacer.
-4. Un **Codespace** desde tu fork en `develop` (o tu equipo local), con `04-Proyecto-Base` y sus datos preparados: `python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline` y, para el agente, `python -m ia_mlops.explotacion` ([guía de agentes](../laboratorio-agentes/guia.md), apartado 1).
+4. Un **Codespace** desde tu fork en `main` (o tu equipo local), con `04-Proyecto-Base` y sus datos preparados: `python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline` y, para el agente, `python -m ia_mlops.explotacion` ([guía de agentes](../laboratorio-agentes/guia.md), apartado 1).
 
 ## 3. El orden de la sesión (propuesta de 240 min)
 

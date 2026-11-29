@@ -85,7 +85,7 @@ Antes de clase: deja abierto el run [44783064449](https://github.com/helicr/curs
 
 ## 3. Pasos para el alumno
 
-El archivo `pipeline-e2e.yml` **todavía no está en `develop`** del repositorio del curso: solo está en la rama `lab/pipeline-e2e` del repositorio del profesor. Por eso lo copiarás desde ahí:
+El archivo `pipeline-e2e.yml` **todavía no está en `main`** del repositorio del curso: solo está en la rama `lab/pipeline-e2e` del repositorio del profesor. Por eso lo copiarás desde ahí:
 
 <https://raw.githubusercontent.com/helicr/curso-ml-ia-desarrollo-produccion/lab/pipeline-e2e/.github/workflows/pipeline-e2e.yml>
 
@@ -93,16 +93,16 @@ El archivo `pipeline-e2e.yml` **todavía no está en `develop`** del repositorio
 
 ### Ruta A · Solo con la web de GitHub (sin Codespace)
 
-1. **Rama.** En tu fork, en el selector de ramas (arriba a la izquierda, donde pone `develop` o la rama en la que estés), elige `develop`, escribe `lab/pipeline-e2e` y crea la rama a partir de `develop`.
+1. **Rama.** En tu fork, en el selector de ramas (arriba a la izquierda, donde pone `main` o la rama en la que estés), elige `main`, escribe `lab/pipeline-e2e` y crea la rama a partir de `main`.
 2. **Copiar el YAML.** Abre en otra pestaña la URL *raw* de arriba, selecciona todo y copia.
 3. **Crear el archivo.** Ya en tu rama `lab/pipeline-e2e`: **Add file → Create new file**. Como nombre escribe `.github/workflows/pipeline-e2e.yml` (al teclear las `/` GitHub crea las carpetas). Pega el contenido.
-4. **Commit.** **Commit changes…**, con un mensaje como `Laboratorio: pipeline de datos e2e en GitHub Actions`, directamente en la rama `lab/pipeline-e2e` (no en `develop`).
+4. **Commit.** **Commit changes…**, con un mensaje como `Laboratorio: pipeline de datos e2e en GitHub Actions`, directamente en la rama `lab/pipeline-e2e` (no en `main`).
 5. **Ver Actions.** Pestaña **Actions** → **Pipeline de datos e2e** → el run de tu commit. Sigue la sección 4.
 
 ### Ruta B · Por terminal (Codespace)
 
 ```bash
-git switch develop
+git switch main
 git pull
 git switch -c lab/pipeline-e2e
 mkdir -p .github/workflows
@@ -110,7 +110,7 @@ cp 01-Sesiones/S3-Despliegue-y-Redes-Neuronales/laboratorio-github-actions/pipel
 git status
 ```
 
-Si `cp` dice que el archivo no existe (porque tu `develop` aún no lo tiene), descárgalo de la rama del profesor:
+Si `cp` dice que el archivo no existe (porque tu `main` aún no lo tiene), descárgalo de la rama del profesor:
 
 ```bash
 curl -fsSL -o .github/workflows/pipeline-e2e.yml \

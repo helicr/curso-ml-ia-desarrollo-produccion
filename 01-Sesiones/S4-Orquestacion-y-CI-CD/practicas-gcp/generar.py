@@ -64,7 +64,7 @@ CAPTURAS = {
 O = {
     'usuario_gh': 'USUARIO_GH=tu-usuario-de-github',
     'cd_home': 'cd ~',
-    'clonar': f'git clone -q --depth 1 -b develop https://github.com/$USUARIO_GH/{REPO}.git curso',
+    'clonar': f'git clone -q --depth 1 https://github.com/$USUARIO_GH/{REPO}.git curso',
     'cd_practicas': f'cd ~/curso/{CARPETA}',
     'ls': 'ls',
     'proyecto': f'gcloud config set project {PROYECTO}',
@@ -248,12 +248,12 @@ def construir():
   ''' + mira([
         '`ls` enseña `01-docker-artifact-registry` … `05-vertex-llm`, `borrar-todo.sh`, `clientes_ejemplo.json`, `comun.sh`, `pruebas` y `README.md`.',
         'El prompt lleva tu proyecto entre paréntesis y en amarillo.']) + si_falla([
-        '`Remote branch develop not found` o `Repository not found`: tu fork no tiene `develop` o escribiste mal el usuario.',
+        '`Repository not found`: escribiste mal el usuario o tu fork no existe.',
         '`destination path \'curso\' already exists`: ya lo clonaste; haz `cd ~/curso` y `git pull`.']) + f'''
  </div>
 </div>
-{cap('gcp-30-clonar', 70, 'Es la captura del profesor: clonó la rama `lab/practicas-gcp` y tú clonas `develop` (con un fork propio: **sin verificar**). El «__FIN_…» del final lo añadió la herramienta que tecleó la orden; tú no lo verás.', 'La orden de clonado y el listado de la carpeta de las prácticas (Cloud Shell trae Python 3.12.3: hace falta 3.11 o superior)')}''',
-          'Cada alumno abre Cloud Shell desde la consola de Google Cloud y clona su fork del curso en la rama develop. La captura es la del profesor, que clonó la rama de trabajo de las prácticas; con un fork de alumno no se ha probado y se dice con claridad. Cloud Shell trae Python 3.12.3, y los scripts piden 3.11 o superior. Los scripts de cada práctica fijan el proyecto, así que la orden de gcloud config solo hace falta si el prompt no lo muestra.')
+{cap('gcp-30-clonar', 70, 'Es la captura del profesor: clonó la rama `lab/practicas-gcp` y tú clonas `main` (con un fork propio: **sin verificar**). El «__FIN_…» del final lo añadió la herramienta que tecleó la orden; tú no lo verás.', 'La orden de clonado y el listado de la carpeta de las prácticas (Cloud Shell trae Python 3.12.3: hace falta 3.11 o superior)')}''',
+          'Cada alumno abre Cloud Shell desde la consola de Google Cloud y clona su fork del curso en la rama main. La captura es la del profesor, que clonó la rama de trabajo de las prácticas; con un fork de alumno no se ha probado y se dice con claridad. Cloud Shell trae Python 3.12.3, y los scripts piden 3.11 o superior. Los scripts de cada práctica fijan el proyecto, así que la orden de gcloud config solo hace falta si el prompt no lo muestra.')
 
     # ---------------------------------------------------------------- B · Práctica 1
     slide('B', 4, 'Práctica 1: qué aprendes', 'qué aprendes y qué crea', 'De una imagen Docker a una URL privada en Cloud Run', '''

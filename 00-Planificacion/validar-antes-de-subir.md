@@ -28,7 +28,7 @@ Marca cada punto cuando lo hayas comprobado tú. «Hecho» significa comprobado 
 
 ## Repositorio
 - [ ] **Commit:** hay unos 50 archivos modificados sin commitear (texto, diapositivas, PDF, índices, Codespace, guiones). Decidir si se hace uno o varios commits.
-- [ ] **Fusionar `develop` en `main` y subir** (pendiente 9). Hasta entonces los comandos de clonado usan `--branch develop`.
+- [x] **Fusionar `develop` en `main` y subir** (pendiente 9). Hecho: el material está en `main` y los comandos de clonado son un `git clone` normal.
 - [ ] **Credenciales:** has pegado una contraseña de `cursomlops@gmail.com` en este chat; cámbiala. Las credenciales de `gcloud` (ADC) que acabas de crear son de tu cuenta del banco y no tienen nada que ver con el curso.
 
 ## Classroom

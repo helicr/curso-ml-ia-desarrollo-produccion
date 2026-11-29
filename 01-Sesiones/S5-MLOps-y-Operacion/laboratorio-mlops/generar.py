@@ -191,7 +191,7 @@ O = {
     'borrar_db': 'rm data/processed/curso.db',
     'pipe_muestra': 'python -m ia_mlops.pipeline --fuente muestra',
     'cd_raiz': 'cd ..',
-    'switch_develop': 'git switch develop',
+    'switch_main': 'git switch main',
     'pull': 'git pull',
     'rama': f'git switch -c {RAMA_BASE}',
     'mkdir': 'mkdir -p .github/workflows',
@@ -485,7 +485,7 @@ Alias: @champion -> v1
     slide('E', 6, 'Copiar y subir el workflow', 'paso 1 · en la raíz del repositorio', 'Copia `monitoreo.yml` a `.github/workflows` en una rama base', f'''
 ''' + dos_columnas(term('Codespace · terminal bash · RAÍZ del repositorio', [
         '# sal de 04-Proyecto-Base (si estás dentro)', O['cd_raiz'],
-        O['switch_develop'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + callout('Este push **no lanza el workflow**: `lab/mlops-s5` no es una rama de ensayo. **`Run workflow` solo aparece si el archivo está en la rama por defecto**; por eso los ensayos usan ramas.'), mira([
+        O['switch_main'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + callout('Este push **no lanza el workflow**: `lab/mlops-s5` no es una rama de ensayo. **`Run workflow` solo aparece si el archivo está en la rama por defecto**; por eso los ensayos usan ramas.'), mira([
         'En la pestaña **Actions** de tu *fork*, a la izquierda, **«Monitoreo del modelo»**. Si es un *fork*, acepta antes el aviso para **activar las Actions**.',
         'Configuración del repositorio: lo mismo que en S4 (`CONFIGURAR-REPOSITORIO.md`). Aquí **no** hace falta el *environment* `produccion`: no hay despliegue.']) + si_falla([
         '`git push` da 403: el gestor de credenciales tiene otra cuenta (`git-credential-manager github login`).',

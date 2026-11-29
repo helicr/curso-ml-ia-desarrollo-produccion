@@ -16,7 +16,7 @@
 |---|---|---|
 | **A** · Programas | Git · VS Code · Miniconda | CMD o PowerShell |
 | **B** · Conda | solo conda-forge | Anaconda Prompt |
-| **C** · Repositorio | clonar la rama develop | CMD o PowerShell |
+| **C** · Repositorio | clonar el curso | CMD o PowerShell |
 | **D** · Entorno | crear · activar · humo | Anaconda Prompt |
 | **E** · Pruebas para S1 | VS Code · pytest · SQLite · MLflow · dato | Anaconda Prompt + VS Code |
 | **F** · Nube | no bloquea S1 | según el paso |
@@ -170,25 +170,18 @@ conda config --show channels default_channels
 
 _Validación: Receta probada en Linux con conda 26.9.4 (VALIDACION.md); el aviso de términos de servicio solo lo da el Miniconda de Anaconda._
 
-### C1 · Clona el curso y abre la rama develop
+### C1 · Clona el curso y abre la carpeta
 
 **Bloque C (Repositorio) · Terminal:** CMD o PowerShell · **Validación:** Parte probada en Linux · el resto sin probar en Windows
 
-Hasta que `develop` se fusione en `main`, el material está en `develop`. Un `git clone` a secas te deja en `main`, que está casi vacío (comprobado con `git ls-remote` el 09/11/2026).
+El material del curso está en la rama `main`, que es la rama por defecto del repositorio: un `git clone` normal te lo trae todo.
 
 ```text
 cd C:\cursos
-git clone --branch develop https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
+git clone https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
 cd curso-ml-ia-desarrollo-produccion
 git branch --show-current
 code .
-```
-
-**Si ya clonaste y estás en main:**
-
-```text
-git fetch origin
-git switch develop
 ```
 
 **Para traer novedades más adelante:**
@@ -197,14 +190,14 @@ git switch develop
 git pull
 ```
 
-**Debe salir:** `git branch --show-current` imprime **develop** y VS Code abre la carpeta con `01-Sesiones`, `03-Entorno`, `04-Proyecto-Base`…
+**Debe salir:** `git branch --show-current` imprime **main** y VS Code abre la carpeta con `01-Sesiones`, `03-Entorno`, `04-Proyecto-Base`…
 
 **Si falla:**
 
 - Revisa tu conexión y que copiaste la URL entera. Si GitHub te pide iniciar sesión, hazlo con tu cuenta; si dice que no encuentra el repositorio, pide acceso al instructor.
-- Si ves pocas carpetas, estás en `main`: usa la sección «Si ya clonaste».
+- Si ves pocas carpetas, comprueba que estás dentro de la carpeta del repositorio y que `git branch --show-current` dice **main**; si no, `git switch main` y `git pull`.
 
-_Validación: `git clone --branch develop` probado contra GitHub el 09/11/2026 (clon superficial; el repositorio es público y su rama por defecto es main); `switch` probado con un repositorio de prueba. `code .`, en Windows, no._
+_Validación: El clonado se probó contra GitHub el 09/11/2026 (clon superficial; el repositorio es público) cuando el material aún estaba en la rama `develop`; hoy `main`, la rama por defecto, trae el mismo material. `code .`, en Windows, no._
 
 ### D1 · Crea y activa el entorno env-ia-mlops
 
@@ -466,7 +459,7 @@ _Salida real en Linux._
 **Si falla:**
 
 - Otras dimensiones: el archivo está modificado. Recupéralo con `git restore 02-Proyecto-Transversal/datos/bank-marketing/bank-additional-full.csv`.
-- `FileNotFoundError`: no estás en la carpeta del repositorio, o clonaste `main` en lugar de `develop`.
+- `FileNotFoundError`: no estás en la carpeta del repositorio, o la copia del repositorio está incompleta (`git pull` y vuelve a intentarlo).
 
 _Validación: El comando de Python se ejecutó en Linux; `Get-FileHash` es de Windows y no se probó._
 
@@ -547,7 +540,6 @@ gcloud auth list
 | `CondaToSNonInteractiveError` | Términos de servicio de Anaconda sin aceptar. | Haz el bloque B (solo conda-forge) y repite la creación. |
 | `CondaValueError: prefix already exists` | El entorno ya existe. | `conda env update -f 03-Entorno\conda\environment.yml --prune`, o bórralo y créalo. |
 | `ModuleNotFoundError` | Entorno o kernel equivocado. | El prompt debe empezar por (env-ia-mlops). En un cuaderno, elige ese kernel. |
-| Faltan carpetas del curso | Clonaste `main`. | `git fetch origin` y `git switch develop`. |
 | pytest solo muestra puntos | Copia anterior al 13/11/2026. | `git pull`. Debe verse «127 passed». |
 | «la huella no coincide» | El CSV de Bank Marketing se modificó. | `git restore` de ese archivo; no lo guardes con Excel. |
 | `mlflow ui` no abre | Puerto 5000 ocupado o servidor aún arrancando. | `--port 5001`; espera 20 s y refresca. |
@@ -558,7 +550,7 @@ Envía al instructor: (1) el comando que ejecutaste y en qué terminal; (2) el m
 
 ## Listo para S1 cuando…
 
-- [ ] `git --version` responde y `git branch --show-current` dice **develop** _(A1 · C1)_
+- [ ] `git --version` responde y `git branch --show-current` dice **main** _(A1 · C1)_
 - [ ] `code --list-extensions` muestra las 7 extensiones _(A2)_
 - [ ] `conda --version` responde en Anaconda Prompt _(A3)_
 - [ ] `conda activate env-ia-mlops` y la prueba de humo termina en **HUMO OK** _(D1 · D2)_
@@ -586,11 +578,11 @@ Más detalle: `07-Recursos/guias/` (Miniconda, Git y ramas, VS Code, SQLite) y l
 
 ## Qué se probó y qué no
 
-**Probado el 09/11/2026 en Linux, en un entorno creado desde cero con `environment.yml`:** creación del entorno, `HUMO OK`, versiones instaladas frente a las fijadas, pruebas del proyecto base, SQLite, MLflow UI, lectura del CSV de Bank Marketing, registro del kernel, ejecución del cuaderno de prueba y `git clone --branch develop` contra GitHub (clon superficial). **Recapturado el 13/11/2026 en el Codespace del curso** (kernel 6.8.0-1070-azure, 2 núcleos), con la base operacional, los pipelines, la API de S2 y la explotación: todas las salidas que ves arriba (`slides/instalacion/salidas-reales.json`) son de esa recaptura, salvo la creación del entorno, que es la del 09/11/2026. Allí las pruebas dan 127 rápidas y 131 completas.
+**Probado el 09/11/2026 en Linux, en un entorno creado desde cero con `environment.yml`:** creación del entorno, `HUMO OK`, versiones instaladas frente a las fijadas, pruebas del proyecto base, SQLite, MLflow UI, lectura del CSV de Bank Marketing, registro del kernel, ejecución del cuaderno de prueba y `git clone` contra GitHub (clon superficial; la prueba se hizo con la rama `develop`, hoy fusionada en `main`). **Recapturado el 13/11/2026 en el Codespace del curso** (kernel 6.8.0-1070-azure, 2 núcleos), con la base operacional, los pipelines, la API de S2 y la explotación: todas las salidas que ves arriba (`slides/instalacion/salidas-reales.json`) son de esa recaptura, salvo la creación del entorno, que es la del 09/11/2026. Allí las pruebas dan 127 rápidas y 131 completas.
 
 **Sin probar:**
 
 - Nada de esto se ejecutó en un Windows real: ni `winget`, ni «Anaconda Prompt», ni `code`, ni los clics en VS Code o en el navegador.
-- El clonado se probó contra GitHub (clon superficial, Linux): trae la rama `develop` con las carpetas del curso. No se probó en Windows ni el clon completo de principio a fin con una conexión lenta.
+- El clonado se probó contra GitHub (clon superficial, Linux): trae las carpetas del curso (la prueba se hizo con la rama `develop`, hoy fusionada en `main`, la rama por defecto). No se probó en Windows ni el clon completo de principio a fin con una conexión lenta.
 - Los tiempos (creación del entorno, MLflow UI) son de Linux con buena conexión; en clase serán mayores.
 - El aviso de términos de servicio de conda solo lo da el Miniconda de Anaconda; el conda usado aquí viene de conda-forge y no lo reproduce.

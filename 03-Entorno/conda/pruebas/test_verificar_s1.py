@@ -104,10 +104,10 @@ def test_dato_ausente_falla(tmp_path, monkeypatch):
 
 
 # ------------------------------------------------------------------ repositorio, disco, puerto, sqlite, resultado
-def test_repositorio_incompleto_falla_y_dice_que_clonar_la_rama_con_el_material(tmp_path, monkeypatch):
+def test_repositorio_incompleto_falla_y_dice_que_clonar_el_repositorio(tmp_path, monkeypatch):
     monkeypatch.setattr(v, 'RAIZ', tmp_path)
     r = v.c_repositorio(None)
-    assert r[0][0] == v.FALLA and '--branch develop' in r[0][3]
+    assert r[0][0] == v.FALLA and 'git clone https://' in r[0][3] and '--branch' not in r[0][3]
 
 
 def test_ruta_con_espacios_o_onedrive_avisa(tmp_path, monkeypatch):

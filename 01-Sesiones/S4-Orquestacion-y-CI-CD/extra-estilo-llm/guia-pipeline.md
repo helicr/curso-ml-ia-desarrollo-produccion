@@ -59,26 +59,26 @@ Antes de clase: deja abierto el [run real](https://github.com/helicr/curso-ml-ia
 
 ## 3. Pasos para el alumno
 
-El archivo `extra-estilo-llm.yml` y la carpeta del extra estarán en `develop` **cuando el profesor lo publique**. Hasta entonces, el YAML se copia de la rama del profesor:
+El archivo `extra-estilo-llm.yml` y la carpeta del extra estarán en `main` **cuando el profesor lo publique**. Hasta entonces, el YAML se copia de la rama del profesor:
 
 <https://raw.githubusercontent.com/helicr/curso-ml-ia-desarrollo-produccion/lab/extra-estilo-llm/.github/workflows/extra-estilo-llm.yml>
 
-El workflow ejecuta los notebooks desde la carpeta `01-Sesiones/S4-Orquestacion-y-CI-CD/extra-estilo-llm/` **de tu repositorio**. Por eso tu fork debe tener esa carpeta en la rama desde la que partes (cuando el profesor la publique, bastará con sincronizar tu fork con `develop`).
+El workflow ejecuta los notebooks desde la carpeta `01-Sesiones/S4-Orquestacion-y-CI-CD/extra-estilo-llm/` **de tu repositorio**. Por eso tu fork debe tener esa carpeta en la rama desde la que partes (cuando el profesor la publique, bastará con sincronizar tu fork con `main`).
 
 **Antes de empezar (las dos rutas):** entra en la pestaña **Actions** de tu fork. En los forks, GitHub puede tener Actions desactivado al principio: **si ves un aviso** que pide activar los workflows, acéptalo (el texto exacto del botón: **sin verificar**).
 
 ### Ruta A · Solo con la web de GitHub (sin Codespace)
 
-1. **Rama.** En tu fork, en el selector de ramas, elige `develop`, escribe `lab/extra-estilo-llm` y crea la rama a partir de `develop`. **El nombre debe empezar por `lab/`**: es lo que escucha el disparador.
+1. **Rama.** En tu fork, en el selector de ramas, elige `main`, escribe `lab/extra-estilo-llm` y crea la rama a partir de `main`. **El nombre debe empezar por `lab/`**: es lo que escucha el disparador.
 2. **Copiar el YAML.** Abre en otra pestaña la URL *raw* de arriba (o, en el repositorio, el archivo `extra-estilo-llm.yml` y el botón **Raw**), selecciona todo y copia. No lo teclees a mano: la sangría se rompe.
 3. **Crear el archivo.** Ya en tu rama `lab/extra-estilo-llm`: **Add file → Create new file**. Como nombre escribe exactamente `.github/workflows/extra-estilo-llm.yml` (al teclear las `/` GitHub crea las carpetas; el punto inicial y la carpeta `workflows` son obligatorios). Pega el contenido.
-4. **Commit.** **Commit changes…** directamente en la rama `lab/extra-estilo-llm` (no en `develop`).
+4. **Commit.** **Commit changes…** directamente en la rama `lab/extra-estilo-llm` (no en `main`).
 5. **Ver Actions.** Pestaña **Actions** → **Extra S4 · estilo de color con un LLM** → el run de tu commit. Sigue la sección 4.
 
 ### Ruta B · Por terminal (Codespace)
 
 ```bash
-git switch develop
+git switch main
 git pull
 git switch -c lab/extra-estilo-llm
 mkdir -p .github/workflows
@@ -89,7 +89,7 @@ git commit -m "Extra S4: estilo de color con un LLM en GitHub Actions"
 git push -u origin lab/extra-estilo-llm
 ```
 
-Si `cp` dice que el archivo no existe (tu `develop` aún no lo tiene), descárgalo de la rama del profesor:
+Si `cp` dice que el archivo no existe (tu `main` aún no lo tiene), descárgalo de la rama del profesor:
 
 ```bash
 curl -fsSL -o .github/workflows/extra-estilo-llm.yml \

@@ -450,30 +450,30 @@ estilo-lora-adaptador v1: alias «descartado»</pre></div>
 
 <div class="split" style="grid-template-columns:1.05fr .95fr">
  <div class="col">
-  <div class="term"><div class="bar"><em>Terminal · Codespace</em><button class="cp cpall" data-t="git switch develop
+  <div class="term"><div class="bar"><em>Terminal · Codespace</em><button class="cp cpall" data-t="git switch main
 git pull
-git switch -c lab/extra-estilo-llm">⧉ Copiar todo</button></div><div class="tls"><div class="tln"><span class="ps">$</span><code>git switch develop</code><button class="cp" data-t="git switch develop" title="Copiar" aria-label="Copiar la orden">⧉</button></div><div class="tln"><span class="ps">$</span><code>git pull</code><button class="cp" data-t="git pull" title="Copiar" aria-label="Copiar la orden">⧉</button></div><div class="tln"><span class="ps">$</span><code>git switch -c lab/extra-estilo-llm</code><button class="cp" data-t="git switch -c lab/extra-estilo-llm" title="Copiar" aria-label="Copiar la orden">⧉</button></div></div></div>
+git switch -c lab/extra-estilo-llm">⧉ Copiar todo</button></div><div class="tls"><div class="tln"><span class="ps">$</span><code>git switch main</code><button class="cp" data-t="git switch main" title="Copiar" aria-label="Copiar la orden">⧉</button></div><div class="tln"><span class="ps">$</span><code>git pull</code><button class="cp" data-t="git pull" title="Copiar" aria-label="Copiar la orden">⧉</button></div><div class="tln"><span class="ps">$</span><code>git switch -c lab/extra-estilo-llm</code><button class="cp" data-t="git switch -c lab/extra-estilo-llm" title="Copiar" aria-label="Copiar la orden">⧉</button></div></div></div>
   <div class="card"><h3>Antes de empezar</h3><ul class="list"><li>Antes, entra en la pestaña <b>Actions</b> de tu fork: en los forks puede venir desactivado. Si ves un aviso que pide activar los workflows, acéptalo.</li><li>Tu fork debe tener la carpeta del extra en la rama de la que partes.</li></ul></div>
  </div>
  <div class="col">
-  <div class="card"><h3>Sin terminal (solo la web de GitHub)</h3><ul class="list"><li>En tu fork, en el selector de ramas elige <span class="mono">develop</span>, escribe <span class="mono">lab/extra-estilo-llm</span> y crea la rama a partir de <span class="mono">develop</span>.</li></ul></div>
+  <div class="card"><h3>Sin terminal (solo la web de GitHub)</h3><ul class="list"><li>En tu fork, en el selector de ramas elige <span class="mono">main</span>, escribe <span class="mono">lab/extra-estilo-llm</span> y crea la rama a partir de <span class="mono">main</span>.</li></ul></div>
   <div class="callout">El nombre <b>debe empezar por <span class="mono">lab/</span></b>: es lo que escucha el disparador del workflow (<span class="mono">push</span> a <span class="mono">lab/**</span>). Con otro nombre, no se lanza nada.</div>
  </div>
 </div>
 </section>
 
 <section class="slide" data-part="D" data-min="1" data-title="Copiar el workflow"
- data-notes="La ruta del archivo es lo que más falla: tiene que ser punto github barra workflows barra extra-estilo-llm.yml, en la raíz del repositorio y no dentro de la carpeta del extra. Hay dos rutas equivalentes. Desde la web: botón Raw, copiar, Add file, Create new file, pegar y commit en la rama lab. Desde la terminal: la orden con mkdir y cp. Si el develop del alumno todavía no tiene el extra, el plan B es bajar el YAML de la rama del profesor con curl.">
+ data-notes="La ruta del archivo es lo que más falla: tiene que ser punto github barra workflows barra extra-estilo-llm.yml, en la raíz del repositorio y no dentro de la carpeta del extra. Hay dos rutas equivalentes. Desde la web: botón Raw, copiar, Add file, Create new file, pegar y commit en la rama lab. Desde la terminal: la orden con mkdir y cp. Si el main del alumno todavía no tiene el extra, el plan B es bajar el YAML de la rama del profesor con curl.">
 <p class="kick">D · Actions · paso 2 de 4</p><h1>Copiar el YAML a <b>.github/workflows/</b></h1>
 
 <div class="split" style="grid-template-columns:1fr 1fr">
  <div class="col">
-  <div class="card"><h3>Ruta A · en la web de GitHub</h3><ul class="list"><li>En el repositorio, abre <span class="mono">extra-estilo-llm.yml</span> y pulsa <b>Raw</b>; selecciona todo y copia.</li><li>Ya en tu rama <span class="mono">lab/extra-estilo-llm</span>: <b>Add file → Create new file</b>.</li><li>Nombre, exactamente: <span class="mono">.github/workflows/extra-estilo-llm.yml</span> (al teclear las <span class="mono">/</span> GitHub crea las carpetas).</li><li>Pega el contenido y <b>Commit changes…</b> directamente en la rama <span class="mono">lab/extra-estilo-llm</span>, no en <span class="mono">develop</span>.</li></ul></div>
+  <div class="card"><h3>Ruta A · en la web de GitHub</h3><ul class="list"><li>En el repositorio, abre <span class="mono">extra-estilo-llm.yml</span> y pulsa <b>Raw</b>; selecciona todo y copia.</li><li>Ya en tu rama <span class="mono">lab/extra-estilo-llm</span>: <b>Add file → Create new file</b>.</li><li>Nombre, exactamente: <span class="mono">.github/workflows/extra-estilo-llm.yml</span> (al teclear las <span class="mono">/</span> GitHub crea las carpetas).</li><li>Pega el contenido y <b>Commit changes…</b> directamente en la rama <span class="mono">lab/extra-estilo-llm</span>, no en <span class="mono">main</span>.</li></ul></div>
   <div class="callout">No teclees el YAML a mano: la <b>sangría se rompe</b>. Cópialo con <b>Raw</b>.</div>
  </div>
  <div class="col">
   <div class="term"><div class="bar"><em>Ruta B · terminal, desde la raíz del repositorio</em></div><div class="tls"><div class="tln"><span class="ps">$</span><code>mkdir -p .github/workflows &amp;&amp; cp 01-Sesiones/S4-Orquestacion-y-CI-CD/extra-estilo-llm/extra-estilo-llm.yml .github/workflows/</code><button class="cp" data-t="mkdir -p .github/workflows &amp;&amp; cp 01-Sesiones/S4-Orquestacion-y-CI-CD/extra-estilo-llm/extra-estilo-llm.yml .github/workflows/" title="Copiar" aria-label="Copiar la orden">⧉</button></div></div></div>
-  <div class="card falla"><h3>Si falla</h3><ul class="list"><li><span class="mono">cp</span> dice que no existe: tu <span class="mono">develop</span> aún no tiene el extra. Descárgalo de la rama del profesor:</li></ul></div>
+  <div class="card falla"><h3>Si falla</h3><ul class="list"><li><span class="mono">cp</span> dice que no existe: tu <span class="mono">main</span> aún no tiene el extra. Descárgalo de la rama del profesor:</li></ul></div>
   <div class="term"><div class="bar"><em>Plan B · descargar el YAML</em></div><div class="tls"><div class="tln"><span class="ps">$</span><code>curl -fsSL -o .github/workflows/extra-estilo-llm.yml https://raw.githubusercontent.com/helicr/curso-ml-ia-desarrollo-produccion/lab/extra-estilo-llm/.github/workflows/extra-estilo-llm.yml</code><button class="cp" data-t="curl -fsSL -o .github/workflows/extra-estilo-llm.yml https://raw.githubusercontent.com/helicr/curso-ml-ia-desarrollo-produccion/lab/extra-estilo-llm/.github/workflows/extra-estilo-llm.yml" title="Copiar" aria-label="Copiar la orden">⧉</button></div></div></div>
   <p class="small">La ruta del archivo es exacta: con el punto inicial, en la <b>raíz</b> y no dentro de la carpeta del extra.</p>
  </div>

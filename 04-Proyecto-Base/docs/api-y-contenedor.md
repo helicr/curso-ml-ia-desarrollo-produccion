@@ -125,7 +125,7 @@ Si lanzas `curl` justo después de `docker run`, puede salir `Connection reset b
 
 ## El primer workflow
 
-`deploy/github-actions/ci.yml` es una **plantilla**: copia el archivo a `.github/workflows/ci.yml` de tu repositorio (cuya raíz es la carpeta del proyecto). En cada `push` y `pull_request` a `develop` o `main`:
+`deploy/github-actions/ci.yml` es una **plantilla**: copia el archivo a `.github/workflows/ci.yml` de tu repositorio (cuya raíz es la carpeta del proyecto). En cada `push` y `pull_request` a `main`:
 
 1. Instala las dependencias de `requirements-dev.txt` (las mismas versiones que `environment.yml`).
 2. Ejecuta el pipeline completo con el código Python.

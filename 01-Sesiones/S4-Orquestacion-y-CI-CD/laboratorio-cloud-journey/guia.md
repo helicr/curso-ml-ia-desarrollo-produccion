@@ -83,7 +83,7 @@ USUARIO_GH=tu-usuario-de-github
 ```
 
 ```bash
-git clone -q --depth 1 -b develop https://github.com/$USUARIO_GH/curso-ml-ia-desarrollo-produccion.git curso
+git clone -q --depth 1 https://github.com/$USUARIO_GH/curso-ml-ia-desarrollo-produccion.git curso
 ```
 
 ```bash
@@ -117,7 +117,7 @@ grep -nE '^(PROYECTO|FACTURACION|REPO_GITHUB)=' preparar-gcp-s4.sh
 **Qué debes ver.** Solo esas tres líneas, ya con tus valores.
 
 **Si falla.**
-- `Remote branch develop not found` o `Repository not found`: tu *fork* no tiene `develop` o escribiste mal el usuario. (Clonar el *fork* de otra persona en Cloud Shell: **sin verificar**; con el del profesor sí se hizo.)
+- `Repository not found`: escribiste mal el usuario o tu *fork* no existe. (Clonar el *fork* de otra persona en Cloud Shell: **sin verificar**; con el del profesor sí se hizo.)
 - `destination path 'curso' already exists`: ya lo clonaste; haz `cd ~/curso` y `git pull`.
 
 ### 3.2 Ejecutar el script
@@ -221,7 +221,7 @@ Dos trabajos con una aprobación entre ellos:
 
 | Línea | Qué hace |
 |---|---|
-| `on: push: branches: ['lab/cloud-journey/**']` | un push a una rama `lab/cloud-journey/…` lo lanza: ensayo **sin tocar** `develop` ni `main` (también hay `workflow_dispatch`) |
+| `on: push: branches: ['lab/cloud-journey/**']` | un push a una rama `lab/cloud-journey/…` lo lanza: ensayo **sin tocar** `main` (también hay `workflow_dispatch`) |
 | `permissions: id-token: write` (trabajo 2) | deja que GitHub emita el **token OIDC**; sin él no hay WIF |
 | `environment: produccion` | el trabajo **espera** a que una persona apruebe |
 | `google-github-actions/auth@v2` con `workload_identity_provider` y `service_account` | cambia el token de GitHub por **acceso temporal** como `sa-github-despliegue` |
@@ -236,7 +236,7 @@ Dos trabajos con una aprobación entre ellos:
 En **tu terminal (bash) o la del Codespace**, en la raíz del repositorio y **una orden por línea** (en Windows PowerShell 5.1 `&&` no existe):
 
 ```bash
-git switch develop
+git switch main
 ```
 
 ```bash

@@ -30,7 +30,7 @@ DONDE = {
 BLOQUES = {
     'A': ('A', 'Programas', 'Git · VS Code · Miniconda', 'CMD o PowerShell'),
     'B': ('B', 'Conda', 'solo conda-forge', 'Anaconda Prompt'),
-    'C': ('C', 'Repositorio', 'clonar la rama develop', 'CMD o PowerShell'),
+    'C': ('C', 'Repositorio', 'clonar el curso', 'CMD o PowerShell'),
     'D': ('D', 'Entorno', 'crear · activar · humo', 'Anaconda Prompt'),
     'E': ('E', 'Pruebas para S1', 'VS Code · pytest · SQLite · MLflow · dato', 'Anaconda Prompt + VS Code'),
     'F': ('F', 'Nube', 'no bloquea S1', 'según el paso'),
@@ -98,20 +98,18 @@ PASOS = [
          si_falla=['Si no hiciste esto y conda dice <code>CondaToSNonInteractiveError</code>, es este paso.',
                    'Si tu organización necesita licencia de Anaconda, consúltalo antes: otras opciones son aceptar los términos con <code>conda tos accept</code> o usar Miniforge.'],
          val='linux', val_nota='Receta probada en Linux con conda 26.9.4 (VALIDACION.md); el aviso de términos de servicio solo lo da el Miniconda de Anaconda.'),
-    dict(id='C1', bloque='C', titulo='Clona el curso y abre la rama develop', donde='cmd',
-         por_que='Hasta que <code>develop</code> se fusione en <code>main</code>, el material está en <code>develop</code>. Un <code>git clone</code> a secas te deja en '
-                 '<code>main</code>, que está casi vacío (comprobado con <code>git ls-remote</code> el ' + FECHA + ').',
+    dict(id='C1', bloque='C', titulo='Clona el curso y abre la carpeta', donde='cmd',
+         por_que='El material del curso está en la rama <code>main</code>, que es la rama por defecto del repositorio: un <code>git clone</code> normal te lo trae todo.',
          cmds=[dict(c='cd C:\\cursos'),
-               dict(c=f'git clone --branch develop {REPO_URL}'),
+               dict(c=f'git clone {REPO_URL}'),
                dict(c=f'cd {CARPETA_REPO}'),
                dict(c='git branch --show-current'),
                dict(c='code .')],
-         extra=[dict(titulo='Si ya clonaste y estás en main', cmds=[dict(c='git fetch origin'), dict(c='git switch develop')]),
-                dict(titulo='Para traer novedades más adelante', cmds=[dict(c='git pull')])],
-         esperado='<code>git branch --show-current</code> imprime <b>develop</b> y VS Code abre la carpeta con <code>01-Sesiones</code>, <code>03-Entorno</code>, <code>04-Proyecto-Base</code>…',
+         extra=[dict(titulo='Para traer novedades más adelante', cmds=[dict(c='git pull')])],
+         esperado='<code>git branch --show-current</code> imprime <b>main</b> y VS Code abre la carpeta con <code>01-Sesiones</code>, <code>03-Entorno</code>, <code>04-Proyecto-Base</code>…',
          si_falla=['Revisa tu conexión y que copiaste la URL entera. Si GitHub te pide iniciar sesión, hazlo con tu cuenta; si dice que no encuentra el repositorio, pide acceso al instructor.',
-                   'Si ves pocas carpetas, estás en <code>main</code>: usa la sección «Si ya clonaste».'],
-         val='mixto', val_nota='<code>git clone --branch develop</code> probado contra GitHub el ' + FECHA + ' (clon superficial; el repositorio es público y su rama por defecto es main); <code>switch</code> probado con un repositorio de prueba. <code>code .</code>, en Windows, no.'),
+                   'Si ves pocas carpetas, comprueba que estás dentro de la carpeta del repositorio y que <code>git branch --show-current</code> dice <b>main</b>; si no, <code>git switch main</code> y <code>git pull</code>.'],
+         val='mixto', val_nota='El clonado se probó contra GitHub el ' + FECHA + ' (clon superficial; el repositorio es público) cuando el material aún estaba en la rama <code>develop</code>; hoy <code>main</code>, la rama por defecto, trae el mismo material. <code>code .</code>, en Windows, no.'),
     dict(id='D1', dividir=True, bloque='D', titulo='Crea y activa el entorno env-ia-mlops', donde='conda_repo',
          por_que='<code>environment.yml</code> es la receta: Python 3.11 y 23 paquetes con versión fijada, solo de conda-forge. Descarga cientos de MB: '
                  'lánzalo con buena conexión y no lo interrumpas.',
@@ -192,7 +190,7 @@ PASOS = [
          esperado='<code>(41188, 21)</code>: 41 188 filas y 21 columnas (el separador es <code>;</code>), y el reparto de la variable objetivo <code>y</code>.',
          real=['csv'], real_nota='Salida real en Linux.',
          si_falla=['Otras dimensiones: el archivo está modificado. Recupéralo con <code>git restore 02-Proyecto-Transversal/datos/bank-marketing/bank-additional-full.csv</code>.',
-                   '<code>FileNotFoundError</code>: no estás en la carpeta del repositorio, o clonaste <code>main</code> en lugar de <code>develop</code>.'],
+                   '<code>FileNotFoundError</code>: no estás en la carpeta del repositorio, o la copia del repositorio está incompleta (<code>git pull</code> y vuelve a intentarlo).'],
          val='mixto', val_nota='El comando de Python se ejecutó en Linux; <code>Get-FileHash</code> es de Windows y no se probó.'),
     dict(id='E6', dividir=True, bloque='E', titulo='La comprobación final: verificar_s1.py', donde='entorno',
          por_que='Reúne las comprobaciones anteriores y otras (versiones frente a environment.yml, Git, disco, puerto 5000, huella del dato) y dice qué hacer en cada fallo. '
@@ -222,14 +220,13 @@ ERRORES = [
     ('<code>CondaToSNonInteractiveError</code>', 'Términos de servicio de Anaconda sin aceptar.', 'Haz el bloque B (solo conda-forge) y repite la creación.'),
     ('<code>CondaValueError: prefix already exists</code>', 'El entorno ya existe.', '<code>conda env update -f 03-Entorno\\conda\\environment.yml --prune</code>, o bórralo y créalo.'),
     ('<code>ModuleNotFoundError</code>', 'Entorno o kernel equivocado.', 'El prompt debe empezar por (env-ia-mlops). En un cuaderno, elige ese kernel.'),
-    ('Faltan carpetas del curso', 'Clonaste <code>main</code>.', '<code>git fetch origin</code> y <code>git switch develop</code>.'),
     ('pytest solo muestra puntos', 'Copia anterior al ' + FECHA_SALIDAS + '.', '<code>git pull</code>. Debe verse «127 passed».'),
     ('«la huella no coincide»', 'El CSV de Bank Marketing se modificó.', '<code>git restore</code> de ese archivo; no lo guardes con Excel.'),
     ('<code>mlflow ui</code> no abre', 'Puerto 5000 ocupado o servidor aún arrancando.', '<code>--port 5001</code>; espera 20 s y refresca.'),
 ]
 
 LISTA_FINAL = [
-    ('<code>git --version</code> responde y <code>git branch --show-current</code> dice <b>develop</b>', 'A1 · C1'),
+    ('<code>git --version</code> responde y <code>git branch --show-current</code> dice <b>main</b>', 'A1 · C1'),
     ('<code>code --list-extensions</code> muestra las 7 extensiones', 'A2'),
     ('<code>conda --version</code> responde en Anaconda Prompt', 'A3'),
     ('<code>conda activate env-ia-mlops</code> y la prueba de humo termina en <b>HUMO OK</b>', 'D1 · D2'),
@@ -241,7 +238,7 @@ LISTA_FINAL = [
 
 NO_PROBADO = [
     'Nada de esto se ejecutó en un Windows real: ni <code>winget</code>, ni «Anaconda Prompt», ni <code>code</code>, ni los clics en VS Code o en el navegador.',
-    'El clonado se probó contra GitHub (clon superficial, Linux): trae la rama <code>develop</code> con las carpetas del curso. No se probó en Windows ni el clon completo de principio a fin con una conexión lenta.',
+    'El clonado se probó contra GitHub (clon superficial, Linux): trae las carpetas del curso (la prueba se hizo con la rama <code>develop</code>, hoy fusionada en <code>main</code>, la rama por defecto). No se probó en Windows ni el clon completo de principio a fin con una conexión lenta.',
     'Los tiempos (creación del entorno, MLflow UI) son de Linux con buena conexión; en clase serán mayores.',
     'El aviso de términos de servicio de conda solo lo da el Miniconda de Anaconda; el conda usado aquí viene de conda-forge y no lo reproduce.',
 ]

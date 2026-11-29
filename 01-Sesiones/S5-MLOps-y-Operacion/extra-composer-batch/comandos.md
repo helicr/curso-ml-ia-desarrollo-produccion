@@ -30,7 +30,7 @@ python -m ia_mlops.explotacion --corte 2011-12-10 --capacidad 0.1 --sin-guardar-
 
 ## 1 · Construir la imagen del lote  [sin verificar: no hay Docker aquí]
 
-La imagen de la API lleva el modelo pero **no** el SQL ni los datos (su `.dockerignore` los excluye): sola no puede correr el lote. `lote.Dockerfile` parte de la imagen de la API y añade `sql/fs/02_poblar_fs.sql` y `curso.db`. Vale con el Dockerfile de develop (COPY del modelo) y con el multi-etapa (`--build-context modelo=models`) porque parte de la imagen ya construida.
+La imagen de la API lleva el modelo pero **no** el SQL ni los datos (su `.dockerignore` los excluye): sola no puede correr el lote. `lote.Dockerfile` parte de la imagen de la API y añade `sql/fs/02_poblar_fs.sql` y `curso.db`. Vale con el Dockerfile anterior (COPY del modelo) y con el multi-etapa (`--build-context modelo=models`) porque parte de la imagen ya construida.
 
 ```bash
 cd 04-Proyecto-Base

@@ -3,7 +3,7 @@
 Plan de hoy (viernes 20 de noviembre, 10:00–14:00, hora de Perú): recap de S2 en laboratorio, laboratorio de GitHub Actions, GCP de palabra y tarea. **Hoy no se crea nada en GCP:** la migración pasa a S4.
 
 ## Antes de la sesión (docente)
-- [ ] **Codespace propio listo** desde `develop`, ya arrancado (no crear uno nuevo en directo): en `04-Proyecto-Base`, `python -m ia_mlops.operacional` y `python -m ia_mlops.pipeline` **hechos**, con `data/processed/curso.db` y `models/modelo_mlflow/` presentes, y las pruebas rápidas en verde (`python -m pytest -q -m "not lento"`).
+- [ ] **Codespace propio listo** desde `main`, ya arrancado (no crear uno nuevo en directo): en `04-Proyecto-Base`, `python -m ia_mlops.operacional` y `python -m ia_mlops.pipeline` **hechos**, con `data/processed/curso.db` y `models/modelo_mlflow/` presentes, y las pruebas rápidas en verde (`python -m pytest -q -m "not lento"`).
 - [ ] La API y la interfaz de consulta arrancan en el Codespace y responden (es lo que usa el recap).
 - [ ] **Fork propio** del repositorio del curso con Actions **activado** y la rama `lab/actions-s3` preparada según [`laboratorio-github-actions/guia.md`](laboratorio-github-actions/guia.md); al menos una ejecución en rojo y una en verde ya hechas, para enseñarlas si los runners van lentos.
 - [ ] **Capturas de respaldo abiertas** en pestañas: las de los dos laboratorios y las ejecuciones roja y verde del *fork* del docente.

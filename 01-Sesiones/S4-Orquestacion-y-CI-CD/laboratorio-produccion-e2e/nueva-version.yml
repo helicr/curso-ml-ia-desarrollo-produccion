@@ -26,7 +26,7 @@ name: Nueva versión del modelo
 #                          04-Proyecto-Base/models/referencia.json con `python -m ia_mlops.produccion crear` y el historial
 #                          models/historial_versiones.json (`... produccion historial`: la nueva «produccion», la anterior
 #                          «anterior»; es lo que enseña la pestaña «Versiones» del panel). NUNCA hace push a
-#                          develop ni a main: la nueva versión pasa a ser «la de producción» cuando una persona FUSIONA el PR.
+#                          main: la nueva versión pasa a ser «la de producción» cuando una persona FUSIONA el PR.
 #
 #   Entradas:
 #     fuente      muestra  = el CSV pequeño del repositorio (150 clientes). Es la misma fuente de la versión 1: sale «igual».
@@ -493,7 +493,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a develop ni a main)
+      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a main)
       pull-requests: write    # para abrir el pull request
     env:
       ETIQUETA: ${{ needs.entrenar.outputs.etiqueta }}

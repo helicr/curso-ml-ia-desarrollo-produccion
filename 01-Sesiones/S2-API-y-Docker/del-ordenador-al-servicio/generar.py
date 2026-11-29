@@ -72,7 +72,7 @@ def real(clave, fuente=REAL_GHA, clase=''):
     return f'<div class="realbox {clase}"><div class="rk">{esc(fuente)}</div><pre>{esc(SALIDAS[clave])}</pre></div>'
 
 
-CODESPACE = 'Codespace real del curso · rama develop · 14/11/2026'
+CODESPACE = 'Codespace real del curso · 14/11/2026'
 
 
 def img(archivo, alt, alto=None, clase=''):
@@ -394,7 +394,7 @@ def construir():
         'Los avisos `UserWarning` y `WARNING mlflow` son de MLflow: no son errores.',
         '`docker version` responde: el Docker del Codespace está listo.'])}</div>
 </div>''',
-            'Captura real del Codespace del curso, recién creado desde la rama develop. Lo primero que se nota en un Codespace nuevo: la base operacional retail.db no está en el repositorio, hay que crearla con operacional desde la muestra. Después el pipeline entrena y registra el modelo. Que nadie se asuste por los avisos de MLflow. Si docker version no responde, el Codespace se abrió sin el devcontainer: crear otro desde develop.')
+            'Captura real del Codespace del curso, recién creado desde el repositorio del curso. Lo primero que se nota en un Codespace nuevo: la base operacional retail.db no está en el repositorio, hay que crearla con operacional desde la muestra. Después el pipeline entrena y registra el modelo. Que nadie se asuste por los avisos de MLflow. Si docker version no responde, el Codespace se abrió sin el devcontainer: crear otro desde main.')
 
     t1 = term('Dos terminales · con conda activate env-ia-mlops · desde 04-Proyecto-Base', [
         '# terminal 1: la API del modelo',

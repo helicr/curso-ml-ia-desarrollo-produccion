@@ -3,14 +3,14 @@
 Plan (miércoles 25 de noviembre, 10:00–14:00, hora de Perú, según el calendario del repositorio): workflows y aprobación en GitHub Actions, Google Cloud sin claves y tarea del avance 4. Guion propuesto: [`guion.md`](guion.md). Hoja de ruta de laboratorios: [`practica/guia-laboratorio.md`](practica/guia-laboratorio.md).
 
 ## Antes de la sesión (docente)
-- [ ] **Fork propio** del repositorio del curso **copiando `develop`**: al crearlo, **desmarcar «Copy the main branch only»** (si no, el fork no trae `develop`).
+- [ ] **Fork propio** del repositorio del curso con su rama por defecto `main`: basta crearlo con las opciones por defecto (la casilla «Copy the main branch only» ya no importa).
 - [ ] **Actions activado** en el fork (pestaña Actions: aceptar el aviso).
 - [ ] **Environment `produccion`** con **revisores** (nombre exacto, sin tilde): Settings › Environments. Comprobar «1 protection rule». Ver [`laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md`](laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md).
 - [ ] **Permiso de PR**: Settings › Actions › General › Workflow permissions › «Allow GitHub Actions to create and approve pull requests».
 - [ ] Ensayo previo hecho: al menos un run en verde de `puntuar-lote.yml`, uno de `nueva-version.yml` aceptado esperando aprobación y uno rechazado, para enseñarlos si los runners van lentos. **Ningún run antiguo esperando aprobación** (bloquearía los del mismo grupo `concurrency`).
 - [ ] **Google Cloud**: cuenta de Google con Google Cloud activado según [`preparar-gcp-para-s4.md`](../S3-Despliegue-y-Redes-Neuronales/preparar-gcp-para-s4.md); proyecto del curso, facturación vinculada y región `southamerica-west1`. Preparado con [`preparar-gcp-s4.sh`](laboratorio-cloud-journey/preparar-gcp-s4.sh) y el repositorio `curso` de Artifact Registry ([`CONFIGURAR-GCP.md`](laboratorio-cloud-journey/CONFIGURAR-GCP.md)). Comprobar que no queda un pool WIF en estado `DELETED` sin restaurar (el script actual lo restaura).
 - [ ] Las **cinco variables** `GCP_…` creadas en el fork (Repository variables, no secretos).
-- [ ] **Codespace propio** listo desde `develop`, ya arrancado.
+- [ ] **Codespace propio** listo desde `main`, ya arrancado.
 - [ ] **Capturas de respaldo abiertas** de las piezas B y C (están en las carpetas `img/` de cada laboratorio).
 - [ ] Enlaces abiertos: [`teoria/README.md`](teoria/README.md), [`clase-onpremise-a-nube/index.html`](clase-onpremise-a-nube/index.html), [`laboratorio-produccion-e2e/index.html`](laboratorio-produccion-e2e/index.html), [`laboratorio-cloud-journey/index.html`](laboratorio-cloud-journey/index.html), [`tarea/README.md`](tarea/README.md) y [`guion.md`](guion.md).
 - [ ] Repasar el bloque de Google Cloud sin cifras: nada de precios, créditos ni cuotas; «consulta la página oficial». Tener presente que el crédito de la prueba **no cubre Vertex AI ni Gemini** en cuentas dadas de alta desde el 16/11/2026 y que Gemini **no está en Santiago**.
@@ -19,7 +19,7 @@ Plan (miércoles 25 de noviembre, 10:00–14:00, hora de Perú, según el calend
 
 ## Antes de la sesión (alumnado)
 - [ ] Avance 3 entregado (miércoles 25, 10:00, hora de Perú) con el formulario de Google del curso.
-- [ ] Cuenta de GitHub con la sesión iniciada y un *fork* del repositorio del curso con **`develop`** (al crearlo, desmarcar «Copy the main branch only»), con **Actions activado**.
+- [ ] Cuenta de GitHub con la sesión iniciada y un *fork* del repositorio del curso (rama `main`), con **Actions activado**.
 - [ ] Codespace del curso que arranca.
 - [ ] Cuenta de Google con Google Cloud activado (según [`preparar-gcp-para-s4.md`](../S3-Despliegue-y-Redes-Neuronales/preparar-gcp-para-s4.md)); si no, lo dices y sigues como observador.
 - [ ] El repositorio de tu caso propio en GitHub con tu workflow de pruebas de S3.

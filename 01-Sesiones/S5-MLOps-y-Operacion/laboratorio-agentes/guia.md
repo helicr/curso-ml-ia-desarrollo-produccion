@@ -481,7 +481,7 @@ Antes de nada, configura el repositorio **una vez** como en S4 (el *environment*
 Terminal **bash** (Codespace, Linux o Git Bash), en la raíz del repositorio:
 
 ```bash
-git switch develop
+git switch main
 git pull
 git switch -c lab/agente-s5
 mkdir -p .github/workflows
@@ -567,7 +567,7 @@ Tras aprobar: **publicar** (12 s) sube `ghcr.io/helicr/interfaz-agente:v2-68d300
 
 ### 7.7 Fusionar el PR
 
-El PR no cambia ni `develop` ni `main`: va contra la rama del ensayo.
+El PR no cambia `main`: va contra la rama del ensayo.
 
 1. Pestaña **Pull requests** → el PR nº 4.
 2. Revisa **Files changed**: dos archivos, `agentes/referencia-agente.json` (el agente v2 y sus métricas) y `agentes/historial-agente.json` (la v2 queda `produccion` y la v1, `anterior`).

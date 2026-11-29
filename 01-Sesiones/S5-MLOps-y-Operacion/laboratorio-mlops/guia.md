@@ -411,7 +411,7 @@ Terminal **bash**, en la **raíz del repositorio** (sal de `04-Proyecto-Base`):
 
 ```bash
 cd ..
-git switch develop
+git switch main
 git pull
 git switch -c lab/mlops-s5
 mkdir -p .github/workflows

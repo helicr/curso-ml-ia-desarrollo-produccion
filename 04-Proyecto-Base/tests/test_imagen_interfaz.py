@@ -77,7 +77,7 @@ def test_el_codigo_sale_del_clon_por_defecto_y_el_clon_no_queda_en_la_imagen():
     nombres = {n: b for n, b, _ in _etapas(texto())}
     assert nombres.get('fuente') == 'fuente-${FUENTE}' and nombres.get('fuente-contexto') == 'scratch' and 'fuente-git' in nombres
     args = [r for i, r in _etapa(texto(), 'fuente-git') if i == 'ARG']
-    assert 'REF=develop' in args and 'CARPETA=04-Proyecto-Base' in args
+    assert 'REF=main' in args and 'CARPETA=04-Proyecto-Base' in args
     orden = _orden_del_clon(texto())
     assert any(' fetch ' in o and '--depth 1' in o and '"$REF"' in o for o in orden)
     assert orden[-1] == 'rm -rf /tmp/repo'
@@ -164,7 +164,7 @@ def comprobar_build_del_compose(ruta, servicios_api, servicios_interfaz, datos):
     for nombre in servicios_api + servicios_interfaz:
         b = datos['services'][nombre]['build'] if nombre in datos['services'] else datos[nombre]['build']
         assert b['args']['FUENTE'] == '${FUENTE:-contexto}', (ruta.name, nombre)
-        assert b['args']['REF'] == '${REF:-develop}', (ruta.name, nombre)
+        assert b['args']['REF'] == '${REF:-main}', (ruta.name, nombre)
         assert b['args']['REPO_URL'].startswith('${REPO_URL:-https://github.com/'), (ruta.name, nombre)
         assert 'GIT_TOKEN' not in str(b) and 'token' not in str(b['args']).lower()     # el token nunca como argumento
         if nombre in servicios_api:

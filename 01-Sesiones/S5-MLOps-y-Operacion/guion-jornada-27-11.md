@@ -6,7 +6,7 @@ Orden de la jornada:
 
 | Parte | Qué | Dónde está el material |
 |---|---|---|
-| **0** | Arranque y **replicar los repositorios** (fork, `develop`, Actions, *environment*) | [`laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md`](../S4-Orquestacion-y-CI-CD/laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md) · [`checklist.md`](checklist.md) |
+| **0** | Arranque y **replicar los repositorios** (fork, `main`, Actions, *environment*) | [`laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md`](../S4-Orquestacion-y-CI-CD/laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md) · [`checklist.md`](checklist.md) |
 | **1A** | **Laboratorio de los Dockerfiles** (lo que modificamos) | [guía de Docker y kind](../../03-Entorno/guia-docker-kubernetes-gke/index.html) · [`04-Proyecto-Base/docs/api-y-contenedor.md`](../../04-Proyecto-Base/docs/api-y-contenedor.md) |
 | **1B** | **Lo que quedó a medias de GitHub Actions** (producción e2e) | [`laboratorio-produccion-e2e/guia.md`](../S4-Orquestacion-y-CI-CD/laboratorio-produccion-e2e/guia.md) |
 | **2** | **Recap de S4** | [`recap-final`](../recap/recap-final/index.html), pestaña **S4** |
@@ -17,7 +17,7 @@ Orden de la jornada:
 
 ## Antes de empezar (esta mañana, 30 minutos)
 
-- [ ] **Tu Codespace/entorno** al día: `git pull origin develop` (debes estar en `3c46cd4` o posterior) y `bash .devcontainer/verificar.sh` (cinco `[OK   ]` y «Fallos: 0»).
+- [ ] **Tu Codespace/entorno** al día: `git pull origin main` (debes estar en `3c46cd4` o posterior) y `bash .devcontainer/verificar.sh` (cinco `[OK   ]` y «Fallos: 0»).
 - [ ] **Modelo y datos de la muestra:** `cd 04-Proyecto-Base`, `python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline` (unos 30 s) y `ls models/modelo_mlflow models/metadatos.json`.
 - [ ] **El laboratorio A necesita los datos completos para la «v2 de verdad»:** `python -m ia_mlops.dataset descargar` y `python -m ia_mlops.pipeline --fuente completo` tardó **437 s** en el ensayo (≈7 min). Déjalo para **después** de L1 y L2 (esos usan la muestra) o lánzalo en una segunda terminal mientras hablas. **Cuidado:** tras `--fuente completo`, volver a `--fuente muestra` falla con R03 si no borras antes `data/processed/curso.db` (guía del laboratorio, apartado 4.6).
 - [ ] **El registro de MLflow sin alias `champion`** (es el estado de partida del laboratorio A): comprueba con `python -m ia_mlops.alias_modelo mostrar` («Alias: ninguno»).
@@ -28,17 +28,17 @@ Orden de la jornada:
 
 ## Parte 0 · Arranque y replicar los repositorios
 
-**Objetivo:** que **cada persona** tenga su propio repositorio listo para trabajar: un *fork* con la rama `develop`, Actions habilitado y el *environment* `produccion`.
+**Objetivo:** que **cada persona** tenga su propio repositorio listo para trabajar: un *fork* con la rama `main`, Actions habilitado y el *environment* `produccion`.
 
 1. **Di:** «Trabajáis en vuestro *fork*, no en el mío. Todo lo que lancemos hoy corre en vuestro GitHub, con vuestros minutos de Actions».
-2. **Haz** (quien no tenga fork): en `https://github.com/helicr/curso-ml-ia-desarrollo-produccion` → **Fork** → **desmarca «Copy the main branch only»** (si no, no trae `develop`) → **Create fork**.
-3. **Haz** (quien ya tiene fork, para ponerlo al día): botón **Sync fork** en su página de GitHub, rama `develop`; o en la terminal `git remote add upstream https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git`, `git fetch upstream` y `git switch develop && git merge --ff-only upstream/develop`.
-4. **Haz:** abrir un Codespace del fork (rama `develop`) o clonar: `git clone https://github.com/<usuario>/curso-ml-ia-desarrollo-produccion.git` y `git switch develop`.
+2. **Haz** (quien no tenga fork): en `https://github.com/helicr/curso-ml-ia-desarrollo-produccion` → **Fork** → **Create fork**.
+3. **Haz** (quien ya tiene fork, para ponerlo al día): botón **Sync fork** en su página de GitHub, rama `main`; o en la terminal `git remote add upstream https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git`, `git fetch upstream` y `git switch main && git merge --ff-only upstream/main`.
+4. **Haz:** abrir un Codespace del fork (rama `main`) o clonar: `git clone https://github.com/<usuario>/curso-ml-ia-desarrollo-produccion.git` y `git switch main`.
 5. **Haz** (configurar el repositorio, **una vez**): **Settings › Actions › General** → permitir acciones y, en **Workflow permissions**, marcar **Allow GitHub Actions to create and approve pull requests**; **Settings › Environments › New environment** → `produccion` (sin tilde) → **Required reviewers** (tú mismo) → **Save protection rules**. Capturas en [`CONFIGURAR-REPOSITORIO.md`](../S4-Orquestacion-y-CI-CD/laboratorio-produccion-e2e/CONFIGURAR-REPOSITORIO.md).
 6. **Debes ver:** en **Settings › Environments**, `produccion` con «1 protection rule»; en la pestaña **Actions**, los workflows listados.
-7. **Si falla:** el fork no trae `develop` → rehacerlo con la casilla desmarcada; Actions desactivado en el fork → aceptar el aviso de la pestaña **Actions**; `git push` da 403 → otra cuenta en el gestor de credenciales (`git-credential-manager github login --username <usuario> --device`).
+7. **Si falla:** Actions desactivado en el fork → aceptar el aviso de la pestaña **Actions**; `git push` da 403 → otra cuenta en el gestor de credenciales (`git-credential-manager github login --username <usuario> --device`).
 
-**Punto de control:** pasa lista: ¿todos con fork, `develop` y `produccion`? No sigas hasta que lo estén.
+**Punto de control:** pasa lista: ¿todos con fork, `main` y `produccion`? No sigas hasta que lo estén.
 
 ## Parte 1A · Laboratorio de los Dockerfiles (lo que modificamos)
 
@@ -61,7 +61,7 @@ Orden de la jornada:
 - **Pregunta al aula:** «¿hay `git` dentro?» (no: la etapa que clona se descarta) y «¿de dónde salió el modelo?» (del contexto `modelo`).
 
 ### 1A.3 · Lo mismo en Actions, con el commit exacto
-- **Haz:** el workflow vive en `develop` (no en `main`, que es la rama por defecto de un *fork*), así que **el botón «Run workflow» no aparece**. Se dispara con un `push` a `develop` que toque `04-Proyecto-Base/deploy/docker/**` o el propio workflow. En tu fork, desde la raíz del repositorio: `echo "# ensayo" >> .github/workflows/validar-dos-contenedores.yml`, `git add .github/workflows/validar-dos-contenedores.yml`, `git commit -m "Ensayo: validar API e interfaz en dos contenedores"` y `git push origin develop`. Mientras corre, abre el YAML: señala `--build-arg REF="${GITHUB_SHA}"`, `--build-context modelo=models`, `--secret id=git_token,env=GIT_TOKEN` y, en el paso de compose, `FUENTE: git`.
+- **Haz:** el workflow vive en `main`, la rama por defecto de un *fork*, así que **el botón «Run workflow» sí aparece** (el workflow declara `workflow_dispatch`); también se dispara con un `push` a `main` que toque `04-Proyecto-Base/deploy/docker/**` o el propio workflow. En tu fork, desde la raíz del repositorio: `echo "# ensayo" >> .github/workflows/validar-dos-contenedores.yml`, `git add .github/workflows/validar-dos-contenedores.yml`, `git commit -m "Ensayo: validar API e interfaz en dos contenedores"` y `git push origin main`. Mientras corre, abre el YAML: señala `--build-arg REF="${GITHUB_SHA}"`, `--build-context modelo=models`, `--secret id=git_token,env=GIT_TOKEN` y, en el paso de compose, `FUENTE: git`.
 - **Debes ver:** todos los pasos en verde (en el repositorio del profesor lo fue en `3c46cd4`). El *Job Summary* resume lo comprobado.
 - **Di (la lección):** «La imagen que se prueba es **el commit**, no “lo que tengo en mi carpeta”: reproducible y auditable».
 - **Si falla:** lee el paso que falló; sospecha primero de la **red** (el clon) o de que `models/` no se generó en el job. Anótalo en el registro de incidencias.

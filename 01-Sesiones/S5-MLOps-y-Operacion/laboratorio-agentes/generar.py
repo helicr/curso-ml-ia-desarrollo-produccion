@@ -136,7 +136,7 @@ O = {
     'eval_solo': 'python -m ia_mlops.agente.evaluacion evaluar --llm ollama --solo n01 n04 t02 --sin-mlflow',
     'eval_real': 'python -m ia_mlops.agente.evaluacion evaluar --llm ollama --json evaluacion.json',
     'comparar': 'python -m ia_mlops.agente.evaluacion comparar --resultados evaluacion.json --json decision.json',
-    'switch_develop': 'git switch develop',
+    'switch_main': 'git switch main',
     'pull': 'git pull',
     'rama': f'git switch -c {RAMA_BASE}',
     'mkdir': 'mkdir -p .github/workflows',
@@ -662,7 +662,7 @@ Un texto que llega en los datos no es una orden...
   <div class="callout"><b>Antes</b>, una vez, como en S4: el <i>environment</i> <span class="mono">produccion</span> con revisores y el permiso de las Actions para abrir PR (<span class="mono">CONFIGURAR-REPOSITORIO.md</span>). <b>Ningún secreto</b>: el LLM es local.</div>
  </div>
  <div class="col">''' + term('Terminal bash · en la raíz del repositorio', [
-        O['switch_develop'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + mira([
+        O['switch_main'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + mira([
         'Los cuatro workflows «Agente · …» en la pestaña **Actions**. Este push **no lanza ninguno de los cuatro**: `lab/agente-s5` no es una rama de ensayo.']) + si_falla([
         '`git push` da **403**: el gestor de credenciales tiene otra cuenta; `git-credential-manager github login --username <tu-usuario> --device`.']) + '''
  </div></div>''',
@@ -713,7 +713,7 @@ Un texto que llega en los datos no es una orden...
  {mira(['PR **nº 4** «Referencia del agente: v2-68d30075097172de», de `github-actions[bot]`, desde `referencia-agente/v2-45069539053`.', 'Tabla v1 → v2: herramienta **80 → 90 %**, argumentos **70 → 80 %**.'], 'El PR')}
  {mira(['Cambia `referencia-agente.json` e `historial-agente.json`.', 'El PR **no** incluye el cambio de prompt: solo la ficha y el historial.'], 'Los archivos')}
 </div>''',
-          'Tras aprobar, el trabajo tres sube la imagen ya probada a GHCR con la etiqueta v2 guion huella, y el cuatro abre un pull request desde una rama nueva. Fíjese en la duración total, catorce horas y diecinueve minutos: es el tiempo que el run estuvo esperando la aprobación, no trabajo; el trabajo real son unos catorce minutos. El PR cambia solo la ficha de referencia y el historial: el cambio de prompt no entra porque se aplicó en el runner como atajo. Es un PR contra la rama de ensayo, nunca contra develop ni main.')
+          'Tras aprobar, el trabajo tres sube la imagen ya probada a GHCR con la etiqueta v2 guion huella, y el cuatro abre un pull request desde una rama nueva. Fíjese en la duración total, catorce horas y diecinueve minutos: es el tiempo que el run estuvo esperando la aprobación, no trabajo; el trabajo real son unos catorce minutos. El PR cambia solo la ficha de referencia y el historial: el cambio de prompt no entra porque se aplicó en el runner como atajo. Es un PR contra la rama de ensayo, nunca contra main.')
 
     slide('G', 4, 'Fusionar el PR', 'la v2 pasa a ser la de producción', 'Fusionar el PR: ahora sí es la de producción', '''
 <div class="split" style="grid-template-columns:.9fr 1.1fr">
@@ -724,7 +724,7 @@ Un texto que llega en los datos no es una orden...
    <li><b>Merge pull request</b></li>
    <li><b>Confirm merge</b></li></ol></div>
   <div class="callout">Hasta fusionar, la v2 existe en GHCR pero <b>no está en producción</b>: la ficha sigue diciendo v1. «En producción» es la <b>imagen</b> <span class="mono">interfaz-agente:v&lt;N&gt;-&lt;huella&gt;</span> <b>más</b> la ficha en git.</div>
-  <div class="callout">El PR va contra la <b>rama de ensayo</b>: ni <span class="mono">develop</span> ni <span class="mono">main</span>.</div>
+  <div class="callout">El PR va contra la <b>rama de ensayo</b>: ni <span class="mono">main</span>.</div>
   <div class="callout" style="border-left-color:var(--aviso);background:#fffaf0"><b>Ojo:</b> el PR solo cambia la <b>ficha</b> y el historial. El prompt v2 se aplicó <b>solo en el runner</b> (<span class="mono">aplicar_prompt.py</span>): en git, <span class="mono">agente.py</span> sigue con el prompt v1. En un proyecto real, el cambio de prompt llega en <b>el mismo PR</b> que su ficha.</div>
  </div>
  <div class="col">

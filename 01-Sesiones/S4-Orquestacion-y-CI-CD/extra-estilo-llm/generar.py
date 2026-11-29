@@ -91,7 +91,7 @@ O = {
                       '-p MODELO "$MODELO" -p N_EJEMPLOS "$N_EJEMPLOS" -p N_FRASES 500 -p EPOCAS 2 -p FORMATO facil'),
     'mlflow': 'mlflow ui --backend-store-uri "sqlite:///$ESTILO_TRABAJO/mlflow.db"',
     # --- GitHub Actions ---
-    'base': 'git switch develop',
+    'base': 'git switch main',
     'pull': 'git pull',
     'rama': 'git switch -c lab/extra-estilo-llm',
     'cp': f'mkdir -p .github/workflows && cp {CARPETA}/extra-estilo-llm.yml .github/workflows/',
@@ -617,7 +617,7 @@ def construir():
           'Tu fork debe tener la carpeta del extra en la rama de la que partes.'], 'Antes de empezar')}
  </div>
  <div class="col">
-  {hazlo(['En tu fork, en el selector de ramas elige `develop`, escribe `lab/extra-estilo-llm` y crea la rama a partir de `develop`.'], 'Sin terminal (solo la web de GitHub)')}
+  {hazlo(['En tu fork, en el selector de ramas elige `main`, escribe `lab/extra-estilo-llm` y crea la rama a partir de `main`.'], 'Sin terminal (solo la web de GitHub)')}
   <div class="callout">El nombre <b>debe empezar por <span class="mono">lab/</span></b>: es lo que escucha el disparador del workflow (<span class="mono">push</span> a <span class="mono">lab/**</span>). Con otro nombre, no se lanza nada.</div>
  </div>
 </div>''',
@@ -629,17 +629,17 @@ def construir():
   {hazlo(['En el repositorio, abre `extra-estilo-llm.yml` y pulsa **Raw**; selecciona todo y copia.',
           'Ya en tu rama `lab/extra-estilo-llm`: **Add file → Create new file**.',
           'Nombre, exactamente: `.github/workflows/extra-estilo-llm.yml` (al teclear las `/` GitHub crea las carpetas).',
-          'Pega el contenido y **Commit changes…** directamente en la rama `lab/extra-estilo-llm`, no en `develop`.'], 'Ruta A · en la web de GitHub')}
+          'Pega el contenido y **Commit changes…** directamente en la rama `lab/extra-estilo-llm`, no en `main`.'], 'Ruta A · en la web de GitHub')}
   <div class="callout">No teclees el YAML a mano: la <b>sangría se rompe</b>. Cópialo con <b>Raw</b>.</div>
  </div>
  <div class="col">
   {term('Ruta B · terminal, desde la raíz del repositorio', ['cp'])}
-  {falla(['`cp` dice que no existe: tu `develop` aún no tiene el extra. Descárgalo de la rama del profesor:'])}
+  {falla(['`cp` dice que no existe: tu `main` aún no tiene el extra. Descárgalo de la rama del profesor:'])}
   {term('Plan B · descargar el YAML', ['curl'])}
   <p class="small">La ruta del archivo es exacta: con el punto inicial, en la **raíz** y no dentro de la carpeta del extra.</p>
  </div>
 </div>''',
-          'La ruta del archivo es lo que más falla: tiene que ser punto github barra workflows barra extra-estilo-llm.yml, en la raíz del repositorio y no dentro de la carpeta del extra. Hay dos rutas equivalentes. Desde la web: botón Raw, copiar, Add file, Create new file, pegar y commit en la rama lab. Desde la terminal: la orden con mkdir y cp. Si el develop del alumno todavía no tiene el extra, el plan B es bajar el YAML de la rama del profesor con curl.')
+          'La ruta del archivo es lo que más falla: tiene que ser punto github barra workflows barra extra-estilo-llm.yml, en la raíz del repositorio y no dentro de la carpeta del extra. Hay dos rutas equivalentes. Desde la web: botón Raw, copiar, Add file, Create new file, pegar y commit en la rama lab. Desde la terminal: la orden con mkdir y cp. Si el main del alumno todavía no tiene el extra, el plan B es bajar el YAML de la rama del profesor con curl.')
 
     slide('D', 1, 'Commit y push', 'D · Actions · paso 3 de 4', 'Commit y **push**: ahí arranca el run', f'''
 <div class="split" style="grid-template-columns:1.1fr .9fr">

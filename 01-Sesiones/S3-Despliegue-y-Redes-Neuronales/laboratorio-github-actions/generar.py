@@ -192,7 +192,7 @@ def construir():
  <div class="chips"><span class="tag">90 min</span><span class="tag">rama <span class="mono">{RAMA}</span></span><span class="tag">Codespace</span><span class="tag">sin GCP</span></div>
  <div class="card" style="margin-top:22px"><h3>Cómo seguirla</h3><p class="small">Cada orden lleva <b>⧉</b> para copiarla en la terminal del Codespace. <b>← →</b> avanzan · <b>O</b> índice · <b>S</b> notas · <b>F</b> pantalla completa · clic en una captura para ampliarla y <b>Esc</b> para cerrarla. Todo está también en texto en <span class="mono">guia.md</span>, junto a esta presentación.</p></div>
 </div>''',
-          'Laboratorio de 90 minutos. En S2 no dimos GitHub Actions: hoy es la primera vez que lo ven. Formato romper y arreglar: lo importante no es escribir YAML de memoria, sino entender qué hace cada línea, leer un registro rojo y arreglar el código sin borrar la prueba. Que cada persona tenga abierto su Codespace de su fork, en develop. Publicar imágenes y desplegar es de S4: hoy solo pruebas.')
+          'Laboratorio de 90 minutos. En S2 no dimos GitHub Actions: hoy es la primera vez que lo ven. Formato romper y arreglar: lo importante no es escribir YAML de memoria, sino entender qué hace cada línea, leer un registro rojo y arreglar el código sin borrar la prueba. Que cada persona tenga abierto su Codespace de su fork, en main. Publicar imágenes y desplegar es de S4: hoy solo pruebas.')
 
     slide('A', 2, 'El plan', 'Lo que vas a hacer', 'Verde → rojo → verde, en ocho pasos', '''
 <div class="grid2">
@@ -248,19 +248,19 @@ def construir():
 <div class="split" style="grid-template-columns:1fr 1fr">
  <div class="card">''' + tabla(['Línea', 'Qué hace'], [
         ['`name: Pruebas del proyecto`', 'el nombre que verás en la pestaña Actions'],
-        ["`on: push: branches: ['lab/**']`", 'se dispara con cada `push` a una rama que empiece por `lab/`; `develop` y `main` **no**'],
+        ["`on: push: branches: ['lab/**']`", 'se dispara con cada `push` a una rama que empiece por `lab/`; `main` **no**'],
         ['`workflow_dispatch:`', 'botón para lanzarlo a mano; GitHub solo lo muestra si el archivo está en la rama principal (hoy no lo usamos)'],
         ['`permissions: contents: read`', 'solo **leer** el repositorio: mínimo privilegio'],
         ['`runs-on: ubuntu-latest`', 'una máquina Linux nueva de GitHub'],
         ['`timeout-minutes: 10`', 'si algo se cuelga, se corta a los 10 minutos']]) + '''</div>
  <div class="col">
   <div class="card"><h3>No choca con los workflows del curso</h3>''' + tabla(['Workflow', 'Se dispara con'], [
-        ['`validar-dos-contenedores.yml`', '`push` a `develop`'],
+        ['`validar-dos-contenedores.yml`', '`push` a `main`'],
         ['`validar-codespace.yml`', '*pull requests*'],
         ['`validar-windows.yml`', 'cambios en `03-Entorno/`']]) + '''<p class="small" style="margin-top:8px">En la rama <span class="mono">lab/actions-s3</span> solo debería aparecer <b>Pruebas del proyecto</b>.</p></div>
-  <div class="callout">El filtro de ramas es la decisión de diseño: probamos en una rama aparte sin tocar <span class="mono">develop</span>.</div>
+  <div class="callout">El filtro de ramas es la decisión de diseño: probamos en una rama aparte sin tocar <span class="mono">main</span>.</div>
  </div></div>''',
-          'Primera mitad del archivo: cuándo y con qué permisos. El filtro lab/** hace que el laboratorio no se mezcle con nada: ni develop ni main lo disparan. Permisos: por defecto un workflow puede tener más permisos de los que necesita; aquí solo lee. El timeout evita que una prueba colgada consuma minutos durante horas. La tabla de la derecha es para quien se pregunte si van a saltar otros workflows del curso en su fork: no deberían, y en la pestaña Actions lo comprobamos.')
+          'Primera mitad del archivo: cuándo y con qué permisos. El filtro lab/** hace que el laboratorio no se mezcle con nada: ni main lo dispara. Permisos: por defecto un workflow puede tener más permisos de los que necesita; aquí solo lee. El timeout evita que una prueba colgada consuma minutos durante horas. La tabla de la derecha es para quien se pregunte si van a saltar otros workflows del curso en su fork: no deberían, y en la pestaña Actions lo comprobamos.')
 
     slide('B', 4, 'Los cuatro pasos', 'Anatomía · 2', 'Los cuatro pasos del job', '''
 <div class="grid2">
@@ -293,11 +293,11 @@ def construir():
 <div class="split" style="grid-template-columns:1fr 1fr">
  <div class="col">
   <div class="card"><h3>1 · Fork</h3><p class="small">Si no tienes tu copia del repositorio del curso en tu cuenta, créala con <b>Fork</b>. El laboratorio se hace <b>en tu fork</b>: los runs corren en tu cuenta.</p></div>
-  <div class="card"><h3>2 · Codespace</h3><p class="small">Ábrelo <b>desde tu fork</b>, en <span class="mono">develop</span>. Trabaja en la raíz: <span class="mono">/workspaces/&lt;tu-repositorio&gt;</span>.</p></div>
+  <div class="card"><h3>2 · Codespace</h3><p class="small">Ábrelo <b>desde tu fork</b>, en <span class="mono">main</span>. Trabaja en la raíz: <span class="mono">/workspaces/&lt;tu-repositorio&gt;</span>.</p></div>
   <div class="card"><h3>3 · Actions en el fork</h3><p class="small">En los forks, GitHub puede tener Actions desactivado al principio. Entra en la pestaña <b>Actions</b>: <b>si ves un aviso</b> que pide activar los workflows, acéptalo. Si no hay aviso, nada que hacer.</p></div>
  </div>
- <div class="col">''' + term('Terminal del Codespace · en la raíz del repositorio', ['git switch develop', 'git pull', 'git status']) + mira([
-        '`On branch develop` y nada pendiente.',
+ <div class="col">''' + term('Terminal del Codespace · en la raíz del repositorio', ['git switch main', 'git pull', 'git status']) + mira([
+        '`On branch main` y nada pendiente.',
         'Si `git status` enseña cambios tuyos de otras sesiones, haz commit o guárdalos antes (`git stash`).']) + '''
  </div></div>''',
           'Dé tiempo: es donde más se atasca la gente. Comprobar tres cosas: que trabajan en su fork y no en el repositorio del curso (no tendrían permiso para subir), que el Codespace es de ese fork y que Actions está activado. El texto exacto del aviso de GitHub para activar Actions en un fork no lo afirmo aquí: que lo lean en su pantalla. Si alguien no tiene fork, que lo cree ahora y abra un Codespace nuevo.')
@@ -317,7 +317,7 @@ def construir():
  </div>
  <div class="capcol">{rotulo_capturas(['a01-rama.webp', 'a02-yaml.webp'])}{cap('a01-rama.webp', 220)}{cap('a02-yaml.webp', 220)}</div>
 </div>''',
-          'La rama primero: así develop no se toca. Dos formas de crear el archivo: copiarlo de la carpeta del laboratorio si el fork está al día, o abrirlo vacío con code y pegar el contenido con el botón Copiar el archivo de la diapositiva del workflow. Pida que miren la sangría en el editor. Si en la captura el archivo se creó de otra forma, explique que el resultado es el mismo archivo.')
+          'La rama primero: así main no se toca. Dos formas de crear el archivo: copiarlo de la carpeta del laboratorio si el fork está al día, o abrirlo vacío con code y pegar el contenido con el botón Copiar el archivo de la diapositiva del workflow. Pida que miren la sangría en el editor. Si en la captura el archivo se creó de otra forma, explique que el resultado es el mismo archivo.')
 
     slide('C', 4, 'Paso 3 · Commit y push', 'Paso 3 · subir', 'Commit y push: aquí se dispara', f'''
 <div class="split" style="grid-template-columns:.95fr 1.05fr">
@@ -330,7 +330,7 @@ def construir():
  </div>
  <div class="capcol">{rotulo_capturas(['a03-push.webp'])}{cap('a03-push.webp', 400)}</div>
 </div>''',
-          'Este push es el disparador: la rama empieza por lab/, así que el filtro del workflow se cumple. Que nadie haga push a develop. Si alguien no tiene permiso para subir, casi seguro está en el repositorio del curso y no en su fork: git remote -v lo dice.')
+          'Este push es el disparador: la rama empieza por lab/, así que el filtro del workflow se cumple. Que nadie haga push a main. Si alguien no tiene permiso para subir, casi seguro está en el repositorio del curso y no en su fork: git remote -v lo dice.')
 
     slide('C', 8, 'Paso 4 · Verde en Actions', 'Paso 4 · la pestaña Actions', 'El run en la pestaña Actions: en curso y en verde', f'''
 {rotulo_capturas(['a04-actions-lista.webp', 'a05-run-curso.webp', 'a06-run-verde.webp'])}
@@ -364,7 +364,7 @@ def construir():
         'Dentro, el paso **Ejecutar las pruebas** en rojo; los anteriores, en verde.',
         'El rojo no es un desastre: es el CI haciendo su trabajo **antes** de que llegue a nadie.'])}</div>
 </div>''',
-          'Señale que los pasos de descarga, Python e instalación siguen en verde: el problema no es del entorno, es del código. Tranquilice al grupo: el rojo es información, no un castigo. En un equipo, este rojo evita que el cambio llegue a develop.')
+          'Señale que los pasos de descarga, Python e instalación siguen en verde: el problema no es del entorno, es del código. Tranquilice al grupo: el rojo es información, no un castigo. En un equipo, este rojo evita que el cambio llegue a main.')
 
     slide('D', 8, 'Leer el registro', 'Paso 6 · leer el log', 'Leer el registro: **qué prueba**, **dónde** y **qué esperaba**', f'''
 <div class="split" style="grid-template-columns:1fr 1fr">
@@ -420,7 +420,7 @@ def construir():
 
     slide('E', 4, 'Limpieza y S4', 'Al terminar · y lo que viene', 'Limpieza, y el puente a S4', '''
 <div class="split" style="grid-template-columns:.9fr 1.1fr">
- <div class="col">''' + term('Limpieza · cuando ya no necesites la rama', ['git switch develop', f'git push origin --delete {RAMA}', f'git branch -D {RAMA}']) + '''
+ <div class="col">''' + term('Limpieza · cuando ya no necesites la rama', ['git switch main', f'git push origin --delete {RAMA}', f'git branch -D {RAMA}']) + '''
   <p class="small">Los runs ya ejecutados se quedan en Actions como historial.</p></div>
  <div class="card"><h3>En S4, el workflow hará más</h3>''' + lista([
         'El **pipeline** raw → modelo y el registro en **MLflow**.',

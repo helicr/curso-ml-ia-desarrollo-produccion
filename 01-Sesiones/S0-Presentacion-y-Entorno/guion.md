@@ -69,7 +69,7 @@ No se presentan en clase ni suman a las dos horas; la sesión se imparte con `sl
 → / espacio: avanzar (revela pasos) · ←: retroceder · O: índice · S: notas del ponente · F: pantalla completa · Inicio / Fin.
 
 ## Antes de impartir
-- Fusionar `develop` en `main` (hoy `main` está casi vacía). Mientras tanto, la slide 19, la guía interactiva y la guía rápida ya indican `git clone --branch develop`; tras fusionar bastará `git clone` a secas.
+- El material ya está en `main` (rama por defecto): la slide 19, la guía interactiva y la guía rápida indican un `git clone` a secas.
 - `environment.yml` ya está publicado (probado en Linux; en Windows, sin probar) y las slides 20 y 27 lo reflejan. El Codespace del curso ya está escrito (`.devcontainer/`, con `verificar.sh`) y las slides 23, 25 y 27 lo reflejan, pero **no se ha probado en un Codespace real**: ejecuta antes el workflow «Validar Codespace del curso» (Actions) o ábrelo una vez.
 - Revisar precios y cifras externas (sección de fuentes).
 - Enviar la guía interactiva `03-Entorno/guia-instalacion/index.html` (solo Windows) antes de S0, para que la Parte B sea de comprobación y no de instalación.

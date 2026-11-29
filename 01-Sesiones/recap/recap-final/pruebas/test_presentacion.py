@@ -358,8 +358,8 @@ def test_repositorio_citado_es_el_real(doc):
     # y no hay otro enlace de github.com del repositorio con otro nombre
     for u in set(re.findall(r'https://github\.com/[\w.-]+/[\w.-]+', doc)):
         assert u.removesuffix('.git') == url, u
-    assert 'git switch develop' in doc and 'git pull' in doc
-    assert 'git switch develop' in leer('01-Sesiones/S0-Presentacion-y-Entorno/practica/guia-rapida-entorno-s0-s1.md')
+    assert 'git clone' in doc and 'git pull' in doc and 'git switch develop' not in doc
+    assert 'git pull' in leer('01-Sesiones/S0-Presentacion-y-Entorno/practica/guia-rapida-entorno-s0-s1.md')
 
 
 def test_compromiso_del_repositorio_vivo(doc):

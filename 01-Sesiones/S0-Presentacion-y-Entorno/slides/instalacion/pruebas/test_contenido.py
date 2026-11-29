@@ -148,7 +148,7 @@ def test_el_numero_de_paquetes_del_texto_es_el_del_environment_yml():
 
 def test_la_url_y_la_rama_de_clonado_son_las_acordadas():
     clon = next(c['c'] for _, c in todos_los_comandos() if c['c'].startswith('git clone'))
-    assert clon == f'git clone --branch develop {C.REPO_URL}'
+    assert clon == f'git clone {C.REPO_URL}'
     assert C.REPO_URL.endswith(C.CARPETA_REPO + '.git')
 
 

@@ -2,7 +2,7 @@
 
 Guía del alumnado de «ML e IA: de desarrollo a producción». Qué es un Codespace, cómo abrirlo (en el navegador o desde tu VS Code), qué haremos dentro en S2 (bloque 4) y cómo cuidar tu cuota.
 
-> **Estado.** Las capturas y los tiempos son de un Codespace real del curso, abierto el 12/11/2026 (2 núcleos, rama `develop`). Lo que no se probó allí (VS Code de escritorio, cuotas) sale de la documentación de GitHub (10/11/2026) y lo indica cada paso. Si algo difiere, anota el mensaje exacto del error y envíaselo al instructor.
+> **Estado.** Las capturas y los tiempos son de un Codespace real del curso, abierto el 12/11/2026 (2 núcleos; entonces en la rama `main`, hoy fusionada en `main`). Lo que no se probó allí (VS Code de escritorio, cuotas) sale de la documentación de GitHub (10/11/2026) y lo indica cada paso. Si algo difiere, anota el mensaje exacto del error y envíaselo al instructor.
 
 El mismo contenido, en diapositivas con botones de copiar: `03-Entorno/guia-codespaces/index.html`.
 
@@ -34,7 +34,7 @@ Si no puedes usar el Codespace, el bloque 5 (GitHub Actions) construye la imagen
 
 - [ ] Tengo una **cuenta personal** de GitHub (no la de mi empresa). Las cuentas de organización no incluyen horas gratuitas.
 - [ ] Puedo entrar en `github.com/codespaces` con mi cuenta sin que aparezca ningún bloqueo.
-- [ ] Sé que trabajo sobre la rama `develop` del repositorio del curso.
+- [ ] Sé que trabajo sobre la rama `main` del repositorio del curso.
 - [ ] Tengo claro que **cerrar la pestaña no para el Codespace**: sigue gastando cuota hasta que se agota el tiempo de inactividad.
 - [ ] (Opcional) Tengo VS Code con la extensión **GitHub Codespaces** (`GitHub.codespaces`), que ya estaba en la lista de S0.
 
@@ -63,12 +63,12 @@ Si no puedes usar el Codespace, el bloque 5 (GitHub Actions) construye la imagen
 
 **En:** tu navegador, con tu sesión de GitHub
 
-Se crea desde la página del repositorio, eligiendo la rama `develop`.
+Se crea desde la página del repositorio, eligiendo la rama `main`.
 
 1. Abre `github.com/helicr/curso-ml-ia-desarrollo-produccion` e inicia sesión con tu cuenta personal.
-2. En el desplegable de ramas elige `develop`.
-3. Pulsa el botón verde **Code** y la pestaña **Codespaces**: verás **Create codespace on develop**.
-4. Mejor por **⋯ → New with options…**: comprueba la rama (`develop`), la configuración (solo hay una: <i>Curso ML e IA: de desarrollo a producción</i>), la **región** (elige la más cercana: desde Perú, <i>US East</i>) y la máquina (**2-core**). Pulsa **Create codespace**.
+2. En el desplegable de ramas elige `main`.
+3. Pulsa el botón verde **Code** y la pestaña **Codespaces**: verás **Create codespace on main**.
+4. Mejor por **⋯ → New with options…**: comprueba la rama (`main`), la configuración (solo hay una: <i>Curso ML e IA: de desarrollo a producción</i>), la **región** (elige la más cercana: desde Perú, <i>US East</i>) y la máquina (**2-core**). Pulsa **Create codespace**.
 
 ```bash
 https://github.com/codespaces/new
@@ -82,7 +82,7 @@ https://github.com/codespaces/new
 - Pide permiso para hacer un fork: el repositorio del curso es público; acepta. Solo tienes lectura, y el fork se crea cuando haces tu primer commit.
 - Aparece «modo recuperación»: ve a «Si algo falla».
 
-![Code → pestaña Codespaces en la rama develop. Al pie: quién paga el uso (aquí, la cuenta del instructor; en tu caso, la tuya).](../guia-codespaces/capturas/01-pestana-codespaces.webp)
+![Code → pestaña Codespaces (la captura se hizo en la rama main, que entonces tenía el material; tú verás main). Al pie: quién paga el uso (aquí, la cuenta del instructor; en tu caso, la tuya).](../guia-codespaces/capturas/01-pestana-codespaces.webp)
 
 ![⋯ → New with options: rama, la única configuración del curso, región y máquina de 2 núcleos.](../guia-codespaces/capturas/02-nuevo-con-opciones.webp)
 
@@ -386,7 +386,7 @@ Le pasó al propio curso la primera vez que se abrió (12/11/2026): la imagen ba
 ## Qué se verificó y qué no
 
 **Verificado.**
-- Un Codespace real del curso (12/11/2026, 2 núcleos, rama `develop`): creación y conexión, `verificar.sh` sin fallos, el bloque 4 entero (pipeline 31 s, build 78 s, `/listo`, comparación, logs, `id -u` = 10001), el panel Puertos con `/docs`, el diálogo de confianza, el modo recuperación y parar desde la web.
+- Un Codespace real del curso (12/11/2026, 2 núcleos; entonces en la rama `main`, hoy fusionada en `main`): creación y conexión, `verificar.sh` sin fallos, el bloque 4 entero (pipeline 31 s, build 78 s, `/listo`, comparación, logs, `id -u` = 10001), el panel Puertos con `/docs`, el diálogo de confianza, el modo recuperación y parar desde la web.
 - GitHub Actions: `docker build` con el Dockerfile (826 MB), `docker run`, `/listo`, `/modelo`, predicción, 422 al enviar `y` y usuario no root.
 - Linux: pipeline (9 s con la muestra), API, `curl /listo` y la comparación entre caminos (las salidas en texto de esta guía).
 
@@ -421,7 +421,7 @@ Consultadas el 10/11/2026. Las cuotas y los precios cambian: compruébalos en tu
 ## Listo para el bloque Docker de S2 cuando…
 
 - [ ] Mi cuenta de GitHub es personal y sé cuánta cuota me queda.
-- [ ] He abierto el Codespace del curso (rama `develop`) y `docker version` muestra **Client** y **Server**.
+- [ ] He abierto el Codespace del curso (rama `main`) y `docker version` muestra **Client** y **Server**.
 - [ ] He entrenado con `python -m ia_mlops.pipeline` y he construido la imagen (o sé que usaré el CI).
 - [ ] El contenedor responde en `/listo` y `id -u` da 10001.
 - [ ] Sé parar el Codespace y borrarlo, y he revisado el tiempo de inactividad.

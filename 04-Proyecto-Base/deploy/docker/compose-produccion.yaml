@@ -34,7 +34,7 @@ services:
       dockerfile: deploy/docker/Dockerfile
       args:
         FUENTE: ${FUENTE:-contexto}
-        REF: ${REF:-develop}
+        REF: ${REF:-main}
         REPO_URL: ${REPO_URL:-https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git}
       additional_contexts:
         modelo: ../../models             # modelo_mlflow/ y metadatos.json del pipeline (relativa a ESTA carpeta, como context)
@@ -47,7 +47,7 @@ services:
       dockerfile: deploy/docker/interfaz.Dockerfile
       args:                              # los mismos que la API; la interfaz no lleva modelo
         FUENTE: ${FUENTE:-contexto}
-        REF: ${REF:-develop}
+        REF: ${REF:-main}
         REPO_URL: ${REPO_URL:-https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git}
     image: retencion-interfaz:local
     ports:
