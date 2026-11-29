@@ -2,7 +2,7 @@
 
 **Nombre:** …  **Fecha:** …  **Repositorio y rama:** … / `avance-3`  **Último commit:** …  **Tiempo dedicado (aprox.):** …
 
-Se entrega a las 10:00 (hora de Perú) del miércoles 25 de noviembre, con el formulario de Google del curso. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md). Si algo no lo pudiste hacer, escríbelo: declararlo es parte de lo que se evalúa. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
+Se entrega a las 10:00 (hora de Perú) del miércoles 25 de noviembre, en el Classroom del curso. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md). Si algo no lo pudiste hacer, escríbelo: declararlo es parte de lo que se evalúa. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
 
 ## 1. Resultado
 En cinco líneas como máximo: qué quedó funcionando y qué no.

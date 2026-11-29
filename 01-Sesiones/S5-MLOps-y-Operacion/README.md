@@ -15,7 +15,7 @@ nueva versión desde el workflow; practicar la recuperación de la versión ante
 Consolidar repositorio, informe y demostración (`tarea/README.md`, rúbrica en `tarea/rubrica.md`, plantilla en `evidencias/plantilla-avance-5.md`).
 
 ## Evidencia
-Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).
+Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18.
 
 ## Materiales (estado a 26/11/2026)
 

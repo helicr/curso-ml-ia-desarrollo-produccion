@@ -132,7 +132,7 @@ La **huella** de cada capa (cuántas filas y de dónde vienen) es lo que te perm
 ## 9. Qué se entrega y cuándo
 Las sesiones son los **miércoles y viernes, de 10:00 a 14:00 (hora de Perú)**: S0 el miércoles 11 de noviembre, S1 el viernes 13, S2 el miércoles 18, S3 el viernes 20, S4 el miércoles 25 y S5 el viernes 27.
 
-Cada avance se presenta en la **sesión siguiente** a aquella en la que se trabaja y se entrega **antes de que empiece: a las 10:00 (hora de Perú) de ese día**. Entre S1 y S2 y entre S3 y S4 hay cinco días; entre S2 y S3 y entre S4 y S5, solo dos, así que los avances 2 y 4 conviene empezarlos en cuanto termina la sesión. Se entrega rellenando el **formulario de Google del curso** (el instructor da el enlace en clase), una vez por avance: tu nombre, el número de avance, el enlace a tu rama o a tu carpeta comprimida y «qué no pude ejecutar». La hora de entrega es la que marca el formulario.
+Cada avance se presenta en la **sesión siguiente** a aquella en la que se trabaja y se entrega **antes de que empiece: a las 10:00 (hora de Perú) de ese día**. Entre S1 y S2 y entre S3 y S4 hay cinco días; entre S2 y S3 y entre S4 y S5, solo dos, así que los avances 2 y 4 conviene empezarlos en cuanto termina la sesión. Se entrega subiéndolo al **Classroom del curso**, una vez por avance: tu nombre, el número de avance, el enlace a tu rama o a tu carpeta comprimida y «qué no pude ejecutar». La hora de entrega es la que marca el Classroom.
 
 | Avance | Se trabaja en | Se presenta en | Entrega, a más tardar | Qué lleva |
 |---|---|---|---|---|
@@ -140,7 +140,7 @@ Cada avance se presenta en la **sesión siguiente** a aquella en la que se traba
 | **2** | S2 y trabajo autónomo | S3 | vie 20 nov, 10:00 | El pipeline **ya en Python** (la traducción de los cuadernos), API, contenedor y pruebas. **La Ruta B de la tarea de S2 es este avance** |
 | **3** | S3 y trabajo autónomo | S4 | mié 25 nov, 10:00 | Workflow de GitHub Actions que ejecuta tus pruebas (con una prueba propia significativa, rojo → verde con enlaces y en verde al entregar) y cuenta de Google con Google Cloud activado, sin crear recursos. **Es la [tarea de S3](../../01-Sesiones/S3-Despliegue-y-Redes-Neuronales/tarea/README.md).** La migración a GCP pasa a S4 |
 | **4** | S4 y trabajo autónomo | S5 | vie 27 nov, 10:00 | Pipeline orquestado con GitHub Actions: workflow funcionando, historial de ejecuciones y una decisión explicada |
-| **Final** | tras S5 | por definir | hasta el vie 18 dic (hora por confirmar) | Repositorio, informe y demostración, con la evaluación por orden de filas de S5 |
+| **Final** | tras S5 | por definir | hasta el vie 18 dic | Repositorio, informe y demostración, con la evaluación por orden de filas de S5 |
 
 Las tareas de cada sesión (por ejemplo, la de S1: añadir una variable al caso Online Retail II) son un ejercicio aparte de estos avances, salvo la Ruta B de S2 y la tarea de S3, que es el avance 3.
 Cada avance se entrega con [`plantilla-avance.md`](plantilla-avance.md) completada y se evalúa con [`rubrica-avance.md`](rubrica-avance.md). Entrégalo en tu repositorio personal, con una rama por avance (`avance-1`, `avance-2`…), o en una carpeta comprimida si no hay repositorio. Si tu repositorio es privado, añade al instructor como colaborador antes de entregar (su usuario lo indica en clase); si entregas una carpeta comprimida, súbela a tu nube y comparte el enlace con acceso para quien lo tenga. Para crear ramas y subirlas: [`git-y-ramas.md`](../../07-Recursos/guias/git-y-ramas.md).

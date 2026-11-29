@@ -274,17 +274,17 @@ def test_la_entrega_de_cada_avance_es_la_fecha_de_la_sesion_en_que_se_presenta()
     for avance in '1234':
         presenta, entrega = entregas[avance]
         assert entrega == entrega_en(presenta), f'avance {avance}: la hoja dice «{entrega}» y la sesión {presenta} es «{entrega_en(presenta)}»'
-    assert entregas['Final'] == ('por definir', 'hasta el vie 18 dic (hora por confirmar)'), 'la entrega final es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18, con la hora por confirmar (decisión del profesor del 29/11/2026); dónde se presenta sigue sin decidir'
+    assert entregas['Final'] == ('por definir', 'hasta el vie 18 dic'), 'la entrega final es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (decisión del profesor del 29/11/2026); dónde se presenta sigue sin decidir'
 
 
 def test_la_entrega_final_es_hasta_el_viernes_18_de_diciembre_despues_de_s5_y_sin_hora_inventada():
-    """Decisión del profesor (29/11/2026): cualquier día de la semana del 18 de diciembre, con límite el viernes 18; la hora límite está por confirmar y no se inventa."""
+    """Decisión del profesor (29/11/2026): cualquier día de la semana del 18 de diciembre, con límite el viernes 18; la hora límite quedó cerrada: no hay hora concreta y no se inventa ninguna."""
     referencia = datetime.date(2026, 12, 18)      # viernes que da nombre a la semana
     assert referencia.weekday() == 4
     assert referencia > datetime.date(*SESIONES['S5'])
     assert (referencia.month, referencia.day) not in [(12, 8), (12, 9), (12, 25)]
     final = entregas_de_la_hoja()['Final'][1]
-    assert final == 'hasta el vie 18 dic (hora por confirmar)'
+    assert final == 'hasta el vie 18 dic'
     assert not re.search(r'\d{1,2}:\d\d', final), 'la hora de la entrega final no está decidida'
 
 
@@ -293,19 +293,19 @@ def test_la_presentacion_dice_las_mismas_fechas_que_la_hoja():
     for avance in '1234':
         presenta, entrega = entregas_de_la_hoja()[avance]
         assert f'{presenta} {entrega}' in t, f'la presentación no tiene la fecha del avance {avance}'
-    assert 'Final tras S5 por definir hasta el vie 18 dic (hora por confirmar)' in t
+    assert 'Final tras S5 por definir hasta el vie 18 dic' in t
 
 
 def test_la_hoja_y_la_presentacion_dicen_la_hora_de_peru():
     assert 'hora de Perú' in leer(HOJA) and 'hora de Perú' in texto_html(DECK)
 
 
-def test_el_canal_de_entrega_es_el_formulario_de_google_en_todas_las_piezas():
-    """Decidido el 10/11/2026. El formulario aún no existe: el instructor da el enlace en clase y ninguna pieza trae uno inventado."""
+def test_el_canal_de_entrega_es_el_classroom_en_todas_las_piezas():
+    """Decidido por el profesor el 29/11/2026: el canal único de entrega es el Classroom; ninguna pieza cita un formulario de entrega."""
     piezas = [leer(HOJA), texto_html(DECK), leer(PLANTILLA), leer(S1 / 'tarea' / 'README.md'), leer(S1 / 'guion.md'), leer(S1 / 'slides' / 'index.html'), leer(S1 / 'checklist.md')]
     for t in piezas:
-        assert 'ormulario de Google' in t
-        assert not re.search(r'forms\.gle|docs\.google\.com/forms', t), 'el formulario no existe todavía: no se enlaza ninguno inventado'
+        assert 'Classroom' in t
+        assert not re.search(r'forms\.gle|docs\.google\.com/forms|ormulario de Google', t), 'el canal es el Classroom: no hay formulario de entrega'
     assert 'lo indicará el instructor' not in leer(HOJA), 'el canal ya está decidido: no debe decir que sigue sin definir'
 
 
@@ -323,7 +323,7 @@ def test_el_reloj_de_s1_sigue_sumando_240_minutos():
 
 
 def test_las_fechas_no_se_inventan_fuera_del_calendario():
-    """La entrega final tiene plazo (hasta el vie 18 dic, hora por confirmar) pero no el sitio de la demostración; el peso de cada avance no tiene cifra acordada; tampoco hay fechas con año inventadas."""
+    """La entrega final tiene plazo (hasta el vie 18 dic) pero no el sitio de la demostración; el peso de cada avance en la nota no tiene cifra acordada; tampoco hay fechas con año inventadas."""
     for t in [leer(HOJA), texto_html(DECK)]:
         assert not re.search(r'\b\d{1,2}/\d{1,2}/20\d\d\b|\b\d{1,2} de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre) de 20\d\d', t.replace('mayo de 2008 a noviembre de 2010', ''))
         assert 'no están definidas' not in t, 'las fechas de los avances ya están definidas: no debe decir lo contrario'

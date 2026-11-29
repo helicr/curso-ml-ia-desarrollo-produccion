@@ -71,7 +71,7 @@ introducción a costes.
 
 Tarea: Consolidar repositorio, informe y demostración.
 
-Evidencia: Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).
+Evidencia: Entrega posterior a S5: cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18.
 
 ## Módulo opcional: LLMs abiertos (sesión extra)
 Fuera del núcleo; ver `06-Modulo-LLMs/README.md`. Se imparte solo si hay tiempo.

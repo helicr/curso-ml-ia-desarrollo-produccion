@@ -2,7 +2,7 @@
 
 **Nombre:** …  **Fecha:** …  **Repositorio y rama:** … / `avance-4`  **Último commit:** …  **Tiempo dedicado (aprox.):** …
 
-Se entrega a las 10:00 (hora de Perú) del viernes 27 de noviembre, con el formulario de Google del curso (según la hoja del caso). Esta evidencia es la que se presenta en S5. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md). Si algo no lo pudiste hacer, escríbelo: declararlo es parte de lo que se evalúa. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
+Se entrega a las 10:00 (hora de Perú) del viernes 27 de noviembre, en el Classroom del curso (según la hoja del caso). Esta evidencia es la que se presenta en S5. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md). Si algo no lo pudiste hacer, escríbelo: declararlo es parte de lo que se evalúa. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
 
 ## 1. Resultado
 En cinco líneas como máximo: qué quedó funcionando y qué no.

@@ -39,4 +39,4 @@ Sirve para los cuatro avances (ver `tu-caso-bank-marketing.md`, apartado 9). Los
 - Que tu métrica sea alta. No hay modelo de referencia: una decisión de «no» bien argumentada vale tanto como una de «sí».
 - Que uses una herramienta u otra, mientras puedas justificarla y reproducirla.
 
-*El peso de cada avance en la nota final y la rúbrica de la entrega final están por definir.*
+*La rúbrica de la entrega final usa los mismos criterios y pesos (20/40/40). El peso de cada avance en la nota final está por definir.*

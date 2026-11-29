@@ -2,7 +2,7 @@
 
 **Esta tarea es el avance 4 de tu caso propio (Bank Marketing).** No hay un ejercicio aparte sobre Online Retail II: lo que ves en los laboratorios de S4 es el modelo a imitar; lo que entregas es **tu** pipeline.
 
-**Entrega:** a las 10:00 (hora de Perú) del **viernes 27 de noviembre**, antes de que empiece S5 (es la fecha que figura en la hoja del caso, [`tu-caso-bank-marketing.md`](../../../02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md)) · repositorio personal de tu caso con la rama `avance-4` (o carpeta comprimida si no hay repositorio, aunque entonces no se puede demostrar el workflow: ver «Honestidad»). Se entrega con el **formulario de Google del curso** (el instructor da el enlace en clase): tu nombre, el número de avance (4), el enlace a tu rama o carpeta y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase). Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
+**Entrega:** a las 10:00 (hora de Perú) del **viernes 27 de noviembre**, antes de que empiece S5 (es la fecha que figura en la hoja del caso, [`tu-caso-bank-marketing.md`](../../../02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md)) · repositorio personal de tu caso con la rama `avance-4` (o carpeta comprimida si no hay repositorio, aunque entonces no se puede demostrar el workflow: ver «Honestidad»). Se entrega en el **Classroom del curso**: tu nombre, el número de avance (4), el enlace a tu rama o carpeta y «qué no pude ejecutar». Si tu repositorio es privado, añade al instructor como colaborador (su usuario lo indica en clase). Para ramas: [`git-y-ramas.md`](../../../07-Recursos/guias/git-y-ramas.md).
 
 > **Qué se evalúa:** que tu pipeline **se ejecute de verdad en un workflow**, con sus etapas explicadas, con el historial de lo que falló y por qué, y con una decisión argumentada. La nube es **opcional**: no tenerla no resta; fingirla, sí.
 
@@ -40,7 +40,7 @@ La parte (a) es obligatoria y es la que más pesa. (b) y (c) son opcionales.
 5. Sube el arreglo y copia el enlace de la ejecución **en verde**.
 6. (Opcional) Añade el *environment* con revisores y comprueba que espera. (Opcional) Si hiciste lo de Google Cloud, **bórralo todo** y revisa la facturación.
 7. Completa [`evidencias/plantilla-avance-4.md`](../evidencias/plantilla-avance-4.md) (cópiala a tu repositorio) y la sección «Avance 4» de [`plantilla-avance.md`](../../../02-Proyecto-Transversal/alumno/plantilla-avance.md).
-8. Comprueba que la última ejecución de `avance-4` está en verde y entrega con el formulario.
+8. Comprueba que la última ejecución de `avance-4` está en verde y entrega en el Classroom.
 
 ## Evidencia mínima
 - El archivo del workflow en tu rama `avance-4`.

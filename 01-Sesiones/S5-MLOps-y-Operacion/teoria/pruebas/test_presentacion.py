@@ -290,7 +290,7 @@ def test_psi_de_la_guia_con_la_misma_formula():
 
 # ---------------------------------------------------------------- «sin verificar», «por confirmar», «sin dato»: solo donde toca
 def test_marcadores_solo_donde_toca(slides):
-    permitido = {'sin verificar': {'Alertas', 'Costes y orden', 'Fuentes'}, 'sin dato': {'Servicio y modelo', 'Alertas'}, 'por confirmar': {'Tarea y evidencia', 'Qué se hace hoy'},
+    permitido = {'sin verificar': {'Alertas', 'Costes y orden', 'Fuentes'}, 'sin dato': {'Servicio y modelo', 'Alertas'}, 'por confirmar': {'Tarea y evidencia'},
                  'sin fuente': {'PSI y KS'}}
     for a, cuerpo in slides:
         t = texto(cuerpo).lower()
@@ -306,15 +306,15 @@ def test_los_marcadores_tienen_base_en_las_fuentes():
     assert 'sin verificar' in README_TEORIA.lower() and 'sin dato' in README_TEORIA.lower()
     assert 'sin dato' in GUIA_A and 'issues: write' in GUIA_A
     assert 'por decidir' in README_S5 or 'por confirmar' in README_S5.lower() or 'la que indique el instructor' in TAREA
-    assert 'propuesta' in TAREA and '20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión' in TAREA
+    assert '20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión' in TAREA
     assert 'Una alerta AVISA, no corta el gasto' in PREPARAR
     assert 'avisa, no corta' in GUIA_A.lower()
 
 
 def test_fechas_de_la_entrega_y_la_sesion(slides):
-    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in TAREA and 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in README_S5
+    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18' in TAREA and 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18' in README_S5
     t = texto(por_titulo(slides, 'Tarea y evidencia'))
-    assert 'semana del 18 de diciembre' in t and 'hora por confirmar' in t and 'avance-5' in TAREA and 'avance-5' in t
+    assert 'semana del 18 de diciembre' in t and 'avance-5' in TAREA and 'avance-5' in t
     assert 'viernes 27 de noviembre' in GUION
 
 

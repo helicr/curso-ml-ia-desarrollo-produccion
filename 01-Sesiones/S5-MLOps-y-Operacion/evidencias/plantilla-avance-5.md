@@ -2,7 +2,7 @@
 
 **Nombre:** …  **Fecha:** …  **Repositorio y rama:** … / `avance-5`  **Último commit:** …  **Tiempo dedicado (aprox.):** …
 
-Se entrega **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)**, con el formulario de Google del curso. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md) (propuesta). Si algo no lo pudiste hacer, escríbelo con el error exacto: declararlo no resta; fingirlo, sí. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
+Se entrega **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18**, en el Classroom del curso. Lo que pide esta plantilla es lo que pide la [tarea](../tarea/README.md) y lo que mira la [rúbrica](../tarea/rubrica.md). Si algo no lo pudiste hacer, escríbelo con el error exacto: declararlo no resta; fingirlo, sí. No pegues claves, tokens, el ID de tu proyecto, tu correo ni el identificador de tu cuenta de facturación (tapa también las capturas).
 
 ## 1. Resultado
 En cinco líneas como máximo: qué quedó funcionando y qué no.
