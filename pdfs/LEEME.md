@@ -27,23 +27,23 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
 | [`01-presentacion-principal.pdf`](S0-Presentacion-y-Entorno/01-presentaciones/01-presentacion-principal.pdf) | Presentación principal de S0 | 31 | 5.6 MB |
-| [`02-tu-equipo-listo-para-s1.pdf`](S0-Presentacion-y-Entorno/01-presentaciones/02-tu-equipo-listo-para-s1.pdf) | Tu equipo listo para S1 | 27 | 2.3 MB |
+| [`02-tu-equipo-listo-para-s1.pdf`](S0-Presentacion-y-Entorno/01-presentaciones/02-tu-equipo-listo-para-s1.pdf) | Tu equipo listo para S1 | 27 | 2.4 MB |
 
 ### Material del alumno
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
-| [`01-guia-rapida-del-entorno.pdf`](S0-Presentacion-y-Entorno/02-alumno/01-guia-rapida-del-entorno.pdf) | Guía rápida del entorno (S0 → S1) | 13 | 371 KB |
+| [`01-guia-rapida-del-entorno.pdf`](S0-Presentacion-y-Entorno/02-alumno/01-guia-rapida-del-entorno.pdf) | Guía rápida del entorno (S0 → S1) | 13 | 369 KB |
 | [`02-checklist.pdf`](S0-Presentacion-y-Entorno/02-alumno/02-checklist.pdf) | Checklist de 12 comprobaciones | 1 | 81 KB |
 | [`03-requisitos-del-entorno.pdf`](S0-Presentacion-y-Entorno/02-alumno/03-requisitos-del-entorno.pdf) | Requisitos del entorno | 1 | 80 KB |
-| [`04-preparacion-paso-a-paso.pdf`](S0-Presentacion-y-Entorno/02-alumno/04-preparacion-paso-a-paso.pdf) | Preparación paso a paso (Windows) | 2 | 102 KB |
+| [`04-preparacion-paso-a-paso.pdf`](S0-Presentacion-y-Entorno/02-alumno/04-preparacion-paso-a-paso.pdf) | Preparación paso a paso (Windows) | 2 | 97 KB |
 
 ### Material del instructor
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
-| [`01-readme-s0.pdf`](S0-Presentacion-y-Entorno/03-instructor/01-readme-s0.pdf) | README de S0 | 1 | 79 KB |
-| [`02-guion-s0.pdf`](S0-Presentacion-y-Entorno/03-instructor/02-guion-s0.pdf) | Guion con tiempos de S0 | 3 | 114 KB |
+| [`01-readme-s0.pdf`](S0-Presentacion-y-Entorno/03-instructor/01-readme-s0.pdf) | README de S0 | 1 | 80 KB |
+| [`02-guion-s0.pdf`](S0-Presentacion-y-Entorno/03-instructor/02-guion-s0.pdf) | Guion con tiempos de S0 | 3 | 112 KB |
 | [`03-plan-docente.pdf`](S0-Presentacion-y-Entorno/03-instructor/03-plan-docente.pdf) | Plan docente (una página) | 1 | 31 KB |
 
 
@@ -66,10 +66,10 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`04-rubrica.pdf`](S1-Datos-y-Entrenamiento/02-alumno/04-rubrica.pdf) | Rúbrica de S1 | 1 | 55 KB |
 | [`05-plantilla-de-la-decision.pdf`](S1-Datos-y-Entrenamiento/02-alumno/05-plantilla-de-la-decision.pdf) | Plantilla de la decisión (evidencia) | 2 | 67 KB |
 | [`06-checklist.pdf`](S1-Datos-y-Entrenamiento/02-alumno/06-checklist.pdf) | Checklist de S1 | 1 | 85 KB |
-| [`07-proyecto-base.pdf`](S1-Datos-y-Entrenamiento/02-alumno/07-proyecto-base.pdf) | Proyecto base (Online Retail II) | 5 | 349 KB |
-| [`08-tu-caso-bank-marketing.pdf`](S1-Datos-y-Entrenamiento/02-alumno/08-tu-caso-bank-marketing.pdf) | Tu caso: Bank Marketing | 6 | 255 KB |
+| [`07-proyecto-base.pdf`](S1-Datos-y-Entrenamiento/02-alumno/07-proyecto-base.pdf) | Proyecto base (Online Retail II) | 5 | 353 KB |
+| [`08-tu-caso-bank-marketing.pdf`](S1-Datos-y-Entrenamiento/02-alumno/08-tu-caso-bank-marketing.pdf) | Tu caso: Bank Marketing | 6 | 256 KB |
 | [`09-plantilla-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/09-plantilla-de-avance.pdf) | Plantilla de cada avance del caso propio | 3 | 128 KB |
-| [`10-rubrica-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/10-rubrica-de-avance.pdf) | Rúbrica de cada avance del caso propio | 2 | 100 KB |
+| [`10-rubrica-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/10-rubrica-de-avance.pdf) | Rúbrica de cada avance del caso propio | 2 | 103 KB |
 
 ### Material del instructor
 
@@ -101,7 +101,7 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`04-rubrica.pdf`](S2-API-y-Docker/02-alumno/04-rubrica.pdf) | Rúbrica de S2 | 2 | 71 KB |
 | [`05-plantilla-de-la-evidencia.pdf`](S2-API-y-Docker/02-alumno/05-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia (API y contenedor) | 2 | 83 KB |
 | [`06-checklist.pdf`](S2-API-y-Docker/02-alumno/06-checklist.pdf) | Checklist de S2 | 2 | 107 KB |
-| [`07-la-api-y-el-contenedor.pdf`](S2-API-y-Docker/02-alumno/07-la-api-y-el-contenedor.pdf) | La API y el contenedor (proyecto base) | 6 | 263 KB |
+| [`07-la-api-y-el-contenedor.pdf`](S2-API-y-Docker/02-alumno/07-la-api-y-el-contenedor.pdf) | La API y el contenedor (proyecto base) | 6 | 262 KB |
 | [`08-guia-practica-de-contenedores.pdf`](S2-API-y-Docker/02-alumno/08-guia-practica-de-contenedores.pdf) | Contenedores: guía práctica con nueve ejemplos | 23 | 577 KB |
 | [`09-laboratorio-romper-a-proposito.pdf`](S2-API-y-Docker/02-alumno/09-laboratorio-romper-a-proposito.pdf) | Contenedores: laboratorio «romperlo a propósito» | 7 | 224 KB |
 | [`10-laboratorio-extra-de-punta-a-punta.pdf`](S2-API-y-Docker/02-alumno/10-laboratorio-extra-de-punta-a-punta.pdf) | Laboratorio extra: de la ingesta a la explotación | 6 | 262 KB |
@@ -162,7 +162,7 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
-| [`01-teoria.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/01-teoria.pdf) | Teoría de S4 | 7 | 318 KB |
+| [`01-teoria.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/01-teoria.pdf) | Teoría de S4 | 7 | 317 KB |
 | [`02-hoja-de-ruta-de-laboratorios.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/02-hoja-de-ruta-de-laboratorios.pdf) | Hoja de ruta de los laboratorios de S4 | 4 | 153 KB |
 | [`03-clase-de-la-nube-en-texto.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/03-clase-de-la-nube-en-texto.pdf) | Clase de on-premise a la nube (texto) | 21 | 305 KB |
 | [`04-guia-de-produccion-e2e.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/04-guia-de-produccion-e2e.pdf) | Guía del laboratorio de producción e2e | 16 | 6.8 MB |
@@ -173,13 +173,13 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`09-tarea.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/09-tarea.pdf) | Tarea de S4 (avance 4) | 3 | 131 KB |
 | [`10-rubrica.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/10-rubrica.pdf) | Rúbrica de S4 | 3 | 111 KB |
 | [`11-plantilla-de-la-evidencia.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/11-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 4 | 3 | 122 KB |
-| [`12-checklist.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/12-checklist.pdf) | Checklist de S4 | 3 | 145 KB |
+| [`12-checklist.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/12-checklist.pdf) | Checklist de S4 | 3 | 143 KB |
 
 ### Material del instructor
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
-| [`01-readme-s4.pdf`](S4-Orquestacion-y-CI-CD/03-instructor/01-readme-s4.pdf) | README de S4 | 2 | 110 KB |
+| [`01-readme-s4.pdf`](S4-Orquestacion-y-CI-CD/03-instructor/01-readme-s4.pdf) | README de S4 | 2 | 109 KB |
 | [`02-guion-s4.pdf`](S4-Orquestacion-y-CI-CD/03-instructor/02-guion-s4.pdf) | Guion de S4 | 3 | 161 KB |
 | [`03-guion-de-ensayo-del-profesor.pdf`](S4-Orquestacion-y-CI-CD/03-instructor/03-guion-de-ensayo-del-profesor.pdf) | Guion de ensayo del profesor (recrear S4) | 6 | 284 KB |
 
@@ -201,20 +201,20 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
 | [`01-teoria.pdf`](S5-MLOps-y-Operacion/02-alumno/01-teoria.pdf) | Teoría de S5 | 8 | 219 KB |
-| [`02-hoja-de-ruta-de-laboratorios.pdf`](S5-MLOps-y-Operacion/02-alumno/02-hoja-de-ruta-de-laboratorios.pdf) | Hoja de ruta de los laboratorios de S5 | 4 | 168 KB |
+| [`02-hoja-de-ruta-de-laboratorios.pdf`](S5-MLOps-y-Operacion/02-alumno/02-hoja-de-ruta-de-laboratorios.pdf) | Hoja de ruta de los laboratorios de S5 | 4 | 167 KB |
 | [`03-guia-de-mlops-clasico.pdf`](S5-MLOps-y-Operacion/02-alumno/03-guia-de-mlops-clasico.pdf) | Guía del laboratorio de MLOps clásico | 12 | 416 KB |
-| [`04-guia-de-agentes.pdf`](S5-MLOps-y-Operacion/02-alumno/04-guia-de-agentes.pdf) | Guía del laboratorio de agentes | 17 | 528 KB |
+| [`04-guia-de-agentes.pdf`](S5-MLOps-y-Operacion/02-alumno/04-guia-de-agentes.pdf) | Guía del laboratorio de agentes | 17 | 527 KB |
 | [`05-configurar-el-repositorio.pdf`](S5-MLOps-y-Operacion/02-alumno/05-configurar-el-repositorio.pdf) | Configurar el repositorio para los workflows del agente | 2 | 154 KB |
 | [`06-glosario.pdf`](S5-MLOps-y-Operacion/02-alumno/06-glosario.pdf) | Glosario de IA, LLM, RAG y agentes | 7 | 131 KB |
 | [`07-tarea.pdf`](S5-MLOps-y-Operacion/02-alumno/07-tarea.pdf) | Tarea de S5 (avance 5) | 4 | 139 KB |
-| [`08-rubrica.pdf`](S5-MLOps-y-Operacion/02-alumno/08-rubrica.pdf) | Rúbrica de S5 | 3 | 100 KB |
-| [`09-plantilla-de-la-evidencia.pdf`](S5-MLOps-y-Operacion/02-alumno/09-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 5 | 3 | 114 KB |
-| [`10-checklist.pdf`](S5-MLOps-y-Operacion/02-alumno/10-checklist.pdf) | Checklist de S5 | 3 | 157 KB |
+| [`08-rubrica.pdf`](S5-MLOps-y-Operacion/02-alumno/08-rubrica.pdf) | Rúbrica de S5 | 3 | 101 KB |
+| [`09-plantilla-de-la-evidencia.pdf`](S5-MLOps-y-Operacion/02-alumno/09-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 5 | 3 | 115 KB |
+| [`10-checklist.pdf`](S5-MLOps-y-Operacion/02-alumno/10-checklist.pdf) | Checklist de S5 | 3 | 158 KB |
 
 ### Material del instructor
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
-| [`01-readme-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/01-readme-s5.pdf) | README de S5 | 2 | 85 KB |
-| [`02-guion-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/02-guion-s5.pdf) | Guion de S5 | 4 | 151 KB |
-| [`03-guion-de-la-jornada.pdf`](S5-MLOps-y-Operacion/03-instructor/03-guion-de-la-jornada.pdf) | Guion de la jornada del 27/11 | 6 | 313 KB |
+| [`01-readme-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/01-readme-s5.pdf) | README de S5 | 2 | 86 KB |
+| [`02-guion-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/02-guion-s5.pdf) | Guion de S5 | 4 | 150 KB |
+| [`03-guion-de-la-jornada.pdf`](S5-MLOps-y-Operacion/03-instructor/03-guion-de-la-jornada.pdf) | Guion de la jornada del 27/11 | 6 | 310 KB |
