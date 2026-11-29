@@ -1,6 +1,6 @@
 # Rúbrica de la tarea S5 · entrega final (100 puntos)
 
-Es la rúbrica de la entrega final de tu caso: los mismos tres criterios y pesos que S1, S2 y S3 y que [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md). Esa hoja dice que **el peso de cada avance en la nota final y la rúbrica de la entrega final están por definir**: todo lo de aquí es una **propuesta** hasta que el instructor la confirme (fecha de entrega: **viernes 11 de diciembre, a las 10:00, hora de Perú**). La parte de la nube se evalúa igual **con o sin** ella: no usarla no resta; fingir que se hizo algo, sí.
+Es la rúbrica de la entrega final de tu caso: los mismos tres criterios y pesos que S1, S2 y S3 y que [`rubrica-avance.md`](../../../02-Proyecto-Transversal/alumno/rubrica-avance.md). Esa hoja dice que **el peso de cada avance en la nota final y la rúbrica de la entrega final están por definir**: todo lo de aquí es una **propuesta** hasta que el instructor la confirme (plazo de entrega: **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)**). La parte de la nube se evalúa igual **con o sin** ella: no usarla no resta; fingir que se hizo algo, sí.
 
 | Criterio | Peso | Qué se observa |
 |---|---|---|

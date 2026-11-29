@@ -302,7 +302,7 @@ def construir():
         nodo(0, 20, 270, 170, 'Teoría', 'esta presentación', 'unos 25 min (propuesta)'),
         nodo(302, 20, 270, 170, 'Laboratorio A', 'MLOps clásico', 'deriva · alias · alertas'),
         nodo(604, 20, 270, 170, 'Laboratorio B', 'Agentes', 'MCP · LLM local · evaluación'),
-        nodo(906, 20, 270, 170, 'Tarea', 'repositorio, informe, demo', 'entrega 11/12, 10:00 (hora de Perú)', cls='nodo puerta'),
+        nodo(906, 20, 270, 170, 'Tarea', 'repositorio, informe, demo', 'hasta el vie 18 dic (hora por confirmar)', cls='nodo puerta'),
         fl_g('p1', (271, 105), (301, 105)), fl_g('p1', (573, 105), (603, 105)), fl_g('p1', (875, 105), (905, 105)),
         tx(437, 218, 'propuesta del guion: ~50 min', 't3'), tx(739, 218, 'propuesta del guion: ~110 min', 't3'),
     ]), 'Cuatro estaciones: teoría, laboratorio A, laboratorio B y tarea', 'p1')
@@ -311,7 +311,7 @@ def construir():
 <div class="botones">{enlace('../laboratorio-mlops/index.html', 'Laboratorio A · presentación')} {enlace('../laboratorio-agentes/index.html', 'Laboratorio B · presentación')} {enlace('../tarea/README.md', 'Tarea (README)')} {enlace('../clase-fundamentos-ia-agentes/index.html', 'Clase de fundamentos')}</div>
 {grid(2, card('Laboratorio A · MLOps clásico', ['Medir la deriva (PSI y KS) y el AUC por corte', 'Mover el alias `champion` y volver atrás', 'Un workflow de monitoreo que avisa con un issue']),
        card('Laboratorio B · Agentes', ['Un servidor MCP, un LLM local y un agente', 'Skills, 25 preguntas de oro y puerta de calidad', 'Despliegue con aprobación y rollback']))}''',
-          nota('Dibuje el día: teoría ahora, laboratorio A de MLOps clásico (propuesta de 50 minutos en el guion), laboratorio B de agentes (unos 110 minutos repartidos en seis bloques) y la tarea, que se entrega el 11 de diciembre a las 10:00, hora de Perú. Los minutos son una propuesta, no una medición.',
+          nota('Dibuje el día: teoría ahora, laboratorio A de MLOps clásico (propuesta de 50 minutos en el guion), laboratorio B de agentes (unos 110 minutos repartidos en seis bloques) y la tarea, que se entrega cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar). Los minutos son una propuesta, no una medición.',
                'La tarea aplica a SU caso (Bank Marketing) lo que aquí se ve con el caso Retail.',
                '¿Quién tiene ya su fork con la rama main, Actions activado y el environment produccion?',
                'guion.md (minuto a minuto); S5/README.md (fecha de entrega); tarea/README.md.'))
@@ -713,11 +713,11 @@ def construir():
      ['**(c)**', 'Nueva versión con **puerta** escrita antes, aprobación humana, **rollback** y una decisión explicada'],
      ['**(d)**', 'Comprobación de deriva (orden de filas o PSI) con umbral justificado y alerta'], ['**(e)**', 'Informe corto: limitaciones, costes y lo que no pudiste ejecutar'],
      ['**(f)**', 'Demostración: **la que indique el instructor** (por confirmar)']], 'cos')}</div>
- <div class="col">{card('Entrega', ['**11 de diciembre, 10:00** (hora de Perú), rama `avance-5`', 'Con el formulario del curso'])}
+ <div class="col">{card('Entrega', ['**Cualquier día de la semana del 18 de diciembre, como máximo el viernes 18** (hora por confirmar), rama `avance-5`', 'Con el formulario del curso'])}
  {card('Por confirmar', ['Cómo y dónde es la demostración (vídeo o en vivo)', 'Pesos de la rúbrica: 20 % / 40 % / 40 % son una **propuesta**'], clase='aviso')}
  {callout('Evidencia mínima: workflows con sus enlaces, ficha e historial **antes y después**, decisión de la puerta, PRs y la comprobación de deriva.')}</div>
 </div>''',
-          nota('La tarea es la entrega final de su caso propio (Bank Marketing): seis partes, y la (b) y la (c) son las que más pesan. Se entrega el viernes 11 de diciembre a las 10:00, hora de Perú, en la rama avance-5. Dos cosas siguen por confirmar: cómo y dónde se hace la demostración (la que indique el instructor) y los pesos de la rúbrica (propuesta: 20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión).',
+          nota('La tarea es la entrega final de su caso propio (Bank Marketing): seis partes, y la (b) y la (c) son las que más pesan. Se entrega cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar), en la rama avance-5. Tres cosas siguen por confirmar: la hora límite, cómo y dónde se hace la demostración (la que indique el instructor) y los pesos de la rúbrica (propuesta: 20 % reproducibilidad, 40 % técnica, 40 % análisis y decisión).',
                'Una puerta rechazada bien explicada vale tanto como una aceptada. No se pegan claves, tokens, el ID del proyecto, el correo ni el identificador de facturación: se tapan también las capturas.',
                '¿Qué parte de la tarea te preocupa más y qué necesitas hoy para desbloquearla?',
                'tarea/README.md y tarea/rubrica.md; S5/README.md (fecha de entrega).'))

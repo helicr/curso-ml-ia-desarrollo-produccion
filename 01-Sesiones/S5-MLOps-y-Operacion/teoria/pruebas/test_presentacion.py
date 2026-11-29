@@ -210,7 +210,7 @@ CIFRAS = [
     ('80 %', 'guia_b', '**80 %**'), ('86 %', 'guia_b', '**86 %**'),
     ('45067472249', 'guia_b', '45067472249'), ('45277896553', 'guia_b', '45277896553'), ('45278456252', 'guia_b', '45278456252'),
     ('0,10', 'guia_b', '0,10'), ('13 min 37 s', 'guia_b', '13 min 37 s'),
-    ('11 de diciembre', 'tarea', '11 de diciembre'), ('10:00', 'tarea', '10:00'),
+    ('semana del 18 de diciembre', 'tarea', 'semana del 18 de diciembre'),
     ('~50 min', 'guion', '| 50 |'), ('~110 min', 'guion', '| 10 |'),
 ]
 FUENTE_CIFRA = {'referencia.json': json.dumps(REFERENCIA, indent=2) + leer(BASE / 'models' / 'referencia.json'), 'historial': leer(BASE / 'models' / 'historial_versiones.json'),
@@ -290,7 +290,7 @@ def test_psi_de_la_guia_con_la_misma_formula():
 
 # ---------------------------------------------------------------- «sin verificar», «por confirmar», «sin dato»: solo donde toca
 def test_marcadores_solo_donde_toca(slides):
-    permitido = {'sin verificar': {'Alertas', 'Costes y orden', 'Fuentes'}, 'sin dato': {'Servicio y modelo', 'Alertas'}, 'por confirmar': {'Tarea y evidencia'},
+    permitido = {'sin verificar': {'Alertas', 'Costes y orden', 'Fuentes'}, 'sin dato': {'Servicio y modelo', 'Alertas'}, 'por confirmar': {'Tarea y evidencia', 'Qué se hace hoy'},
                  'sin fuente': {'PSI y KS'}}
     for a, cuerpo in slides:
         t = texto(cuerpo).lower()
@@ -312,9 +312,9 @@ def test_los_marcadores_tienen_base_en_las_fuentes():
 
 
 def test_fechas_de_la_entrega_y_la_sesion(slides):
-    assert 'viernes 11 de diciembre, a las 10:00 (hora de Perú)' in TAREA and 'viernes 11 de diciembre, a las 10:00 (hora de Perú)' in README_S5
+    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in TAREA and 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in README_S5
     t = texto(por_titulo(slides, 'Tarea y evidencia'))
-    assert '11 de diciembre' in t and '10:00' in t and 'hora de Perú' in t and 'avance-5' in TAREA and 'avance-5' in t
+    assert 'semana del 18 de diciembre' in t and 'hora por confirmar' in t and 'avance-5' in TAREA and 'avance-5' in t
     assert 'viernes 27 de noviembre' in GUION
 
 

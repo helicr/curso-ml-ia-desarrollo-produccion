@@ -55,3 +55,5 @@ Revisión hecha el 28/11/2026 sobre `develop` = `11cb2b8` y `main` = `6f33465`. 
 6. Opcional: una **etiqueta** (`git tag`) en la fusión como foto del curso entregado.
 
 Respaldo: las ramas `lab/*` y `referencia*` borradas el 27/11 están en `C:\bk\HC-Cursos\respaldo-ramas-lab-27-11-2026.bundle` (fuera del repositorio).
+
+29/11/2026: Decisión del profesor: entrega final: cualquier día de la semana del 18 de diciembre, como máximo el viernes 18 (hora por confirmar); el punto 2 de la sección 6 queda así resuelto en lo esencial.

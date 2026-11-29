@@ -137,14 +137,14 @@ def test_mensaje_classroom_y_fecha_limite(doc, slides):
     assert 'Sube tu tarea al Classroom' in t
     sola = [s for s in slides if s['title'] == 'Sube tu tarea al Classroom']
     assert len(sola) == 1
-    assert 'Entrega final: viernes 11/12/2026 · 10:00 (hora de Perú)' in texto(sola[0]['html'])
+    assert 'Entrega final: hasta el vie 18 dic (hora por confirmar)' in texto(sola[0]['html'])
     assert 'ENVIAR lo solicitado en la tarea y SUBIRLO al CLASSROOM' in t
-    assert t.count('11/12/2026') >= 3
+    assert t.count('18 de diciembre') >= 2
     # la fecha límite coincide con la del repositorio
-    assert 'viernes 11 de diciembre, a las 10:00 (hora de Perú)' in leer('01-Sesiones/S5-MLOps-y-Operacion/tarea/README.md')
-    assert 'vie 11 dic, 10:00' in leer('02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md')
+    assert 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)' in leer('01-Sesiones/S5-MLOps-y-Operacion/tarea/README.md')
+    assert 'hasta el vie 18 dic (hora por confirmar)' in leer('02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md')
     import datetime
-    assert datetime.date(2026, 12, 11).weekday() == 4          # viernes
+    assert datetime.date(2026, 12, 18).weekday() == 4          # viernes que da nombre a la semana de la entrega
 
 
 def test_calendario_de_sesiones_y_avances(doc):
@@ -152,7 +152,7 @@ def test_calendario_de_sesiones_y_avances(doc):
     assert ('S0 el miércoles 11 de noviembre, S1 el viernes 13, S2 el miércoles 18, S3 el viernes 20, S4 el miércoles 25 y S5 el viernes 27') in hoja
     for f in ('mié 11/11', 'vie 13/11', 'mié 18/11', 'vie 20/11', 'mié 25/11', 'vie 27/11'):
         assert f in doc
-    for fila in ('mié 18 nov, 10:00', 'vie 20 nov, 10:00', 'mié 25 nov, 10:00', 'vie 27 nov, 10:00', 'vie 11 dic, 10:00'):
+    for fila in ('mié 18 nov, 10:00', 'vie 20 nov, 10:00', 'mié 25 nov, 10:00', 'vie 27 nov, 10:00', 'hasta el vie 18 dic (hora por confirmar)'):
         assert fila in hoja
     assert 'de 10:00 a 14:00 (hora de Perú)' in doc and 'miércoles y viernes, de 10:00 a 14:00' in hoja
 

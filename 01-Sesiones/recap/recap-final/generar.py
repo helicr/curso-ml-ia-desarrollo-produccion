@@ -27,7 +27,7 @@ RAIZ = AQUI.parents[2]                      # curso-ml-ia-desarrollo-produccion
 SES = RAIZ / '01-Sesiones'
 BASE = RAIZ / '04-Proyecto-Base'
 REPO_URL = 'https://github.com/helicr/curso-ml-ia-desarrollo-produccion'
-ENTREGA_FINAL = 'viernes 11/12/2026, 10:00 (hora de Perú)'
+ENTREGA_FINAL = 'cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)'
 EXCLUIR = {'_trabajo', '__pycache__', 'mlruns', 'node_modules', '.pytest_cache', '.ipynb_checkpoints'}
 
 # ----------------------------------------------------------------------------------------------------------------------
@@ -590,7 +590,7 @@ def svg_entregas():
     xs = [110, 330, 550, 770, 1030]
     c = f'<path d="M20 52 L1140 52" class="fl" marker-end="url(#{i})"/>'
     c += f'<path d="M770 52 L1030 52" class="fl g" stroke-dasharray="3 7"/>' + tx(900, 40, '2 semanas', 'tg2')
-    datos = [('mié 18/11', 'Tarea de S1\n+ Avance 1'), ('vie 20/11', 'Avance 2\n(Ruta B de S2)'), ('mié 25/11', 'Avance 3\n(tarea de S3)'), ('vie 27/11', 'Avance 4\n(tarea de S4)'), ('vie 11/12', 'ENTREGA FINAL\n(tarea de S5)')]
+    datos = [('mié 18/11', 'Tarea de S1\n+ Avance 1'), ('vie 20/11', 'Avance 2\n(Ruta B de S2)'), ('mié 25/11', 'Avance 3\n(tarea de S3)'), ('vie 27/11', 'Avance 4\n(tarea de S4)'), ('hasta vie 18/12', 'ENTREGA FINAL\n(tarea de S5)')]
     for k, (cx, (f, t)) in enumerate(zip(xs, datos)):
         ult = k == 4
         c += f'<circle cx="{cx}" cy="52" r="{15 if ult else 11}" class="{"puntoo" if ult else "num"}"/>'
@@ -598,7 +598,7 @@ def svg_entregas():
         c += tx(cx, 124, f, 't1') + tx(cx, 158, t, 't2')
         if ult:
             c += tx(cx, 202, '10:00 · hora de Perú', 'tg')
-    return dg(svg(W, H, c, 'Línea de entregas: cuatro avances los días 18, 20, 25 y 27 de noviembre y la entrega final el 11 de diciembre a las 10:00 hora de Perú', i))
+    return dg(svg(W, H, c, 'Línea de entregas: cuatro avances los días 18, 20, 25 y 27 de noviembre y la entrega final, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18 (hora por confirmar)', i))
 
 
 def svg_repo():
@@ -1025,7 +1025,7 @@ def construir_entrega():
           '<div class="bandera"><b>Para la nota final del curso hay que ENVIAR lo solicitado en la tarea y SUBIRLO al CLASSROOM.</b></div>'
           + svg_entregas()
           + '<p class="fte centro">Fechas del calendario del repositorio; los avances se entregan a las 10:00 (hora de Perú) del día de la sesión en que se presentan. Fuente: 02-Proyecto-Transversal/alumno/tu-caso-bank-marketing.md, apartado 9.</p>',
-          nota('Este es el mensaje que no puede perderse: para la nota final hay que enviar lo que pide cada tarea y subirlo al Classroom. La línea muestra las fechas: cuatro avances y la entrega final del viernes 11 de diciembre a las 10:00, hora de Perú.',
+          nota('Este es el mensaje que no puede perderse: para la nota final hay que enviar lo que pide cada tarea y subirlo al Classroom. La línea muestra las fechas: cuatro avances y la entrega final, que es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).',
                'Entre S2 y S3 y entre S4 y S5 solo hay dos días: por eso los avances 2 y 4 conviene empezarlos en cuanto termina la sesión.',
                '¿Qué avance tienes ya entregado y cuál te falta?'))
     filas = [('Tarea de S1 (Online Retail II)', '`tarea-s1`', 'una variable nueva en FS, comparación de dos ejecuciones en MLflow, decisión escrita y la traducción a `.py`', 'plantilla-decision.md', f'{S1}/evidencias/plantilla-decision.md'),
@@ -1050,7 +1050,7 @@ def construir_entrega():
                 'Añadí la comprobación de deriva o de monitoreo, con un umbral que justifico.',
                 'Sin secretos: ni claves, ni tokens, ni `.env`, ni mi correo, ni el ID de mi proyecto.',
                 'Borré lo creado en la nube (o escribí «ninguno») y anoté lo que no pude ejecutar, con el error exacto.',
-                'Lo subí al Classroom antes del viernes 11/12/2026, 10:00 (hora de Perú).']
+                'Lo subí al Classroom dentro del plazo (como máximo el viernes 18 de diciembre; hora por confirmar).']
     chk = ''.join(f'<label class="chk"><input type="checkbox"><span class="caja" aria-hidden="true"></span><span>{md(c)}</span></label>' for c in casillas)
     slide('E', 2, 'Checklist de entrega', 'Antes de pulsar «entregar»', 'Checklist de la entrega final',
           '<div class="split2d"><div class="col"><div class="chks" role="group" aria-label="Checklist de entrega">' + chk + '</div>'
@@ -1066,8 +1066,8 @@ def construir_entrega():
     slide('E', 1, 'Sube tu tarea al Classroom', 'El mensaje', 'Sube tu tarea al Classroom',
           '<div class="solo"><p class="solo1">Sube tu tarea al <span>Classroom</span></p>'
           '<p class="solo2">Para la nota final del curso hay que <b>enviar lo solicitado en la tarea</b> y <b>subirlo al Classroom</b>.</p>'
-          '<p class="solo3"><span class="chip grande">Entrega final: viernes 11/12/2026 · 10:00 (hora de Perú)</span></p></div>',
-          nota('Una sola idea, repetida despacio: enviar lo que pide la tarea y subirlo al Classroom. La entrega final es el viernes 11 de diciembre de 2026 a las 10:00, hora de Perú.',
+          '<p class="solo3"><span class="chip grande">Entrega final: hasta el vie 18 dic (hora por confirmar)</span></p></div>',
+          nota('Una sola idea, repetida despacio: enviar lo que pide la tarea y subirlo al Classroom. La entrega final es cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar).',
                'El rojo, el error exacto y lo que no pudiste hacer también se entregan: no restan, y suman honestidad.',
                '¿Alguien tiene alguna duda sobre dónde o cómo subir su entrega?'), 'slide-solo')
 
@@ -1142,7 +1142,7 @@ def construir_cierre():
           '<div class="gracias"><p class="g1">Gracias por estas seis sesiones.</p>'
           '<div class="split2b2"><div class="col"><h3>Índices de cada sesión</h3><div class="enls">' + enl + '</div></div>'
           f'<div class="col"><h3>El repositorio</h3><a class="enl grande" href="{REPO_URL}" target="_blank" rel="noopener">{REPO_URL.replace("https://", "")}</a>'
-          '<p class="small">Y recuerda: <b>sube tu tarea al Classroom</b> antes del viernes 11/12/2026, 10:00 (hora de Perú).</p></div></div></div>',
+          '<p class="small">Y recuerda: <b>sube tu tarea al Classroom</b> como máximo el viernes 18 de diciembre.</p></div></div></div>',
           nota('Agradece y deja los dos enlaces: los índices de cada sesión y el repositorio. Recuerda por última vez lo de subir la tarea al Classroom.',
                'Quien quiera repasar algo, que empiece por el índice de la sesión: dice qué hay y qué falta.',
                '¿Qué se llevan hoy que no tenían hace seis sesiones?'))
