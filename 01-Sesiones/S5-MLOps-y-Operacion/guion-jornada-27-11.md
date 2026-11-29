@@ -126,7 +126,7 @@ Seguimos el orden de [`guion.md`](guion.md) de S5 (bloques 3 a 8), con estos lan
 - **Extras** (para casa, un minuto de menciones): dos MCP en notebooks con interfaz web, lote con Airflow/Composer y del champion a Vertex.
 
 ### 3.3 · Tarea (avance 5) y cierre
-- **Qué se entrega:** repositorio, informe y demostración; entrega final **viernes 11/12 a las 10:00 (hora de Perú)** (la hora está **por confirmar**; lo anunció el asistente, no tú). Plantilla: [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md); rúbrica: [`tarea/rubrica.md`](tarea/rubrica.md) (**pesos por decidir**).
+- **Qué se entrega:** repositorio, informe y demostración; entrega final **cualquier día de la semana del 18 de diciembre de 2026, como máximo el viernes 18 (hora límite por confirmar)** (decisión del profesor del 29/11; no inventes la hora). Plantilla: [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md); rúbrica: [`tarea/rubrica.md`](tarea/rubrica.md) (**pesos por decidir**).
 - **Decide antes y dilo:** cómo y dónde es la **demostración** (vídeo o en vivo) y el **canal** (Classroom o formulario).
 - **Costes y limpieza:** borrar lo creado, parar el Codespace, revisar la factura de Google Cloud (debe marcar 0 €).
 - **Honestidad:** declarar lo no hecho no resta; fingirlo, sí.

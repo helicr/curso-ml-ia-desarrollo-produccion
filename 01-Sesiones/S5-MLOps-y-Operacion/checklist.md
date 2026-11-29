@@ -34,7 +34,7 @@ Plan de hoy (10:00–14:00, hora de Perú): teoría corta, laboratorio de MLOps 
 - [ ] Tarea (a) a (f) entendida y [`evidencias/plantilla-avance-5.md`](evidencias/plantilla-avance-5.md) descargada.
 - [ ] Ninguna run en espera de aprobación al terminar.
 
-## Después de la sesión (alumnado, antes del viernes 11 de diciembre, 10:00)
+## Después de la sesión (alumnado, cualquier día de la semana del 18 de diciembre, como máximo el viernes 18; hora por confirmar)
 - [ ] Rama `avance-5` con el `README.md` reproducible, los workflows y las pruebas en verde (última ejecución enlazada).
 - [ ] Una nueva versión con **puerta escrita antes**, decisión explicada (aceptada o rechazada), aprobación y **rollback** comprobado.
 - [ ] Una comprobación de **deriva o monitoreo** de tu caso (con umbral y alerta) y/o la evaluación por orden de filas.
