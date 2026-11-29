@@ -78,6 +78,15 @@ def test_estado_solo_readme_es_verdad(i, s):
     carpeta = RAIZ / s['carpeta']
     archivos = {p.relative_to(carpeta).as_posix() for p in carpeta.rglob('*') if p.is_file() and not p.name.startswith('.') and p.name != 'index.html'}
     if s['estado'] == C.SOLO_README:
+        # Un extra (carpeta «extra-*») puede adelantarse a la sesión sin que la sesión esté preparada; el índice lo dice en su nota.
+        # Igual un laboratorio («laboratorio-*») que se adelanta, p. ej. el de cierre de S4.
+        hay_extra = any(a.startswith('extra-') for a in archivos)
+        hay_lab = any(a.startswith(('laboratorio-', 'clase-', 'practicas-')) for a in archivos)
+        archivos = {a for a in archivos if not a.startswith(('extra-', 'laboratorio-', 'clase-', 'practicas-'))}
+        if hay_extra:
+            assert 'extra' in (s.get('nota') or ''), f'{s["id"]} tiene una carpeta extra-*: dilo en su «nota» de contenido_indices.py'
+        if hay_lab:
+            assert 'laboratorio' in (s.get('nota') or ''), f'{s["id"]} tiene una carpeta laboratorio-*: dilo en su «nota» de contenido_indices.py'
         assert archivos == {'README.md'}, f'{s["id"]} está marcada «Solo README» pero tiene {sorted(archivos)}: cambia su estado en contenido_indices.py'
     else:
         assert len(archivos) > 1, f'{s["id"]} está marcada «preparada» pero solo tiene README'
@@ -116,7 +125,7 @@ def test_las_presentaciones_con_volver_enlazan_al_indice_de_su_sesion(i, s):
 
 
 def test_los_numeros_de_diapositivas_son_los_reales():
-    cuentas = {'S0': {31, 27}, 'S1': {20, 12}, 'S2': {21, 16, 38, 17}}   # S2: presentación (21), recap 01 (16), guía de Codespaces (38), contenedores 1 (16) y 2 (17)
+    cuentas = {'S0': {31, 27}, 'S1': {20, 12}, 'S2': {22, 16, 38, 17, 36}}   # S2: presentación (22, con la del laboratorio «exponer el servicio»), recap 01 (16), guía de Codespaces (38), contenedores 1 (16) y 2 (17), del ordenador al servicio (36, con 9 capturas del Codespace)
     for i, s in SESIONES:
         if s['id'] not in cuentas:
             continue
@@ -224,3 +233,11 @@ def test_sin_el_archivo_pdf_no_se_muestra_el_boton(monkeypatch, tmp_path):
 
 def test_una_fuente_que_no_esta_en_el_manifiesto_no_tiene_pdf():
     assert G.ruta_pdf_de('03-Entorno/conda/verificar_s1.py') is None
+
+
+def test_s3_lista_la_guia_del_sdk_de_google_cloud():
+    """T35: la guia del SDK existe y esta en el contenido de S3 (el HTML se regenera aparte)."""
+    ruta = '03-Entorno/guias/sdk-google-cloud-vscode-y-codespaces.md'
+    assert (RAIZ / ruta).exists()
+    s3 = next(s for s in C.SESIONES if s['id'] == 'S3')
+    assert any(ruta in str(x) for x in s3['enlaces']), 'falta la guia del SDK en los enlaces de S3'

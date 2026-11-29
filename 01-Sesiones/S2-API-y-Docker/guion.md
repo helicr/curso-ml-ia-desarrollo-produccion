@@ -34,11 +34,22 @@ Ritmo: 10 preparar · 25 arrancar · 30 romper · **10 pausa** · 25 comparar y 
 - Recorrer el chat/pantallas a los 15 min de cada bloque.
 - **Bloque 2 (romper):** pedir que apunten el código esperado **antes** de cada `curl`. Los casos 08 y 09 (200 con advertencia) son los que más discuten.
 - **Bloque 4 (Docker):** es el de más riesgo. Si el Codespace no arranca, esa persona sigue con el bloque 5: el CI construye la imagen. Anotar el mensaje exacto de cada fallo (es información para mejorar el `devcontainer`).
+- **Tras el bloque 4: la interfaz de consulta, del ordenador al servicio (unos 78 min)**. Se proyecta la presentación `del-ordenador-al-servicio/index.html`: 36 diapositivas con notas del ponente (tecla S) y minutos por diapositiva, 78 min en total. Nueve son «Así se ve en tu Codespace», con capturas de un Codespace real del curso (14/11/2026) justo después de cada paso; cada captura se abre a tamaño completo al pulsarla. En un Codespace nuevo hay que empezar por `python -m ia_mlops.operacional` y `python -m ia_mlops.pipeline` (diapositiva 9). El recorrido del alumnado está en `practica/interfaz-de-consulta.md` y el texto completo en `04-Proyecto-Base/docs/del-ordenador-al-servicio.md`. La diapositiva 6 (arquitectura de la exposición) es la que conviene recuperar al final de cada escalón; la 33 es la misma arquitectura en producción. Responde a lo que preguntó el alumnado: «ya tengo la API, ¿dónde y cómo la llama el usuario?». Tres partes:
+  - **A · en el ordenador (15 min):** dos procesos en `127.0.0.1`. Mensaje: funciona, pero depende de mi entorno, mis archivos y mi sesión, y no se puede sacar de ahí.
+  - **B · dos contenedores en el Codespace (35 min):** la imagen de la interfaz, sin modelo ni datos; red `retencion`; la API sin `-p`; la base con `-v …:ro`; las roturas (`127.0.0.1` dentro de un contenedor, solo lectura, vivo frente a listo); Compose. Mensaje: es el artefacto que iría a producción.
+  - **C · ¿ya es producción? (10 min):** el Codespace no lo es. Tabla de lo que falta y en qué sesión se ve (S3 Cloud Run, IAM, BigQuery y secretos; S4 despliegue con aprobación; S5 alertas, deriva y *rollback*).
+
+  Otros mensajes: la recomendación es una regla de negocio y no sale del modelo; 132 de los 148 clientes salen «revisar» por `antiguedad_dias`, lo que enlaza con la deriva de S5.
+  **Tiempo:** la sesión dura 240 min y la práctica ya va justa. Si no cabe, hacer la parte A y la B hasta el paso 3 como demo del docente (unos 25 min), y dejar el resto como lectura obligatoria antes de S3.
 - Quien termine antes: empezar la tarea (reentrenar con una variable nueva y ver el 503 de `/listo`).
 
-## 3:45–4:00 · Entrega y cierre (diap. 19–21)
-- Tarea y rúbrica (diap. 19): dos rutas (A: Online Retail II con la variable de S1; B: caso propio).
-- Errores frecuentes (diap. 20) y avance de S3 (diap. 21): la misma imagen va a Cloud Run.
+## Laboratorio: exponer el servicio (diap. 19 → presentación `del-ordenador-al-servicio/`)
+- La diapositiva 19 de S2 presenta el laboratorio y abre su presentación con el botón «Abrir el laboratorio →». Desde allí, «⌂ Índice de S2» vuelve al índice de la sesión.
+- Detalle del bloque, tiempos y mensajes: ver el punto «Tras el bloque 4» de la práctica, más arriba.
+
+## 3:45–4:00 · Entrega y cierre (diap. 20–22)
+- Tarea y rúbrica (diap. 20): dos rutas (A: Online Retail II con la variable de S1; B: caso propio).
+- Errores frecuentes (diap. 21) y avance de S3 (diap. 22): la misma imagen va a Cloud Run.
 - Recordar: evidencia = pruebas en verde + mensaje 503 del esquema desactualizado + comparación contra el contenedor + imagen (tamaño y usuario) + enlace a una ejecución del workflow.
 
 ## Si algo falla en directo

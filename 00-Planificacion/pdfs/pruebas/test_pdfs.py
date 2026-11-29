@@ -43,7 +43,7 @@ def texto_pagina(ruta, n):
 # ---------------------------------------------------------------------------
 class TestManifiesto:
     def test_hay_s0_s1_y_s2(self):
-        assert [s['id'] for s in C.SESIONES] == ['S0', 'S1', 'S2']
+        assert [s['id'] for s in C.SESIONES] == ['S0', 'S1', 'S2', 'S3', 'S4', 'S5']
 
     @pytest.mark.parametrize('sesion,e', todos(), ids=[f"{s['id']}-{e['archivo']}" for s, e in todos()])
     def test_cada_origen_existe(self, sesion, e):
@@ -263,7 +263,7 @@ class TestPdfGenerados:
         from pypdf import PdfReader
         ruta = pdf('S2', '01-presentacion-s2.pdf')
         paginas = PdfReader(str(ruta)).pages
-        assert len(paginas) == 21
+        assert len(paginas) == 22          # con la del laboratorio «exponer el servicio» (14/11/2026)
         todo = ' '.join(p.extract_text() or '' for p in paginas)
         assert 'Hacer clic' not in todo and 'Haz clic' not in todo
         assert 'Pantalla completa (F)' not in todo
@@ -278,8 +278,8 @@ class TestPdfGenerados:
             assert sobra not in todo, sobra
         assert 'Copia cada línea y pégala en la terminal del Codespace' in todo
         # lo esencial del laboratorio sigue en el PDF
-        for debe in ('docker version', 'docker build -f deploy/docker/Dockerfile -t retencion-api:local .', '10001'):
-            assert debe in todo.replace('\n', ' '), debe
+        for debe in ('docker version', 'docker build -f deploy/docker/Dockerfile', '--build-context modelo=models', '10001'):
+            assert debe in todo.replace('--\n', '--').replace('\n', ' '), debe     # el PDF parte las órdenes largas justo después de «--»
 
     def test_s2_conserva_las_cifras_reales_de_la_practica(self):
         from pypdf import PdfReader
