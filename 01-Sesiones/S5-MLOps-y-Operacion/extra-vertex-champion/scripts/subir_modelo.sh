@@ -48,9 +48,19 @@ if existe gcloud artifacts docker images describe "$IMAGEN" --project "$PROYECTO
   echo "La imagen $ETIQUETA_IMAGEN ya está subida: no se vuelve a construir."
 else
   # Plataforma de Vertex: linux/amd64. Docker viene en Cloud Shell (SIN VERIFICAR); si no hay, ver «Si falla» en guia.md.
-  docker build --platform linux/amd64 -f "$CONTEXTO/Dockerfile.vertex" -t "$IMAGEN" "$CONTEXTO"
-  gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
-  docker push "$IMAGEN"
+  if [ "${CURSO_CONSTRUIR:-docker}" = "cloudbuild" ]; then
+    # Alternativa si el Docker de Cloud Shell se queda parado al descargar la imagen base (ensayo del 28/11/2026): se construye en Cloud Build,
+    # que ya viene con red hacia los registros. Cuesta unos céntimos (hay una cuota gratuita diaria: https://cloud.google.com/build/pricing).
+    gcloud services enable cloudbuild.googleapis.com --project "$PROYECTO"
+    CONFIG_CB="$(mktemp --suffix=.yaml)"
+    printf 'steps:\n- name: gcr.io/cloud-builders/docker\n  args: ["build","-f","Dockerfile.vertex","-t","%s","."]\nimages: ["%s"]\n' "$IMAGEN" "$IMAGEN" > "$CONFIG_CB"
+    gcloud builds submit "$CONTEXTO" --config "$CONFIG_CB" --project "$PROYECTO" --region "$REGION"
+    rm -f "$CONFIG_CB"
+  else
+    docker build --platform linux/amd64 -f "$CONTEXTO/Dockerfile.vertex" -t "$IMAGEN" "$CONTEXTO"
+    gcloud auth configure-docker "$REGION-docker.pkg.dev" --quiet
+    docker push "$IMAGEN"
+  fi
 fi
 
 aviso "3. Modelo en el Model Registry de Vertex AI"
