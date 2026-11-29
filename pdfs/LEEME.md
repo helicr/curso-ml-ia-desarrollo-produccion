@@ -69,14 +69,14 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`07-proyecto-base.pdf`](S1-Datos-y-Entrenamiento/02-alumno/07-proyecto-base.pdf) | Proyecto base (Online Retail II) | 5 | 353 KB |
 | [`08-tu-caso-bank-marketing.pdf`](S1-Datos-y-Entrenamiento/02-alumno/08-tu-caso-bank-marketing.pdf) | Tu caso: Bank Marketing | 6 | 256 KB |
 | [`09-plantilla-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/09-plantilla-de-avance.pdf) | Plantilla de cada avance del caso propio | 3 | 128 KB |
-| [`10-rubrica-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/10-rubrica-de-avance.pdf) | Rúbrica de cada avance del caso propio | 2 | 103 KB |
+| [`10-rubrica-de-avance.pdf`](S1-Datos-y-Entrenamiento/02-alumno/10-rubrica-de-avance.pdf) | Rúbrica de cada avance del caso propio | 2 | 104 KB |
 
 ### Material del instructor
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
 | [`01-readme-s1.pdf`](S1-Datos-y-Entrenamiento/03-instructor/01-readme-s1.pdf) | README de S1 | 2 | 149 KB |
-| [`02-guion-s1.pdf`](S1-Datos-y-Entrenamiento/03-instructor/02-guion-s1.pdf) | Guion de S1 | 3 | 129 KB |
+| [`02-guion-s1.pdf`](S1-Datos-y-Entrenamiento/03-instructor/02-guion-s1.pdf) | Guion de S1 | 3 | 128 KB |
 
 
 ## S2 · API y Docker (4 h)
@@ -170,10 +170,10 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`06-guia-de-cloud-journey.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/06-guia-de-cloud-journey.pdf) | Guía del laboratorio Cloud Journey | 15 | 5.8 MB |
 | [`07-configurar-google-cloud.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/07-configurar-google-cloud.pdf) | Configurar Google Cloud para Cloud Journey | 3 | 180 KB |
 | [`08-practicas-en-google-cloud-texto.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/08-practicas-en-google-cloud-texto.pdf) | Prácticas en Google Cloud (crear, probar, borrar) | 3 | 165 KB |
-| [`09-tarea.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/09-tarea.pdf) | Tarea de S4 (avance 4) | 3 | 131 KB |
+| [`09-tarea.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/09-tarea.pdf) | Tarea de S4 (avance 4) | 3 | 130 KB |
 | [`10-rubrica.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/10-rubrica.pdf) | Rúbrica de S4 | 3 | 111 KB |
 | [`11-plantilla-de-la-evidencia.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/11-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 4 | 3 | 122 KB |
-| [`12-checklist.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/12-checklist.pdf) | Checklist de S4 | 3 | 143 KB |
+| [`12-checklist.pdf`](S4-Orquestacion-y-CI-CD/02-alumno/12-checklist.pdf) | Checklist de S4 | 2 | 142 KB |
 
 ### Material del instructor
 
@@ -206,15 +206,15 @@ Los enlaces entre archivos del repositorio apuntan a la rama `main` en GitHub.
 | [`04-guia-de-agentes.pdf`](S5-MLOps-y-Operacion/02-alumno/04-guia-de-agentes.pdf) | Guía del laboratorio de agentes | 17 | 527 KB |
 | [`05-configurar-el-repositorio.pdf`](S5-MLOps-y-Operacion/02-alumno/05-configurar-el-repositorio.pdf) | Configurar el repositorio para los workflows del agente | 2 | 154 KB |
 | [`06-glosario.pdf`](S5-MLOps-y-Operacion/02-alumno/06-glosario.pdf) | Glosario de IA, LLM, RAG y agentes | 7 | 131 KB |
-| [`07-tarea.pdf`](S5-MLOps-y-Operacion/02-alumno/07-tarea.pdf) | Tarea de S5 (avance 5) | 4 | 139 KB |
-| [`08-rubrica.pdf`](S5-MLOps-y-Operacion/02-alumno/08-rubrica.pdf) | Rúbrica de S5 | 3 | 101 KB |
-| [`09-plantilla-de-la-evidencia.pdf`](S5-MLOps-y-Operacion/02-alumno/09-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 5 | 3 | 115 KB |
-| [`10-checklist.pdf`](S5-MLOps-y-Operacion/02-alumno/10-checklist.pdf) | Checklist de S5 | 3 | 158 KB |
+| [`07-tarea.pdf`](S5-MLOps-y-Operacion/02-alumno/07-tarea.pdf) | Tarea de S5 (avance 5) | 4 | 140 KB |
+| [`08-rubrica.pdf`](S5-MLOps-y-Operacion/02-alumno/08-rubrica.pdf) | Rúbrica de S5 | 3 | 100 KB |
+| [`09-plantilla-de-la-evidencia.pdf`](S5-MLOps-y-Operacion/02-alumno/09-plantilla-de-la-evidencia.pdf) | Plantilla de la evidencia del avance 5 | 3 | 114 KB |
+| [`10-checklist.pdf`](S5-MLOps-y-Operacion/02-alumno/10-checklist.pdf) | Checklist de S5 | 3 | 157 KB |
 
 ### Material del instructor
 
 | PDF | Contenido | Páginas | Tamaño |
 |---|---|---|---|
 | [`01-readme-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/01-readme-s5.pdf) | README de S5 | 2 | 86 KB |
-| [`02-guion-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/02-guion-s5.pdf) | Guion de S5 | 4 | 150 KB |
+| [`02-guion-s5.pdf`](S5-MLOps-y-Operacion/03-instructor/02-guion-s5.pdf) | Guion de S5 | 4 | 151 KB |
 | [`03-guion-de-la-jornada.pdf`](S5-MLOps-y-Operacion/03-instructor/03-guion-de-la-jornada.pdf) | Guion de la jornada del 27/11 | 6 | 310 KB |
