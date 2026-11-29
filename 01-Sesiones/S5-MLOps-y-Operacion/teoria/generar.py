@@ -313,7 +313,7 @@ def construir():
        card('Laboratorio B · Agentes', ['Un servidor MCP, un LLM local y un agente', 'Skills, 25 preguntas de oro y puerta de calidad', 'Despliegue con aprobación y rollback']))}''',
           nota('Dibuje el día: teoría ahora, laboratorio A de MLOps clásico (propuesta de 50 minutos en el guion), laboratorio B de agentes (unos 110 minutos repartidos en seis bloques) y la tarea, que se entrega el 11 de diciembre a las 10:00, hora de Perú. Los minutos son una propuesta, no una medición.',
                'La tarea aplica a SU caso (Bank Marketing) lo que aquí se ve con el caso Retail.',
-               '¿Quién tiene ya su fork con la rama develop, Actions activado y el environment produccion?',
+               '¿Quién tiene ya su fork con la rama main, Actions activado y el environment produccion?',
                'guion.md (minuto a minuto); S5/README.md (fecha de entrega); tarea/README.md.'))
 
     # ------------------------------------------------------------------------------------------------ B · Las cinco preguntas

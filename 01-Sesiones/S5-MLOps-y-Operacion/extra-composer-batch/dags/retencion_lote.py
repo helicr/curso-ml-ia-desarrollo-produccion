@@ -18,8 +18,8 @@ DOS VARIANTES del operador, elegidas por LOTE_MODO (variable de entorno o Variab
     docker       DockerOperator: en local (Airflow en Docker), con el socket de Docker montado.
 Si falta el proveedor de la variante elegida, el DAG SE IMPORTA igualmente y la tarea falla con un mensaje que dice qué instalar.
 
-La imagen del lote es la imagen de la API más el SQL y la base de muestra (lote.Dockerfile): sirve igual con el Dockerfile de
-develop (COPY del modelo) y con el multi-etapa (--build-context modelo=…), porque parte de la imagen ya construida.
+La imagen del lote es la imagen de la API más el SQL y la base de muestra (lote.Dockerfile): sirve igual con el Dockerfile anterior
+(COPY del modelo) y con el multi-etapa (--build-context modelo=…), porque parte de la imagen ya construida.
 ESTE DAG NO SE HA EJECUTADO EN UN AIRFLOW REAL (sin verificar): lo que sí se probó está en pruebas/.
 """
 import inspect

@@ -161,7 +161,7 @@ def test_cada_orden_tiene_su_boton_de_copiar_y_ninguna_usa_doble_ampersand(html)
 def test_las_ordenes_apuntan_a_carpetas_y_scripts_que_existen():
     assert G.CARPETA == '01-Sesiones/S4-Orquestacion-y-CI-CD/practicas-gcp' and AQUI.as_posix().endswith(G.CARPETA)
     assert G.O['cd_practicas'] == f'cd ~/curso/{G.CARPETA}'
-    assert G.O['clonar'] == f'git clone -q --depth 1 -b develop https://github.com/$USUARIO_GH/{G.REPO}.git curso'
+    assert G.O['clonar'] == f'git clone -q --depth 1 https://github.com/$USUARIO_GH/{G.REPO}.git curso'
     for i, practica in enumerate(G.PRACTICAS, 1):
         assert G.O[f'cd_0{i}'] == f'cd ~/curso/{G.CARPETA}/{practica}'
         for s in ('crear.sh', 'probar.sh', 'borrar.sh', 'variables.sh'):

@@ -9,14 +9,14 @@ Preparado el 27/11/2026. Es para ti: sirve para **practicar** S4 de principio a 
 | El script de preparación entiende un *pool* o proveedor de WIF **borrado** (los de Google se conservan 30 días) y los **restaura** (`undelete`); además fija la condición `assertion.repository==…` del proveedor | [`laboratorio-cloud-journey/preparar-gcp-s4.sh`](laboratorio-cloud-journey/preparar-gcp-s4.sh) y su guía (párrafo «Si lo repites un día después de borrarlo») | Si repites el laboratorio tras haberlo borrado, antes fallaba con `NOT_FOUND` al crear el proveedor. Ahora debe continuar. **Sin volver a ejecutar** tras el arreglo en una cuenta limpia |
 | `borrar.sh` de Dataproc borra también los dos *buckets* que Dataproc crea solo (`dataproc-staging-…`, `dataproc-temp-…`), solo si ya no quedan lotes ni clústeres | [`practicas-gcp/03-dataproc-spark/`](practicas-gcp/03-dataproc-spark/borrar.sh) | Tras la práctica 03 quedaban *buckets* huérfanos (lo vimos el 26/11) |
 | El README de la práctica 04 (Vertex) dice «comprobado» sobre la **clase** frente a la probabilidad | [`practicas-gcp/04-vertex-modelo/README.md`](practicas-gcp/04-vertex-modelo/README.md) | El contenedor prediseñado devuelve 0 o 1, no la probabilidad |
-| Laboratorio e2e: fork **sin** «Copy the main branch only», error *non-fast-forward*, el *environment* se llama `produccion` (sin tilde), `curl` en cmd y PowerShell | [`laboratorio-produccion-e2e/`](laboratorio-produccion-e2e/guia.md) (`guia.md`, `CONFIGURAR-REPOSITORIO.md`, `CODESPACE.md`) | Son las trampas en las que cayó el grupo |
+| Laboratorio e2e: fork, error *non-fast-forward*, el *environment* se llama `produccion` (sin tilde), `curl` en cmd y PowerShell | [`laboratorio-produccion-e2e/`](laboratorio-produccion-e2e/guia.md) (`guia.md`, `CONFIGURAR-REPOSITORIO.md`, `CODESPACE.md`) | Son las trampas en las que cayó el grupo |
 | Extra del LLM: apartado «Si falla» de `torch` y del `ConnectError` de HuggingFace | [`extra-estilo-llm/`](extra-estilo-llm/README.md) | Solo si lo ofreces |
 | Documentos de la sesión que **no existían**: teoría, hoja de ruta de laboratorios, tarea (avance 4), rúbrica, plantilla de evidencia, guion y checklist | [`teoria/`](teoria/README.md), [`practica/`](practica/guia-laboratorio.md), [`tarea/`](tarea/README.md), [`evidencias/`](evidencias/plantilla-avance-4.md) | El guion está fechado el 25/11: **cambia la fecha** si lo reutilizas |
 | La guía de Docker y kind del Codespace (secuencia nueva, «mirar dentro de la imagen», tabla de fallos; 43 diapositivas) | [`03-Entorno/guia-docker-kubernetes-gke/`](../../03-Entorno/guia-docker-kubernetes-gke/index.html) | La usas en el bloque 4 del e2e (Codespace) |
 
 ## 2. Qué sigue pendiente (no lo des por hecho al ensayar)
 
-1. **Dockerfiles multi-etapa** (rama `feat/dockerfile-clon`, **ya fusionada en `develop`**): el código se clona del commit exacto y el modelo entra con `--build-context modelo`; cambia la línea de `docker build` de los workflows, de los compose (modo desarrollo `FUENTE=contexto`) y de las guías. **«Validar API e interfaz en dos contenedores» ya pasó en verde en Actions sobre `3c46cd4`** (27/11/2026, run 46003093657: clon por *sha*, `--secret env=` y compose con `FUENTE=git`). **Sin ensayar todavía** el build nuevo en `puntuar-lote`, `nueva-version`, `desplegar-gcp`, los workflows del agente y `ci.yml`: el **ensayo A** de abajo es esa primera prueba. Si algo falla, anótalo: las guías ya describen el comando nuevo. Faltan además los PDF y las capturas antiguas con el comando anterior.
+1. **Dockerfiles multi-etapa** (rama `feat/dockerfile-clon`, **ya fusionada en `main`**): el código se clona del commit exacto y el modelo entra con `--build-context modelo`; cambia la línea de `docker build` de los workflows, de los compose (modo desarrollo `FUENTE=contexto`) y de las guías. **«Validar API e interfaz en dos contenedores» ya pasó en verde en Actions sobre `3c46cd4`** (27/11/2026, run 46003093657: clon por *sha*, `--secret env=` y compose con `FUENTE=git`). **Sin ensayar todavía** el build nuevo en `puntuar-lote`, `nueva-version`, `desplegar-gcp`, los workflows del agente y `ci.yml`: el **ensayo A** de abajo es esa primera prueba. Si algo falla, anótalo: las guías ya describen el comando nuevo. Faltan además los PDF y las capturas antiguas con el comando anterior.
 2. **Decisiones tuyas**: el recorte de Google Cloud en 4 h (la hoja de ruta de [`practica/guia-laboratorio.md`](practica/guia-laboratorio.md) lo deja abierto), los pesos de la rúbrica y qué se entrega por qué canal.
 3. **Sin verificar**: clonar el *fork* de un alumno en Cloud Shell, y el coste y el tiempo exacto del endpoint de Vertex (**sin dato**).
 
@@ -35,7 +35,7 @@ Orden de los tres ensayos, de menos a más riesgo:
 ## 4. Antes de empezar (una vez)
 
 - **Ramas que ya existen en tu repositorio** (`lab/produccion-e2e`, `lab/nueva-version/*`, `lab/rollback/*`, `lab/cloud-journey/despliegue`, `lab/cloud-journey/despliegue-2`, `lab/monitoreo/*`, `lab/agente-*`…): **un `git push -u origin lab/produccion-e2e` sería rechazado** (*non-fast-forward*) porque ya existe con otra historia. Dos salidas: usa un **sufijo** (`lab/produccion-e2e-ens2`, `lab/nueva-version/muestra-ens2`…) o **bórralas antes** (decisión tuya; son del ensayo del 22–26/11): `git push origin --delete <rama>`. Las `referencia/*` y `main` **no se tocan**.
-- **Trabaja en un *fork* o en una copia de prueba**, no en `develop`: los workflows se copian a `.github/workflows/` **de la rama de ensayo**, nunca a `develop`.
+- **Trabaja en un *fork* o en una copia de prueba**, no en `main`: los workflows se copian a `.github/workflows/` **de la rama de ensayo**, nunca a `main`.
 - **Python/Git en este portátil** (por si lo haces desde aquí): el `git` del entorno y el *bundle* de certificados; ver tu nota de «git push a GitHub» (Zscaler).
 
 ## 5. Guion del ensayo A (sin coste)
@@ -55,7 +55,7 @@ Orden de los tres ensayos, de menos a más riesgo:
 ### A.2 · Preparar la rama y los cuatro workflows
 - **Haz** (guía, apartado 1; cambia el nombre de la rama si ya existe):
   ```
-  git switch develop
+  git switch main
   git pull
   git switch -c lab/produccion-e2e
   mkdir -p .github/workflows
@@ -122,7 +122,6 @@ Orden de los tres ensayos, de menos a más riesgo:
 | `git push` rechazado (*non-fast-forward*) | La rama ya existe en el remoto | Sufijo nuevo o borrar la rama remota |
 | El run no pide aprobación | El *environment* no se llama `produccion` (sin tilde) o no tiene revisores | Revisar el nombre y las reglas (A.1) |
 | «Run workflow» no aparece | El workflow no está en la rama por defecto | Ensayar por rama `lab/…` |
-| El fork no trae las ramas | Se marcó «Copy the main branch only» | Rehacer el *fork* sin marcarlo |
 | `NOT_FOUND` al crear el proveedor WIF | *Pool* o proveedor borrados (se conservan 30 días) | El script nuevo los restaura, o `undelete` a mano |
 | `curl` falla en cmd | `;`, `echo` y comillas simples son de bash | Variantes cmd/PowerShell de la guía |
 | `docker build` falla por `models/` | No existe el modelo | Ejecutar antes `python -m ia_mlops.pipeline` |

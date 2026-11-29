@@ -243,7 +243,7 @@ def test_el_clon_y_la_carpeta_dejan_lo_mismo_en_src():
 def test_la_etapa_del_clon_clona_el_commit_pedido_y_borra_el_clon():
     texto = _texto()
     args = [r for i, r in _etapa(texto, 'fuente-git') if i == 'ARG']
-    assert 'REF=develop' in args and 'CARPETA=04-Proyecto-Base' in args and any(a.startswith('REPO_URL=https://') for a in args)
+    assert 'REF=main' in args and 'CARPETA=04-Proyecto-Base' in args and any(a.startswith('REPO_URL=https://') for a in args)
     orden = _orden_del_clon(texto)
     fetch = next(o for o in orden if ' fetch ' in o)
     assert '--depth 1' in fetch and '"$REF"' in fetch and '/tmp/repo' in fetch

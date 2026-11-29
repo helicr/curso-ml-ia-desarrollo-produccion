@@ -473,7 +473,7 @@ input[type=range]{width:100%;accent-color:var(--gold)}
 </section>
 
 <section class="slide" data-part="A" data-min="30" data-title="Revisión de entorno" data-enter="rev"
- data-notes="Treinta minutos. Cada persona deja el modelo entrenado, pasa las pruebas rápidas y comprueba que Docker responde en su Codespace. Hoy se trabaja sobre develop limpio, no sobre la rama de la tarea de S1: la variable nueva vuelve a entrar en la tarea de S2. Quien no tenga Codespace: pareja; el CI construirá la imagen por ella o por él. No se detiene la sesión.">
+ data-notes="Treinta minutos. Cada persona deja el modelo entrenado, pasa las pruebas rápidas y comprueba que Docker responde en su Codespace. Hoy se trabaja sobre main limpio, no sobre la rama de la tarea de S1: la variable nueva vuelve a entrar en la tarea de S2. Quien no tenga Codespace: pareja; el CI construirá la imagen por ella o por él. No se detiene la sesión.">
 <p class="kick st">Revisión · 30 min</p><h1 class="st">¿Está listo el punto de partida?</h1>
 <div class="split">
  <div class="col">
@@ -488,7 +488,7 @@ cd 04-Proyecto-Base
   <div class="card f"><h3>En tu Codespace</h3><pre class="pre" style="font-size:15px;margin-top:6px">docker version</pre><p class="small" style="margin-top:6px">Deben aparecer <b>Client</b> y <b>Server</b>. Docker no se instala en tu equipo.</p></div>
   <div class="card f"><h3>Si algo falla</h3>
   <ul class="list"><li><span><b>Sin Codespace</b>: en pareja. El CI construirá la imagen.</span></li>
-  <li><span><b>Tests rojos</b>: partimos de <span class="mono">develop</span>, no de <span class="mono">tarea-s1</span>.</span></li></ul></div>
+  <li><span><b>Tests rojos</b>: partimos de <span class="mono">main</span>, no de <span class="mono">tarea-s1</span>.</span></li></ul></div>
  </div>
 </div>
 </section>
@@ -704,7 +704,7 @@ API http://127.0.0.1:8098       200            0.000e+00  coincide
 <div class="split" style="grid-template-columns:1fr 1fr;gap:20px">
  <div class="card" id="cidet" style="min-height:230px"></div>
  <div class="col"><div class="card f"><h3>Qué no hace (todavía)</h3><p class="small">No publica la imagen, no despliega, no usa secretos. Permisos: <span class="mono">contents: read</span>. Eso es S4.</p></div>
- <div class="callout f" style="font-size:18px">Disparadores: <span class="mono">push</span> y <span class="mono">pull_request</span> a <span class="mono">develop</span> y <span class="mono">main</span>, y ejecución manual.</div></div>
+ <div class="callout f" style="font-size:18px">Disparadores: <span class="mono">push</span> y <span class="mono">pull_request</span> a <span class="mono">main</span>, y ejecución manual.</div></div>
 </div>
 </section>
 
@@ -1048,7 +1048,7 @@ hooks.enter.ci=()=>{ const b=$('#cibudget'); if(b._ok) return; b._ok=1;
 
 /* Práctica */
 const PRAC=[
- {m:10,c:'#94a3b8',t:'Preparar',d:'Rama develop limpia, entorno activo, python -m ia_mlops.pipeline y las pruebas rápidas. Comprobar que existe models/modelo_mlflow/.'},
+ {m:10,c:'#94a3b8',t:'Preparar',d:'Rama main limpia, entorno activo, python -m ia_mlops.pipeline y las pruebas rápidas. Comprobar que existe models/modelo_mlflow/.'},
  {m:25,c:'var(--blue)',t:'1 · Arrancar',d:'make api, abrir /docs, probar /salud, /listo y /modelo, predecir con el cliente de ejemplo desde /docs y con curl, y un lote de dos.'},
  {m:30,c:'var(--blue)',t:'2 · Romper',d:'Los diez casos de tests/datos/casos/ con curl (apuntando antes el código esperado), el 503 con una carpeta de modelos vacía, el contrato roto (metadatos y esquema) y el registro JSON siguiendo un id.'},
  {m:10,c:'#cbd5e1',t:'Pausa',d:'Diez minutos.'},

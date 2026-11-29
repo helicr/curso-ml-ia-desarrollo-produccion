@@ -25,7 +25,7 @@ name: Agente · Nueva versión
 #                          etiqueta v<N+1>-<huella>. Es el único trabajo con permiso «packages: write».
 #   4) referencia          Abre un PULL REQUEST (rama «referencia-agente/v<N+1>-<n.º de ejecución>») que actualiza
 #                          agentes/referencia-agente.json (`evaluacion crear-referencia`) y agentes/historial-agente.json (la nueva
-#                          «produccion», la anterior «anterior»). NUNCA hace push a develop ni a main: la nueva versión pasa a ser
+#                          «produccion», la anterior «anterior»). NUNCA hace push a main: la nueva versión pasa a ser
 #                          «la de producción» cuando una persona FUSIONA el PR.
 #
 # ENSAYO POR RAMAS (GitHub solo enseña «Run workflow» si el archivo está en la rama por defecto; un push a una rama
@@ -494,7 +494,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a develop ni a main)
+      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a main)
       pull-requests: write    # para abrir el pull request
     env:
       ETIQUETA: ${{ needs.evaluar.outputs.etiqueta }}

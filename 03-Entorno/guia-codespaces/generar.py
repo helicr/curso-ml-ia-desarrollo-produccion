@@ -10,7 +10,7 @@ Origen de los datos:
   - Comandos del laboratorio: 01-Sesiones/S2-API-y-Docker/practica/guia-laboratorio.md, bloque 4 (una prueba lo vigila).
   - Configuración del Codespace: .devcontainer/devcontainer.json de la raíz del repositorio (una prueba lo vigila).
   - Cuotas, tiempos de inactividad y retención, VS Code, puertos y fork: documentación oficial de GitHub (ver FUENTES, 10/11/2026).
-  - Capturas (capturas/*.webp) y tiempos del Codespace: un Codespace real del curso abierto el 12/11/2026 (2 núcleos, rama develop),
+  - Capturas (capturas/*.webp) y tiempos del Codespace: un Codespace real del curso abierto el 12/11/2026 (2 núcleos; entonces en la rama main),
     con salidas-codespace.json. Las salidas en texto de los pasos siguen saliendo de salidas-reales.json (Linux, capturar.py).
 """
 import base64
@@ -355,13 +355,13 @@ def construir_contenido():
                '<div class="card" style="max-width:1010px"><h3>Cómo usar estas diapositivas</h3>'
                '<p style="font-size:16.5px">Pulsa <b>⧉</b> junto a cada línea para copiarla y pégala en la terminal del Codespace. '
                '<b>← →</b> navegan · <b>C</b> copia todo el bloque · <b>O</b> índice · <b>F</b> pantalla completa.</p>'
-               f'<p class="small" style="margin-top:8px"><b>Las capturas son de un Codespace real del curso</b>, abierto el {FECHA_PRUEBA} con la máquina de 2 núcleos y la rama <code>develop</code>: '
+               f'<p class="small" style="margin-top:8px"><b>Las capturas son de un Codespace real del curso</b>, abierto el {FECHA_PRUEBA} con la máquina de 2 núcleos (entonces en la rama <code>main</code>, hoy fusionada en <code>main</code>): '
                f'las diapositivas «Así se ve» enseñan lo que vas a encontrar. Lo que no se probó allí (VS Code de escritorio, cuotas) sale de la documentación de GitHub ({FECHA}) y lo dice su etiqueta. '
                'Si algo difiere, anota el mensaje exacto.</p></div></div>')
     agregar('Portada', 'Inicio', portada,
             f'# {TITULO}\n\nGuía del alumnado de «ML e IA: de desarrollo a producción». Qué es un Codespace, cómo abrirlo (en el navegador o desde tu VS Code), '
             f'qué haremos dentro en S2 (bloque 4) y cómo cuidar tu cuota.\n\n> **Estado.** Las capturas y los tiempos son de un Codespace real del curso, abierto el {FECHA_PRUEBA} '
-            f'(2 núcleos, rama `develop`). Lo que no se probó allí (VS Code de escritorio, cuotas) sale de la documentación de GitHub ({FECHA}) y lo indica cada paso. '
+            f'(2 núcleos; entonces en la rama `main`, hoy fusionada en `main`). Lo que no se probó allí (VS Code de escritorio, cuotas) sale de la documentación de GitHub ({FECHA}) y lo indica cada paso. '
             'Si algo difiere, anota el mensaje exacto del error y envíaselo al instructor.\n\nEl mismo contenido, en diapositivas con botones de copiar: `03-Entorno/guia-codespaces/index.html`.',
             pie='')
 
@@ -404,7 +404,7 @@ def construir_contenido():
     previos = [
         ('Tengo una <b>cuenta personal</b> de GitHub (no la de mi empresa). Las cuentas de organización no incluyen horas gratuitas.', 'cuotas'),
         ('Puedo entrar en <code>github.com/codespaces</code> con mi cuenta sin que aparezca ningún bloqueo.', 'sin probar'),
-        ('Sé que trabajo sobre la rama <code>develop</code> del repositorio del curso.', 'S2'),
+        ('Sé que trabajo sobre la rama <code>main</code> del repositorio del curso.', 'S2'),
         ('Tengo claro que <b>cerrar la pestaña no para el Codespace</b>: sigue gastando cuota hasta que se agota el tiempo de inactividad.', 'cuota'),
         ('(Opcional) Tengo VS Code con la extensión <b>GitHub Codespaces</b> (<code>GitHub.codespaces</code>), que ya estaba en la lista de S0.', 'VS Code'),
     ]
@@ -441,11 +441,11 @@ def construir_contenido():
 
     # ---- 6. crear el Codespace
     paso('crear', 'B · Abrir el Codespace', '1 de 8', 'Crear el Codespace del curso', 'tu navegador, con tu sesión de GitHub',
-         'Se crea desde la página del repositorio, eligiendo la rama <code>develop</code>.',
+         'Se crea desde la página del repositorio, eligiendo la rama <code>main</code>.',
          ui=[f'Abre <code>github.com/{REPO}</code> e inicia sesión con tu cuenta personal.',
-             'En el desplegable de ramas elige <code>develop</code>.',
-             'Pulsa el botón verde <b>Code</b> y la pestaña <b>Codespaces</b>: verás <b>Create codespace on develop</b>.',
-             'Mejor por <b>⋯ → New with options…</b>: comprueba la rama (<code>develop</code>), la configuración (solo hay una: <i>Curso ML e IA: de desarrollo a producción</i>), '
+             'En el desplegable de ramas elige <code>main</code>.',
+             'Pulsa el botón verde <b>Code</b> y la pestaña <b>Codespaces</b>: verás <b>Create codespace on main</b>.',
+             'Mejor por <b>⋯ → New with options…</b>: comprueba la rama (<code>main</code>), la configuración (solo hay una: <i>Curso ML e IA: de desarrollo a producción</i>), '
              'la <b>región</b> (elige la más cercana: desde Perú, <i>US East</i>) y la máquina (<b>2-core</b>). Pulsa <b>Create codespace</b>.'],
          cmds=[dict(c='https://github.com/codespaces/new', nota='Atajo: elige repositorio y rama en esta página (también vale escribir codespace.new).')],
          terminal_titulo='Barra de direcciones del navegador',
@@ -457,7 +457,7 @@ def construir_contenido():
                    'Pide permiso para hacer un fork: el repositorio del curso es público; acepta. Solo tienes lectura, y el fork se crea cuando haces tu primer commit.',
                    'Aparece «modo recuperación»: ve a «Si algo falla».'],
          val='probado', hecho=True,
-         capturas=[[('01-pestana-codespaces', 'Code → pestaña Codespaces en la rama develop. Al pie: quién paga el uso (aquí, la cuenta del instructor; en tu caso, la tuya).')],
+         capturas=[[('01-pestana-codespaces', 'Code → pestaña Codespaces (la captura se hizo en la rama main, que entonces tenía el material; tú verás main). Al pie: quién paga el uso (aquí, la cuenta del instructor; en tu caso, la tuya).')],
                    [('02-nuevo-con-opciones', '⋯ → New with options: rama, la única configuración del curso, región y máquina de 2 núcleos.')]])
 
     # ---- 6b. mientras se crea y el aviso de confianza
@@ -685,7 +685,7 @@ def construir_contenido():
           '<div class="shots">'
           + captura('16-menu-codespace', 'Menú ⋯ del Codespace: Stop codespace, Export changes to a branch, abrir en el navegador o en VS Code… (Delete está más abajo).', alto=330)
           + captura('17-parado', '«Codespace … stopped»: ya no gasta cómputo; su disco sigue contando hasta que lo borres.', alto=330)
-          + f'</div><p class="small" style="margin-top:10px">{val_html("probado")} · Fíjate en <b>develop*</b> y «uncommitted changes»: el Codespace guarda tus cambios sin confirmar mientras exista.</p>',
+          + f'</div><p class="small" style="margin-top:10px">{val_html("probado")} · Fíjate en el asterisco tras el nombre de la rama (en la captura, <b>main*</b>) y en «uncommitted changes»: el Codespace guarda tus cambios sin confirmar mientras exista.</p>',
           'En `github.com/codespaces`, menú ⋯ del Codespace: **Stop codespace**, **Export changes to a branch**, abrir en el navegador o en VS Code… (Delete está más abajo). '
           'Al pararlo aparece «Codespace … stopped»: ya no gasta cómputo, pero su disco sigue contando hasta que lo borres.\n\n'
           + captura_md('16-menu-codespace', 'Menú del Codespace en github.com/codespaces') + '\n\n' + captura_md('17-parado', 'Codespace parado'))
@@ -738,7 +738,7 @@ def construir_contenido():
     # ---- 21. verificado / sin probar
     libre('Qué está verificado', 'E · Cierre', 'E · Cierre · transparencia', 'Qué se verificó y qué no',
           '<div class="two"><div class="card ok"><h3>Verificado</h3><ul class="p s">'
-          f'<li><b>Un Codespace real del curso</b> ({FECHA_PRUEBA}, 2 núcleos, rama <code>develop</code>): creación y conexión, <code>verificar.sh</code> sin fallos, el <b>bloque 4 entero</b> '
+          f'<li><b>Un Codespace real del curso</b> ({FECHA_PRUEBA}, 2 núcleos; entonces en la rama <code>main</code>, hoy fusionada en <code>main</code>): creación y conexión, <code>verificar.sh</code> sin fallos, el <b>bloque 4 entero</b> '
           f'(pipeline {t["pipeline"]} s, build {t["docker_build_primera_vez"]} s, <code>/listo</code>, comparación, logs, <code>id -u</code> = {CS["id_u"]}), el panel Puertos con <code>/docs</code>, '
           'el diálogo de confianza, el modo recuperación y parar desde la web.</li>'
           '<li><b>GitHub Actions</b>: <code>docker build</code> con el Dockerfile (826 MB), <code>docker run</code>, <code>/listo</code>, <code>/modelo</code>, predicción, 422 al enviar <code>y</code> y usuario no root.</li>'
@@ -749,7 +749,7 @@ def construir_contenido():
           '<li>Una cuenta de <b>estudiante</b> (región de EE. UU., cuota propia) y <b>Export changes to a branch</b>.</li>'
           '<li>Cloud Shell como respaldo y el laboratorio de Kubernetes de S3.</li></ul></div></div>'
           '<p class="small" style="margin-top:12px">Si ves algo distinto de lo que muestra esta guía, es información valiosa: envía el comando y el mensaje exacto.</p>',
-          f'**Verificado.**\n- Un Codespace real del curso ({FECHA_PRUEBA}, 2 núcleos, rama `develop`): creación y conexión, `verificar.sh` sin fallos, el bloque 4 entero '
+          f'**Verificado.**\n- Un Codespace real del curso ({FECHA_PRUEBA}, 2 núcleos; entonces en la rama `main`, hoy fusionada en `main`): creación y conexión, `verificar.sh` sin fallos, el bloque 4 entero '
           f'(pipeline {t["pipeline"]} s, build {t["docker_build_primera_vez"]} s, `/listo`, comparación, logs, `id -u` = {CS["id_u"]}), el panel Puertos con `/docs`, el diálogo de confianza, '
           'el modo recuperación y parar desde la web.\n'
           '- GitHub Actions: `docker build` con el Dockerfile (826 MB), `docker run`, `/listo`, `/modelo`, predicción, 422 al enviar `y` y usuario no root.\n'
@@ -768,7 +768,7 @@ def construir_contenido():
     # ---- 23. lista final
     final = [
         ('Mi cuenta de GitHub es personal y sé cuánta cuota me queda.', 'cuota'),
-        ('He abierto el Codespace del curso (rama <code>develop</code>) y <code>docker version</code> muestra <b>Client</b> y <b>Server</b>.', 'paso 2'),
+        ('He abierto el Codespace del curso (rama <code>main</code>) y <code>docker version</code> muestra <b>Client</b> y <b>Server</b>.', 'paso 2'),
         ('He entrenado con <code>python -m ia_mlops.pipeline</code> y he construido la imagen (o sé que usaré el CI).', 'bloque 4'),
         ('El contenedor responde en <code>/listo</code> y <code>id -u</code> da 10001.', 'bloque 4'),
         ('Sé parar el Codespace y borrarlo, y he revisado el tiempo de inactividad.', 'cuota'),

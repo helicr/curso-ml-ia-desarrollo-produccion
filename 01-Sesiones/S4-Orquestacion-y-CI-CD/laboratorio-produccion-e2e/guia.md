@@ -28,7 +28,7 @@ Los tres usan **la misma versión** del modelo y, mientras no llegan datos nuevo
 | Palabra | Qué es |
 |---|---|
 | **GHCR** | *GitHub Container Registry* (`ghcr.io`): el almacén de imágenes de contenedor de GitHub. Aquí guarda `retencion-api`, la API con el modelo dentro |
-| **PR** (*pull request*) | una propuesta de cambio entre dos ramas, con revisión y fusión (*merge*) a mano. Nuestros workflows **nunca** empujan a `develop` ni a `main`: abren un PR |
+| **PR** (*pull request*) | una propuesta de cambio entre dos ramas, con revisión y fusión (*merge*) a mano. Nuestros workflows **nunca** empujan a `main`: abren un PR |
 | ***environment*** | un «entorno» de GitHub con reglas de protección. El nuestro se llama `produccion` y exige que una persona **revise y apruebe** antes de publicar |
 | **huella** (de datos) | resumen corto de los datos de entrenamiento: los mismos datos dan la misma huella. Va en la etiqueta de la imagen: `retencion-api:v1-35a94deb4e04ab4a` |
 | **AUC** | área bajo la curva ROC: **0,5** es el azar y **1** es acertar siempre. Es la métrica de la puerta de calidad |
@@ -42,12 +42,12 @@ Los tres usan **la misma versión** del modelo y, mientras no llegan datos nuevo
 
 ## 1. Preparar la rama y los cuatro workflows
 
-En tu fork, abre un Codespace **desde tu fork**, en `develop`. En un fork, entra antes en la pestaña **Actions** y acepta el aviso para activar los workflows (el texto exacto puede cambiar).
+En tu fork, abre un Codespace **desde tu fork**, en `main`. En un fork, entra antes en la pestaña **Actions** y acepta el aviso para activar los workflows (el texto exacto puede cambiar).
 
-> **Al hacer el fork, desmarca «Copy the `main` branch only».** Todo el material de este laboratorio está en la rama `develop`. Si dejas esa casilla marcada, tu fork solo tendrá `main`: no existirá `develop` y fallarán «Create codespace on develop» y `git switch develop`.
+> **El material está en `main`.** Es la rama por defecto del repositorio: al hacer el fork vale con las opciones por defecto.
 
 ```bash
-git switch develop
+git switch main
 git pull
 git switch -c lab/produccion-e2e
 mkdir -p .github/workflows
@@ -63,16 +63,13 @@ git commit -m "Laboratorio de cierre de S4: workflows de producción"
 **Si falla.**
 - `cp: cannot stat …`: tu fork no tiene la carpeta del laboratorio. Haz **Sync fork** en GitHub y `git pull`, o abre cada YAML y pega su contenido.
 - Si tu terminal no entiende las llaves `{a,b}`, copia los cuatro archivos de uno en uno.
-- `git switch develop` dice `invalid reference: develop`, o «Create codespace on develop» no ofrece esa rama: tu fork se hizo con «Copy the `main` branch only» y no tiene `develop`. Dos soluciones:
-  1. **Traer `develop` al fork que ya tienes:** en GitHub, en tu fork, pestaña **Code** › desplegable de ramas › **View all branches**. Si `develop` no está, pulsa **Sync fork** › **Update branch** en `main`; si sigue sin aparecer, usa la solución 2. (Sin dato: no se ha probado en este laboratorio qué opción de GitHub crea `develop` en un fork ya hecho.)
-  2. **Rehacer el fork:** **Settings** › al final, **Delete this repository** (solo si no tiene nada tuyo que quieras conservar) y vuelve a hacer el fork con «Copy the `main` branch only» **desmarcado**.
-- **Un Codespace no se actualiza solo.** Si el profesor ha publicado cambios en `develop` después de crear tu Codespace, no los verás hasta que los traigas:
+- **Un Codespace no se actualiza solo.** Si el profesor ha publicado cambios en `main` después de crear tu Codespace, no los verás hasta que los traigas:
   ```bash
   git fetch origin
   git status -sb          # debe decir «behind N» (N commits por detrás)
-  git pull origin develop
+  git pull origin main
   ```
-  En un fork, antes haz **Sync fork** en GitHub si `origin/develop` no avanza.
+  En un fork, antes haz **Sync fork** en GitHub si `origin/main` no avanza.
 - `&&` no existe en **Windows PowerShell 5.1**: encadena con `;` o lanza las órdenes una a una. Y las llaves `{a,b}` del `cp` son de bash: en PowerShell o `cmd`, copia los archivos de uno en uno.
 
 ---
@@ -270,7 +267,7 @@ Cuatro trabajos, cada uno necesita que el anterior haya ido bien:
 1. **Entrenar y comparar con la versión en producción.** Entrena con la fuente pedida y **compara** con `models/referencia.json`: la **puerta de calidad** es el **AUC de test** frente al de la referencia, con una **tolerancia de 0,02** (`config.TOLERANCIA_COMPARACION`). **Misma huella de datos → igual** (nada que publicar; se omiten los trabajos 2 a 4). **El AUC cae más que la tolerancia → rechazada** (el trabajo falla en rojo con el motivo). **En otro caso → aceptada.**
 2. **Construir la imagen, probarla y comparar campeón y candidata.** Construye la API con el modelo nuevo, la prueba (`/salud`, `/listo`, `/modelo` y una predicción) y compara cuántos clientes cambian de tramo (alta, media o baja) entre la versión en producción y la nueva, puntuando las **mismas** filas de test.
 3. **Publicar en GHCR (con aprobación manual).** **Espera la aprobación** del *environment* `produccion`. Aprobada, sube la imagen ya probada a GHCR con la etiqueta `v<N+1>-<huella>`. Es el único trabajo con permiso para escribir paquetes.
-4. **Abrir el PR que actualiza `models/referencia.json`.** Abre un PR desde la rama `referencia/v<N+1>-<nº de ejecución>` con la nueva ficha y el historial. **Nunca** hace push a `develop` ni a `main`.
+4. **Abrir el PR que actualiza `models/referencia.json`.** Abre un PR desde la rama `referencia/v<N+1>-<nº de ejecución>` con la nueva ficha y el historial. **Nunca** hace push a `main`.
 
 Una **tolerancia negativa** es una **exigencia de mejora**: `-0.10` significa «la versión nueva debe mejorar al menos 0,10». Sirve para ensayar el rechazo con datos reales, porque con el Excel completo el modelo nuevo **no empeora**.
 
@@ -320,7 +317,7 @@ Y un PR: **nº 2 «Referencia del modelo: v2-3521a0421905ba28»**, abierto por `
 
 Abre el PR (pestaña **Pull requests**), revisa **Files changed** y pulsa **Merge pull request** › **Confirm merge**.
 
-**Qué cambia al fusionar.** `referencia.json` pasa de `retencion-api:v1-35a94deb4e04ab4a` a `retencion-api:v2-3521a0421905ba28` (fuente `completo`, AUC 0,7956) y el historial recoge las dos versiones. Hasta fusionar, la v2 **existe en GHCR pero no está en producción**: la ficha sigue diciendo v1. En este ensayo el PR va contra la rama de ensayo (`lab/nueva-version/completo`), no contra `develop`.
+**Qué cambia al fusionar.** `referencia.json` pasa de `retencion-api:v1-35a94deb4e04ab4a` a `retencion-api:v2-3521a0421905ba28` (fuente `completo`, AUC 0,7956) y el historial recoge las dos versiones. Hasta fusionar, la v2 **existe en GHCR pero no está en producción**: la ficha sigue diciendo v1. En este ensayo el PR va contra la rama de ensayo (`lab/nueva-version/completo`), no contra `main`.
 
 Un PR creado con el `GITHUB_TOKEN` **no lanza otros workflows** (regla de GitHub): el CI no se ejecuta solo sobre él.
 

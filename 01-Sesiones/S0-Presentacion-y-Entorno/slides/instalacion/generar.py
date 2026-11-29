@@ -380,7 +380,7 @@ def slide_no_probado():
               '<li>Versiones instaladas = versiones fijadas (verificador).</li>'
               '<li>Pruebas del proyecto base (hoy 127 rápidas y 131 completas, recapturadas en el Codespace del curso el 13/11/2026).</li>'
               '<li>SQLite, MLflow UI, lectura del CSV de Bank Marketing, registro del kernel y ejecución del cuaderno de prueba.</li>'
-              '<li><code>git clone --branch develop</code> contra GitHub (clon superficial).</li></ul></div>'
+              '<li><code>git clone</code> contra GitHub (clon superficial; la prueba se hizo con la rama <code>develop</code>, hoy fusionada en <code>main</code>).</li></ul></div>'
               f'<div class="card bad"><h3 style="color:var(--bad)">Sin probar</h3><ul class="p">{li}</ul></div></div>'
               '<p class="small" style="margin-top:12px">Si algo de lo «sin probar» falla en tu equipo, es información valiosa: cuéntalo con el comando y el mensaje completo.</p>')
     return slide('Qué se probó y qué no', cuerpo, bloque='Final', pie='Transparencia')
@@ -509,7 +509,7 @@ def construir_md():
     a('## Qué se probó y qué no\n')
     a(f'**Probado el {C.FECHA} en Linux, en un entorno creado desde cero con `environment.yml`:** creación del entorno, `HUMO OK`, '
       'versiones instaladas frente a las fijadas, pruebas del proyecto base, SQLite, MLflow UI, lectura del CSV de Bank Marketing, '
-      'registro del kernel, ejecución del cuaderno de prueba y `git clone --branch develop` contra GitHub (clon superficial). '
+      'registro del kernel, ejecución del cuaderno de prueba y `git clone` contra GitHub (clon superficial; la prueba se hizo con la rama `develop`, hoy fusionada en `main`). '
       f'**Recapturado el {C.FECHA_SALIDAS} en el Codespace del curso** (kernel {meta.get("sistema", "").replace("Linux ", "")}, 2 núcleos), con la base operacional, '
       'los pipelines, la API de S2 y la explotación: todas las salidas que ves arriba (`slides/instalacion/salidas-reales.json`) son de esa recaptura, '
       f'salvo la creación del entorno, que es la del {C.FECHA}. Allí las pruebas dan 127 rápidas y 131 completas.\n')

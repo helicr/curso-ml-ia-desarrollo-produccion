@@ -10,7 +10,7 @@ Secuencia validada por el profesor (Codespace de 2 núcleos). Las salidas exacta
 ```bash
 # 0. Desde la raíz del repositorio: ¿está todo? Debe dar cinco [OK   ] y «Fallos: 0»
 bash .devcontainer/verificar.sh        # si falla: bash .devcontainer/postcreate.sh (y «Codespaces: Rebuild Container» si faltan docker/kubectl)
-git pull origin develop
+git pull origin main
 cd 04-Proyecto-Base
 # 1. Datos y modelo (models/ no viene en el repositorio)
 python -m ia_mlops.operacional

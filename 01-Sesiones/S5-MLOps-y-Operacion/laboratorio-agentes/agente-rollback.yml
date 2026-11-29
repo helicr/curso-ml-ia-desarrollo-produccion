@@ -10,7 +10,7 @@ name: Agente · Rollback
 #     3) enseña, sobre un almacén de MLflow nuevo, cómo se mueve el alias del prompt (ver «QUÉ SE MUEVE Y DÓNDE»);
 #     4) abre un PULL REQUEST (rama «referencia-agente/rollback-v<N>-<n.º de ejecución>») que restaura esa ficha tal cual estaba
 #        y actualiza agentes/historial-agente.json: la restaurada queda «produccion» y la que se deja, «retirada».
-#   NUNCA hace push a develop ni a main. Al FUSIONAR el PR, el agente de producción vuelve a ser el anterior.
+#   NUNCA hace push a main. Al FUSIONAR el PR, el agente de producción vuelve a ser el anterior.
 #   No borra nada: ni imágenes, ni el historial, ni la versión que se deja. Volver a avanzar es lanzar «Agente · Nueva versión».
 #
 #   Entradas:
@@ -74,7 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a develop ni a main)
+      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a main)
       pull-requests: write    # para abrir el pull request
       packages: read          # para comprobar que la imagen existe en GHCR
     env:

@@ -133,7 +133,7 @@ def test_el_compose_construye_desde_el_commit_en_ci_y_desde_la_carpeta_por_defec
     assert levantar["env"]["REPO_URL"] == "https://github.com/${{ github.repository }}.git"
     assert "pull_request" not in _on(_wf())
     api = _compose()["services"]["api"]["build"]
-    assert api["args"]["FUENTE"] == "${FUENTE:-contexto}" and api["args"]["REF"] == "${REF:-develop}"
+    assert api["args"]["FUENTE"] == "${FUENTE:-contexto}" and api["args"]["REF"] == "${REF:-main}"
     assert (RUTA_COMPOSE.parent / api["additional_contexts"]["modelo"]).resolve() == (RAIZ_CURSO / "04-Proyecto-Base" / "models").resolve()
     assert "additional_contexts" not in _compose()["services"]["interfaz"]["build"]
 

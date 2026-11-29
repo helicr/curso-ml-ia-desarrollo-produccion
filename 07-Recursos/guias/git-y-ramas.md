@@ -13,7 +13,7 @@ Git guarda la **historia** de tu proyecto como una cadena de fotografías (*comm
 ```
 Palabras que se repiten:
 - **Commit:** una fotografía con mensaje. **Rama (*branch*):** una línea de commits con nombre. **HEAD:** dónde estás ahora.
-- **origin:** el nombre habitual del remoto. **main** / **develop:** ramas del repositorio del curso.
+- **origin:** el nombre habitual del remoto. **main:** la rama por defecto del repositorio del curso, con todo el material.
 
 ## Configuración inicial (checklist 1 de S0)
 ```text
@@ -32,11 +32,7 @@ git clone https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
 cd curso-ml-ia-desarrollo-produccion
 code .
 ```
-**Hasta que `develop` se fusione en `main`,** el contenido del curso está en la rama `develop` (`main` está casi vacía). Clona directamente esa rama:
-```text
-git clone --branch develop https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
-```
-o, si ya clonaste, `git switch develop`. Cuando el instructor fusione, esta nota ya no hará falta.
+El material del curso está en la rama `main`, que es la rama por defecto: un `git clone` normal te lo trae todo.
 
 ## El ciclo diario
 ```text
@@ -85,7 +81,7 @@ git remote add origin https://github.com/TU_USUARIO/TU_REPOSITORIO.git
 git push -u origin tarea-s1
 ```
 3. Trabaja con commits normales y `git push` cuando quieras entregar un avance.
-`curso` queda apuntando al repositorio original, así que `git pull curso develop` trae las novedades del instructor.
+`curso` queda apuntando al repositorio original, así que `git pull curso main` trae las novedades del instructor.
 Alternativa: el botón **Fork** de GitHub hace una copia a tu cuenta y conserva el vínculo.
 
 ## Deshacer sin miedo
@@ -149,5 +145,5 @@ Si subiste un secreto por error, **borrarlo del repositorio no basta**: consider
 ## Qué se probó y qué no
 Los comandos de esta guía se ejecutaron (09/11/2026) con **Git 2.43 en Linux**: configuración, `init`, `add`, `commit`, `switch -c`, `merge --no-ff`, un conflicto provocado y resuelto,
 `merge --abort`, `restore`, `restore --staged`, `stash`, `amend`, `revert`, `reset --soft`, `diff`, `tag`, `push -u`, borrado de rama remota, `fetch`, `pull` y `switch` a una rama remota, contra un remoto local.
-Contra GitHub se probó `git clone --branch develop` del repositorio del curso (clon completo) y, con repositorios locales, la receta de entrega con dos remotos (`remote rename`, `remote add`, `push -u`, `fetch curso`).
+Contra GitHub se probó `git clone` del repositorio del curso (clon completo; se hizo con la rama `develop`, que entonces tenía el material y hoy está fusionada en `main`) y, con repositorios locales, la receta de entrega con dos remotos (`remote rename`, `remote add`, `push -u`, `fetch curso`).
 No se probó en Windows (Credential Manager, avisos de CRLF) ni un `push` a GitHub con autenticación. La receta de entrega es una propuesta que el instructor debe confirmar.

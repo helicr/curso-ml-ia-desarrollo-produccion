@@ -1,7 +1,7 @@
 """Prepara la carpeta de construcción («contexto») de la imagen de Vertex con el modelo champion DENTRO.
 
 Por qué existe: la imagen de Vertex lleva el modelo de la versión de MLflow que dice el manifiesto, y no depende de CÓMO se construya
-la imagen de la API (la actual de develop, que copia models/modelo_mlflow, ni la multietapa con `--build-context modelo=models`).
+la imagen de la API (la anterior, que copia models/modelo_mlflow, ni la multietapa con `--build-context modelo=models`).
 Este script reúne en una carpeta, y solo ahí, lo que necesita `imagen/Dockerfile.vertex`:
 
     <destino>/Dockerfile.vertex

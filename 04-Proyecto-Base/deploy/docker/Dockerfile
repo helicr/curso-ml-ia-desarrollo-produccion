@@ -21,7 +21,7 @@
 #
 # Argumentos (con FUENTE=git):
 #   REPO_URL   repositorio a clonar (por defecto, el del curso). En TU repositorio: https://github.com/<tú>/<repo>.git
-#   REF        commit o rama a clonar (por defecto develop). En Actions: ${{ github.sha }}, el commit que se ha probado.
+#   REF        commit o rama a clonar (por defecto main). En Actions: ${{ github.sha }}, el commit que se ha probado.
 #   CARPETA    carpeta del proyecto dentro del repositorio (04-Proyecto-Base en el curso; «.» si es la raíz).
 #   Repositorio privado: el token entra como SECRETO de BuildKit (no queda en ninguna capa ni en `docker history`):
 #     docker build ... --secret id=git_token,env=GIT_TOKEN        (en Actions: env GIT_TOKEN: ${{ github.token }})
@@ -30,7 +30,7 @@ ARG FUENTE=git
 # ---- Código: del repositorio clonado (por defecto) ----------------------------------------------------------------
 FROM python:3.11-slim AS fuente-git
 ARG REPO_URL=https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
-ARG REF=develop
+ARG REF=main
 ARG CARPETA=04-Proyecto-Base
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 # Clon superficial del commit pedido en /tmp/repo, copia de lo necesario a /src y fuera el clon.

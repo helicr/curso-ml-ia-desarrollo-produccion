@@ -18,7 +18,7 @@ Material: [`teoria/README.md`](teoria/README.md) · [`practica/guia-laboratorio.
 
 | Hora | Min | Bloque | Qué decir | Qué demostrar en vivo |
 |---|---|---|---|---|
-| 10:00–10:15 | 15 | **0 · Apertura y avance 4** | Es la última sesión. Qué se hace hoy y qué se entrega después (el 11 de diciembre a las 10:00, hora de Perú: repositorio, informe y demostración). Quién tiene problemas con Actions o el *environment*. | Nada: ver quién tiene su fork con `develop`, Actions y `produccion` configurados ([`checklist.md`](checklist.md)). |
+| 10:00–10:15 | 15 | **0 · Apertura y avance 4** | Es la última sesión. Qué se hace hoy y qué se entrega después (el 11 de diciembre a las 10:00, hora de Perú: repositorio, informe y demostración). Quién tiene problemas con Actions o el *environment*. | Nada: ver quién tiene su fork con `main`, Actions y `produccion` configurados ([`checklist.md`](checklist.md)). |
 | 10:15–10:35 | 20 | **1 · Teoría corta** | Las cinco preguntas; huella → ficha → imagen; servicio frente a calidad; PSI y su umbral como **convención**; por qué la etiqueta tarda 90 días. | Abrir `models/referencia.json` y `historial_versiones.json` de `04-Proyecto-Base` y recorrer huella, etiqueta de imagen y estado. |
 | 10:35–11:25 | 50 | **2 · Laboratorio A: MLOps clásico** | Detectar un cambio en los datos, mover el alias del campeón y volver atrás, leer el monitoreo con alertas. Las salidas esperadas están en su guía. | Lo que diga la guía del laboratorio. Si no está listo: ver «Si algo falla». |
 | 11:25–11:40 | 15 | **Pausa** | Pedir que, en la pausa, hagan el apartado 7.1 de la guía de agentes (la rama `lab/agente-s5` con los workflows copiados; **no lanza nada**). | — |
@@ -50,7 +50,6 @@ Total: 15 + 20 + 50 + 15 + 10 + 15 + 15 + 10 + 25 + 35 + 15 + 15 = **240 min**.
 | La publicación no pide aprobación | El *environment* `produccion` no existe o no tiene revisores: [`CONFIGURAR-REPOSITORIO.md`](laboratorio-agentes/CONFIGURAR-REPOSITORIO.md). |
 | El último trabajo falla al abrir el PR | Falta «Allow GitHub Actions to create and approve pull requests». Activarlo y relanzar el trabajo 4. |
 | No aparece ninguna ejecución en un fork | Actions desactivado (aceptar el aviso en la pestaña Actions) o la rama no coincide con el disparador. |
-| El fork no tiene `develop` | Se creó con «Copy the main branch only» marcada: crear la rama desde el fork a mano o rehacer el fork (con la casilla desmarcada). |
 | `git push` da 403 | El gestor de credenciales tiene otra cuenta de GitHub: `git-credential-manager github login --username <usuario> --device`. |
 | Ollama no baja el modelo (`unexpected EOF`) | Nombre corto o proxy: usar `hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M`. Si no hay tiempo, seguir con el LLM falso. |
 | El Codespace del docente no responde | Todo lleva capturas y salidas reales; seguir con ellas. |

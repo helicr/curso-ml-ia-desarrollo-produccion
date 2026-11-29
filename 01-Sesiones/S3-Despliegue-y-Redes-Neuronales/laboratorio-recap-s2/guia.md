@@ -75,7 +75,7 @@ Capturas: `img/r01-codespace.webp` y `img/r02-pipeline.webp`.
 
 **Si falla**
 - Los `UserWarning` y `WARNING mlflow.sklearn` **no son errores**.
-- `conda: command not found` o el entorno no existe: el Codespace no se creó con el `devcontainer` del curso; crea otro desde la rama `develop`.
+- `conda: command not found` o el entorno no existe: el Codespace no se creó con el `devcontainer` del curso; crea otro desde la rama `main`.
 - Si ya lo tenías de S2, cada paso dice «sin cambios» y termina enseguida: también vale.
 
 ---

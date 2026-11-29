@@ -20,7 +20,7 @@ BLOQUES = [
           ojo="Si vas justo: la 5 (estadísticas) y la 8 (equivalencias con GCP) se resumen en una frase cada una. Las cifras de la 5 son históricas (Anaconda 2020): preséntalas como contexto.")),
     ("S0", 25, 15, "Pausa", "S0 · 12", "Descanso de 15 minutos.",
      dict(mensaje="El contador solo arranca al pulsar «Iniciar pausa». «Ir a la Parte B» sigue a la diapositiva 13.", preguntas=[],
-          ojo="Aprovecha para pegar en el chat la ruta del repositorio y la rama `develop`.")),
+          ojo="Aprovecha para pegar en el chat la ruta del repositorio y la rama `main`.")),
     ("S0", 40, 70, "Parte B · Entorno (obligatorio)", "S0 · 13–27",
      "Qué software necesita cada sesión y para qué; clonar el repositorio; Miniconda y el entorno `env-ia-mlops`; VS Code y notebooks; SQLite; Docker y Kubernetes en Codespaces; Google Cloud (autenticar, no gastar); diagnóstico de 12 comprobaciones.",
      dict(mensaje="Cada paso responde cuatro preguntas: para qué sirve, qué ejecuto, qué debo ver, qué reviso si falla. No se improvisa en silencio: se anota el comando y la salida.",
@@ -67,7 +67,7 @@ AYUDA = [
 PREVIO = [
     "Presentaciones abiertas sin conexión y probadas: `01-Sesiones/%s/slides/index.html` y `01-Sesiones/%s/slides/index.html`." % (S0, S1),
     "Probar la plataforma de la clase (Google Meet): compartir pantalla, audio y el chat.",
-    "Repositorio: `main` sigue sin fusionar; los comandos de clonado usan `git clone --branch develop`.",
+    "Repositorio: el material está en `main` (rama por defecto); los comandos de clonado son un `git clone` normal.",
     "Codespace del curso: está escrito (`.devcontainer/`) pero NO probado en un Codespace real. Ábrelo una vez o ejecuta el workflow «Validar Codespace del curso» antes de clase.",
     "Windows real: los scripts de instalación y el entorno no se han probado en Windows real; ten a mano la guía rápida (`practica/guia-rapida-entorno-s0-s1.md`) y las diapositivas de copiar y pegar.",
     "Cifras y tarifas externas: no reverificadas. Presenta las de la diapositiva 5 como contexto histórico y no cites tarifas.",
@@ -141,7 +141,7 @@ VSCODE = {
 
 PASOS_VSCODE = [
     ("Dónde", r"Se clona en `C:\cursos` (carpeta nueva). El proyecto queda en `C:\cursos\curso-ml-ia-desarrollo-produccion`."),
-    ("Cómo", r"Terminal (CMD o PowerShell): `cd C:\cursos`, `git clone --branch develop https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git`, `cd curso-ml-ia-desarrollo-produccion`, `git branch --show-current` (debe decir develop) y `code .`."),
+    ("Cómo", r"Terminal (CMD o PowerShell): `cd C:\cursos`, `git clone https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git`, `cd curso-ml-ia-desarrollo-produccion`, `git branch --show-current` (debe decir main) y `code .`."),
     ("Abrir la carpeta", "Se abre la **carpeta** del repositorio, no un archivo suelto (Archivo → Abrir carpeta, o `code .`). Si VS Code pregunta si confías en los autores, acepta: la clonaste tú."),
     ("Intérprete", "`Ctrl+Mayús+P` → «Python: Select Interpreter» → `env-ia-mlops`. Debe verse en la barra inferior."),
     ("Terminal de VS Code", "`Ctrl+ñ` (o Terminal → Nueva terminal): `conda activate env-ia-mlops` y `cd 04-Proyecto-Base`. Con el Anaconda Prompt también vale."),

@@ -6,7 +6,7 @@ name: Validar API e interfaz en dos contenedores
 on:
   workflow_dispatch:
   push:
-    branches: [develop]
+    branches: [main]
     paths:
       - '04-Proyecto-Base/ia_mlops/**'
       - '04-Proyecto-Base/deploy/docker/**'

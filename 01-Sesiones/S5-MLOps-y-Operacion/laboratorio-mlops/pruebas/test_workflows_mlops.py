@@ -102,7 +102,7 @@ def test_la_rama_base_no_dispara_y_las_dos_de_ensayo_si(wf):
     def dispara(rama):
         return any(fnmatch.fnmatch(rama, p.replace('**', '*')) for p in patrones)
     assert dispara('lab/monitoreo/estable') and dispara('lab/monitoreo/deriva')
-    assert not dispara('lab/mlops-s5') and not dispara('develop') and not dispara('lab/agente/ci') and not dispara('lab/agente-version/igual')
+    assert not dispara('lab/mlops-s5') and not dispara('main') and not dispara('lab/agente/ci') and not dispara('lab/agente-version/igual')
 
 
 def test_la_cabecera_documenta_las_ramas_y_las_ramas_son_las_del_case(wf):
@@ -460,7 +460,7 @@ def test_el_paso_de_elegir_escenario_funciona_en_bash_para_cada_disparador(wf, c
     casos = [
         ({'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF_NAME': 'lab/monitoreo/estable'}, ('2010-08-01', '2010-09-01', '0.50')),
         ({'GITHUB_EVENT_NAME': 'push', 'GITHUB_REF_NAME': 'lab/monitoreo/deriva'}, ('2010-12-01', '2011-12-10', '0.25')),
-        ({'GITHUB_EVENT_NAME': 'schedule', 'GITHUB_REF_NAME': 'develop'}, ('2010-12-01', '2011-12-10', '0.25')),
+        ({'GITHUB_EVENT_NAME': 'schedule', 'GITHUB_REF_NAME': 'main'}, ('2010-12-01', '2011-12-10', '0.25')),
         # a mano desde una rama de ensayo: mandan las entradas, no el nombre de la rama
         ({'GITHUB_EVENT_NAME': 'workflow_dispatch', 'GITHUB_REF_NAME': 'lab/monitoreo/estable', 'ENTRADA_REFERENCIA': '2010-08-01',
           'ENTRADA_UMBRAL': '0.5'}, ('2010-08-01', '2011-12-10', '0.5')),
@@ -474,7 +474,7 @@ def test_el_paso_de_elegir_escenario_funciona_en_bash_para_cada_disparador(wf, c
     # una rama de ensayo desconocida y una fecha mal escrita rompen el paso con un mensaje claro
     r, _ = _bash_paso(copia, tmp_path, paso, GITHUB_EVENT_NAME='push', GITHUB_REF_NAME='lab/monitoreo/otra', ENTRADA_REFERENCIA='', ENTRADA_ACTUAL='', ENTRADA_UMBRAL='')
     assert r.returncode == 1 and 'Rama de ensayo desconocida' in r.stdout
-    r, _ = _bash_paso(copia, tmp_path, paso, GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_REF_NAME='develop', ENTRADA_REFERENCIA='2010-12-1',
+    r, _ = _bash_paso(copia, tmp_path, paso, GITHUB_EVENT_NAME='workflow_dispatch', GITHUB_REF_NAME='main', ENTRADA_REFERENCIA='2010-12-1',
                       ENTRADA_ACTUAL='', ENTRADA_UMBRAL='')
     assert r.returncode == 1 and 'fecha no válida' in r.stdout
 

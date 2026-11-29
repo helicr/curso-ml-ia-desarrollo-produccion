@@ -81,7 +81,7 @@ jobs:
 | Línea | Qué hace |
 |---|---|
 | `name:` | el nombre que verás en la pestaña Actions |
-| `on: push: branches: ['lab/**']` | se dispara con cada `push` a una rama que empiece por `lab/`. `develop` y `main` **no** lo disparan |
+| `on: push: branches: ['lab/**']` | se dispara con cada `push` a una rama que empiece por `lab/`. `main` **no** lo dispara |
 | `workflow_dispatch:` | añade un botón para lanzarlo a mano. GitHub solo muestra ese botón cuando el archivo está en la rama principal: hoy no lo usaremos |
 | `permissions: contents: read` | el workflow solo puede **leer** el repositorio. Principio de mínimo privilegio |
 | `jobs: pruebas:` | un único *job* llamado `pruebas` |
@@ -103,17 +103,17 @@ jobs:
 | `tests/test_fs_y_ml.py` | las variables (FS) y el conjunto para el modelo (ML), por fecha de corte |
 | `tests/test_interfaz.py` | la interfaz de consulta de S2: ids → variables → modelo → recomendación, y la **regla de negocio** de tramos |
 
-**No choca con los workflows del curso.** `validar-dos-contenedores.yml` solo se dispara con `push` a `develop`; `validar-codespace.yml`, solo con *pull requests*; `validar-windows.yml`, solo si el cambio toca `03-Entorno/`. En la rama `lab/actions-s3` solo debería aparecer **Pruebas del proyecto** (compruébalo en la pestaña Actions).
+**No choca con los workflows del curso.** `validar-dos-contenedores.yml` solo se dispara con `push` a `main`; `validar-codespace.yml`, solo con *pull requests*; `validar-windows.yml`, solo si el cambio toca `03-Entorno/`. En la rama `lab/actions-s3` solo debería aparecer **Pruebas del proyecto** (compruébalo en la pestaña Actions).
 
 ## 3. Preparar el fork y el Codespace
 
 1. **Fork.** Si aún no tienes tu copia del repositorio del curso en tu cuenta de GitHub, créala con el botón **Fork** del repositorio del curso. El laboratorio se hace **en tu fork**: los *runs* se ejecutan en tu cuenta.
-2. **Codespace.** Abre un Codespace **de tu fork**, en la rama `develop`. Trabaja desde la carpeta raíz: `/workspaces/<nombre-de-tu-repositorio>`.
+2. **Codespace.** Abre un Codespace **de tu fork**, en la rama `main`. Trabaja desde la carpeta raíz: `/workspaces/<nombre-de-tu-repositorio>`.
 3. **Actions en el fork.** En los forks, GitHub puede tener Actions desactivado al principio. Entra en la pestaña **Actions** de tu fork: **si ves un aviso** que pide activar los workflows, acéptalo (el texto exacto del botón: **sin verificar**). Si no ves aviso, no hay que hacer nada.
-4. **Comprueba que estás al día y en `develop`:**
+4. **Comprueba que estás al día y en `main`:**
 
 ```bash
-git switch develop
+git switch main
 git pull
 git status
 ```
@@ -211,7 +211,7 @@ git push
 Cuando acabes (y si ya no lo necesitas), borra la rama del laboratorio en GitHub y en tu Codespace:
 
 ```bash
-git switch develop
+git switch main
 git push origin --delete lab/actions-s3
 git branch -D lab/actions-s3
 ```

@@ -63,7 +63,7 @@ CAPTURAS = {
 O = {
     # Cloud Shell
     'usuario_gh': 'USUARIO_GH=tu-usuario-de-github',
-    'clonar': f'git clone -q --depth 1 -b develop https://github.com/$USUARIO_GH/{REPO}.git curso',
+    'clonar': f'git clone -q --depth 1 https://github.com/$USUARIO_GH/{REPO}.git curso',
     'cd_lab': f'cd ~/curso/{CARPETA}',
     'cuentas_fact': 'gcloud billing accounts list',
     'editar': 'nano preparar-gcp-s4.sh',
@@ -73,7 +73,7 @@ O = {
     'listar_ar': f'gcloud artifacts repositories list --location={REGION}',
     'politica_allusers': f'gcloud resource-manager org-policies describe iam.allowedPolicyMemberDomains --project={PROYECTO} --effective',
     # tu terminal o Codespace (bash)
-    'switch_develop': 'git switch develop',
+    'switch_main': 'git switch main',
     'pull': 'git pull',
     'rama': f'git switch -c {RAMA}',
     'mkdir': 'mkdir -p .github/workflows',
@@ -330,7 +330,7 @@ def construir():
         'Por qué **no hay claves**: GitHub entra con su identidad (**WIF**).',
         'Cómo la **misma aprobación** de S4 protege también el despliegue en la nube.',
         'Cómo **dejarlo todo limpio**.']) + '''</div>
-  <div class="callout">No se toca <span class="mono">develop</span> ni <span class="mono">main</span>: el ensayo corre en una rama <span class="mono">lab/cloud-journey/…</span>.</div>
+  <div class="callout">No se toca <span class="mono">main</span>: el ensayo corre en una rama <span class="mono">lab/cloud-journey/…</span>.</div>
  </div></div>''',
           'Mapa completo. Los pasos 1 a 4 son en Google Cloud, el 5 y el 6 en GitHub, el 7 y el 8 son el despliegue y la prueba, el 9 es el enlace con la práctica 04 de Vertex AI y el 10 es el borrado. Subraye el último: los recursos que se crean cobran por uso o por tenerlos encendidos, así que se borra siempre.')
 
@@ -410,10 +410,10 @@ def construir():
         ['`REPO_GITHUB=`', f'`tu-usuario/{REPO}`']]) + '''</div>''' + mira([
         'La orden `grep` enseña **solo esas tres líneas**, ya con tus valores.',
         'El resto del script (región, nombres de las cuentas, pool) **no se toca**.']) + si_falla([
-        '`Remote branch develop not found` o `Repository not found`: tu fork no tiene `develop` o escribiste mal el usuario.',
+        '`Repository not found`: escribiste mal el usuario o el repositorio no existe en tu cuenta.',
         '`destination path \'curso\' already exists`: ya lo clonaste; haz `cd ~/curso` y `git pull`.']) + '''
  </div></div>''',
-          'El script está en la carpeta del laboratorio. En Cloud Shell se clona el fork del alumno, en la rama develop. Solo hay que cambiar tres valores: el proyecto, el identificador de la cuenta de facturación y el repositorio de GitHub; este último es el que el script usa para limitar la federación de identidades a tu repositorio y a ningún otro. Clonar el fork de un alumno desde Cloud Shell: sin verificar con un fork distinto del del profesor.')
+          'El script está en la carpeta del laboratorio. En Cloud Shell se clona el fork del alumno, en la rama main. Solo hay que cambiar tres valores: el proyecto, el identificador de la cuenta de facturación y el repositorio de GitHub; este último es el que el script usa para limitar la federación de identidades a tu repositorio y a ningún otro. Clonar el fork de un alumno desde Cloud Shell: sin verificar con un fork distinto del del profesor.')
 
     slide('B', 7, 'Ejecutar el script', 'paso 3 · en Cloud Shell', 'Ejecuta el script: siete pasos y las cinco variables', f'''
 <div class="split" style="grid-template-columns:.8fr 1.2fr">
@@ -493,7 +493,7 @@ def construir():
           'El workflow tiene dos trabajos. El primero construye y prueba la imagen en el runner y la guarda como artefacto; si falla no se publica nada. Entre los dos está la aprobación del environment produccion, el mismo que se configuró en el laboratorio anterior. El segundo trabajo carga esa misma imagen, entra en Google Cloud sin claves, la sube y la despliega. Los tiempos reales son 1 minuto 49 y 1 minuto 16.')
 
     slide('C', 6, 'Las líneas clave del YAML', 'paso 6 · qué hace cada línea', 'Las líneas que importan de desplegar-gcp.yml', '<div class="card">' + tabla(['Línea', 'Qué hace'], [
-        ["`on: push: branches: ['lab/cloud-journey/**']`", 'un push a una rama **`lab/cloud-journey/…`** lo lanza: ensayo **sin tocar** `develop` ni `main` (también hay `workflow_dispatch`)'],
+        ["`on: push: branches: ['lab/cloud-journey/**']`", 'un push a una rama **`lab/cloud-journey/…`** lo lanza: ensayo **sin tocar** `main` (también hay `workflow_dispatch`)'],
         ['`permissions: id-token: write` (trabajo 2)', 'deja que GitHub emita el **token OIDC**; sin él no hay WIF'],
         ['`environment: produccion`', 'el trabajo **espera** a que una persona apruebe'],
         ['`google-github-actions/auth@v2` con `workload_identity_provider` y `service_account`', 'cambia el token de GitHub por **acceso temporal** como `sa-github-despliegue`'],
@@ -508,7 +508,7 @@ def construir():
     slide('D', 6, 'Copiar y lanzar el ensayo', 'paso 6 · en tu terminal o el Codespace', 'Copia el workflow y lanza el ensayo con un push', f'''
 <div class="split" style="grid-template-columns:1.1fr .9fr">
  <div class="col">''' + term('Tu terminal (bash) o la del Codespace · en la raíz del repositorio', [
-        O['switch_develop'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + term('Windows PowerShell 5.1 · en lugar de «mkdir» y «cp» (sin verificar)', [O['ps_mkdir'], O['ps_cp']]) + '''
+        O['switch_main'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit'], O['push']]) + term('Windows PowerShell 5.1 · en lugar de «mkdir» y «cp» (sin verificar)', [O['ps_mkdir'], O['ps_cp']]) + '''
  </div>
  <div class="col">''' + mira([
         '`Switched to a new branch \'lab/cloud-journey/despliegue\'`; el `push` enseña una línea `[new branch]`.',
@@ -517,7 +517,7 @@ def construir():
         'No aparece ningún run: Actions sin activar en el fork, o la rama **no empieza por** `lab/cloud-journey/`.',
         'En Windows PowerShell 5.1, **una orden por línea**: `&&` no existe.']) + '''
  </div></div>''',
-          'Estas órdenes son de git, en el Codespace o en una terminal bash. Se hacen en órdenes sueltas, no encadenadas, porque en Windows PowerShell 5.1 el doble ampersand no existe. Las dos órdenes de PowerShell sustituyen a mkdir con la opción p y a cp; están sin verificar porque el ensayo se hizo desde bash. El push a una rama que empieza por lab barra cloud-journey barra lanza el workflow, sin tocar develop ni main.')
+          'Estas órdenes son de git, en el Codespace o en una terminal bash. Se hacen en órdenes sueltas, no encadenadas, porque en Windows PowerShell 5.1 el doble ampersand no existe. Las dos órdenes de PowerShell sustituyen a mkdir con la opción p y a cp; están sin verificar porque el ensayo se hizo desde bash. El push a una rama que empieza por lab barra cloud-journey barra lanza el workflow, sin tocar main.')
 
     slide('D', 5, 'Aprobar el despliegue', 'paso 7 · en la web de GitHub', 'El trabajo 2 se para y espera tu aprobación', f'''
 <div class="split" style="grid-template-columns:1fr 1fr">

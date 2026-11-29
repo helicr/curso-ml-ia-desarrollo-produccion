@@ -58,7 +58,7 @@ CAPTURAS = {
 
 # Órdenes que se copian (clave -> orden). La guía las repite tal cual y las pruebas lo comprueban.
 O = {
-    'switch_develop': 'git switch develop',
+    'switch_main': 'git switch main',
     'pull': 'git pull',
     'rama': f'git switch -c {RAMA_BASE}',
     'mkdir': 'mkdir -p .github/workflows',
@@ -246,9 +246,9 @@ def construir():
         'Qué es «el modelo en producción»: **una imagen** con etiqueta y **una ficha** en el repositorio.',
         'Cómo una **puerta de calidad** y una **aprobación** protegen la publicación.',
         'Cómo **volver atrás** sin borrar nada.']) + '''</div>
-  <div class="callout">Nada se empuja a <span class="mono">develop</span> ni a <span class="mono">main</span>: se ensaya en ramas <span class="mono">lab/…</span> y los cambios entran por pull request.</div>
+  <div class="callout">Nada se empuja a <span class="mono">main</span>: se ensaya en ramas <span class="mono">lab/…</span> y los cambios entran por pull request.</div>
  </div></div>''',
-          'Mapa completo antes de empezar. Los pasos 1 y 2 se hacen una vez. El 3 y el 4 enseñan los tres modos. Del 5 al 7 es el ciclo de una versión nueva: entrar, fusionar y volver atrás. Insista en la regla de oro: las ramas de ensayo empiezan por lab/, así no se toca develop ni main.')
+          'Mapa completo antes de empezar. Los pasos 1 y 2 se hacen una vez. El 3 y el 4 enseñan los tres modos. Del 5 al 7 es el ciclo de una versión nueva: entrar, fusionar y volver atrás. Insista en la regla de oro: las ramas de ensayo empiezan por lab/, así no se toca main.')
 
     slide('A', 6, 'Los tres modos', 'Concepto · una pregunta, un modo', 'Tres modos de explotación del mismo modelo', '''
 <div class="card">''' + tabla(['Modo', 'La pregunta del negocio', 'De dónde salen las 13 variables', 'Cuándo se calcula', 'Dónde corre aquí'], [
@@ -268,7 +268,7 @@ def construir():
 
     slide('A', 4, 'Siglas y palabras', 'Vocabulario · antes de empezar', 'Siglas y palabras que van a aparecer', '<div class="card">' + tabla(['Palabra', 'Qué es'], [
         ['**GHCR**', '*GitHub Container Registry*: el almacén de imágenes de contenedor de GitHub (`ghcr.io`). Aquí guarda `retencion-api`, la API con el modelo dentro'],
-        ['**PR** (*pull request*)', 'una propuesta de cambio entre dos ramas, con revisión y fusión (*merge*) a mano. Nuestros workflows **nunca** empujan a `develop` ni a `main`: abren un PR'],
+        ['**PR** (*pull request*)', 'una propuesta de cambio entre dos ramas, con revisión y fusión (*merge*) a mano. Nuestros workflows **nunca** empujan a `main`: abren un PR'],
         ['***environment***', 'un «entorno» de GitHub con reglas de protección. El nuestro se llama `produccion` y exige que una persona **revise y apruebe** antes de publicar'],
         ['**huella** (de datos)', 'resumen corto de los datos de entrenamiento: los mismos datos dan la misma huella. Va en la etiqueta de la imagen: `retencion-api:v1-35a94deb4e04ab4a`'],
         ['**AUC**', 'área bajo la curva ROC: **0,5** es el azar y **1** es acertar siempre. Es la métrica de la puerta de calidad'],
@@ -281,7 +281,7 @@ def construir():
     slide('B', 7, 'Fork, Codespace y rama', 'paso 1, rama y workflows', 'Rama de trabajo y los cuatro workflows', f'''
 <div class="split" style="grid-template-columns:1.05fr .95fr">
  <div class="col">''' + term('Terminal del Codespace · en la raíz del repositorio', [
-        O['switch_develop'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit']]) + f'''
+        O['switch_main'], O['pull'], O['rama'], O['mkdir'], O['cp'], O['add'], O['commit']]) + f'''
   <div class="callout">En un <b>fork</b>, antes: pestaña <b>Actions</b> y aceptar el aviso para activar los workflows. Aún <b>no hagas push</b>: primero se configura el repositorio.</div>
  </div>
  <div class="col">''' + mira([
@@ -290,8 +290,7 @@ def construir():
         'El `cp` copia los cuatro de una vez (llaves de bash); en otra terminal, cópialos uno a uno.']) + si_falla([
         '`cp: cannot stat …`: tu fork no tiene la carpeta del laboratorio; haz **Sync fork** o copia cada YAML con «Copiar el archivo».',
         'Sin Actions activado en el fork no aparecerá ningún run: pestaña Actions del fork.',
-        'El fork debe hacerse con «Copy the `main` branch only» **desmarcado**: si no, no tiene `develop` y fallan «Create codespace on develop» y `git switch develop`.',
-        'Un Codespace no se actualiza solo: `git fetch origin`, `git status -sb` (debe decir «behind N») y `git pull origin develop`.']) + '''
+        'Un Codespace no se actualiza solo: `git fetch origin`, `git status -sb` (debe decir «behind N») y `git pull origin main`.']) + '''
  </div></div>''',
           'Preparación. Dos formas de tener los cuatro YAML: copiarlos de la carpeta del laboratorio, o abrir cada uno y pegarlo. El push se deja para después de configurar el repositorio: así el primer push lanza el lote y la validación y ya hay environment. Que nadie trabaje en el repositorio del curso: tiene que ser su fork, o no podrán subir.')
 
@@ -471,7 +470,7 @@ def construir():
  {mira(['PR **nº 2** «Referencia del modelo: v2-3521a0421905ba28», abierto por `github-actions[bot]` desde `referencia/v2-45030152194`.', 'Tabla v1 → v2: AUC **0,7471 → 0,7956**.'], 'El PR')}
  {mira(['Cambia `referencia.json` e `historial_versiones.json`.', 'En el historial: la v2 queda **produccion** y la v1, **anterior**.'], 'Los archivos')}
 </div>''',
-          'Tras aprobar, el trabajo 3 sube la imagen ya probada a GHCR con la etiqueta v2 guion huella; solo tarda 17 segundos porque la imagen se construyó en el trabajo anterior. El trabajo 4 abre un pull request desde una rama nueva con el nombre referencia barra v2 guion número de ejecución. El tiempo total del run en la captura, 1 h 19 min, incluye la espera hasta aprobar; el trabajo real suma unos seis minutos. El PR va contra la rama de ensayo, no contra develop.')
+          'Tras aprobar, el trabajo 3 sube la imagen ya probada a GHCR con la etiqueta v2 guion huella; solo tarda 17 segundos porque la imagen se construyó en el trabajo anterior. El trabajo 4 abre un pull request desde una rama nueva con el nombre referencia barra v2 guion número de ejecución. El tiempo total del run en la captura, 1 h 19 min, incluye la espera hasta aprobar; el trabajo real suma unos seis minutos. El PR va contra la rama de ensayo, no contra main.')
 
     slide('E', 5, 'Fusionar el PR', 'la v2 pasa a ser la de producción', 'Fusionar el PR: ahora sí es la de producción', '''
 <div class="split" style="grid-template-columns:.9fr 1.1fr">
@@ -483,7 +482,7 @@ def construir():
    <li><b>Confirm merge</b></li></ol></div>
   <div class="callout">Hasta fusionar, la v2 existe en GHCR pero <b>no está en producción</b>: la ficha sigue diciendo v1. El siguiente lote usará la v2 cuando el PR esté fusionado.</div>
   <div class="card"><h3>Qué no hace</h3>''' + lista([
-        'No empuja a `develop` ni a `main`: aquí el PR va contra la rama de ensayo.',
+        'No empuja a `main`: aquí el PR va contra la rama de ensayo.',
         'Un PR creado con el `GITHUB_TOKEN` **no lanza otros workflows** (regla de GitHub).']) + '''</div>
  </div>
  <div class="col">

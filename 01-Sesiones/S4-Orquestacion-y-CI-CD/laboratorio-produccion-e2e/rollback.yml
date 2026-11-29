@@ -10,7 +10,7 @@ name: Rollback de la versión del modelo
 #     3) abre un PULL REQUEST (rama «referencia/rollback-v<N>-<n.º de ejecución>») que restaura esa ficha tal cual estaba
 #        y actualiza models/historial_versiones.json (`python -m ia_mlops.produccion historial`): la restaurada queda
 #        «produccion» y la que se deja, «retirada».
-#   NUNCA hace push a develop ni a main. Al FUSIONAR el PR, el siguiente lote vuelve a usar la imagen anterior.
+#   NUNCA hace push a main. Al FUSIONAR el PR, el siguiente lote vuelve a usar la imagen anterior.
 #   No borra nada: ni imágenes, ni el historial, ni la versión que se deja. Volver a avanzar es lanzar «Nueva versión del modelo».
 #
 #   Entradas:
@@ -57,7 +57,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a develop ni a main)
+      contents: write         # solo para crear la RAMA NUEVA del pull request (nunca se empuja a main)
       pull-requests: write    # para abrir el pull request
       packages: read          # para comprobar que la imagen existe en GHCR
     env:

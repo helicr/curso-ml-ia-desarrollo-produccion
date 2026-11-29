@@ -187,7 +187,7 @@ LUPA = ('<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="cur
         '<circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6"/></svg>')
 IMAGENES = {
     's0-codespaces-pestana.webp': ('Captura real',
-        'GitHub, rama develop del repositorio: botón Code › pestaña Codespaces con «No codespaces» y el botón «Create codespace on develop»; al pie, quién paga el uso',
+        'GitHub, repositorio: botón Code › pestaña Codespaces con «No codespaces» y el botón «Create codespace» (la captura se hizo en la rama develop, hoy fusionada en main); al pie, quién paga el uso',
         '03-Entorno/guia-codespaces/capturas/01-pestana-codespaces.webp'),
     's1-recorrido.webp': ('Figura del proyecto base',
         '«Del dato del negocio al modelo en producción: qué construye cada cuaderno» (archivo, operacional, RAW, MASTER, FS, ML, MLflow, modelo y API)',
@@ -730,7 +730,7 @@ def construir_s0():
     slide('0', 1, 'S0 · El momento difícil', 'El momento difícil y cómo se superó', 'S0 · El primer día, el entorno siempre rompe algo',
           si_falla([('`conda` no se reconoce', 'Terminal equivocada', 'Usar «Anaconda Prompt (Miniconda3)»'),
                     ('`ModuleNotFoundError`', 'Entorno o kernel equivocado', 'El prompt debe empezar por (env-ia-mlops); en un cuaderno, elegir ese kernel'),
-                    ('Faltan carpetas del curso', 'Se clonó `main`', '`git fetch origin` y `git switch develop`')],
+                    ('`pytest` solo muestra puntos', 'Copia anterior al 13/11/2026', '`git pull`; debe verse «127 passed»')],
                    'Por eso existe el diagnóstico de 12 comprobaciones: encontrar el problema el primer día, con el mensaje exacto, y no en mitad de S2.'),
           nota('Normaliza el tropiezo: casi todos los errores del primer día son de terminal, entorno o rama, no de capacidad. La tabla sale de la guía rápida del entorno.',
                'Faltan carpetas del curso: pasó por clonar la rama principal, que no trae todo el material; la solución son dos comandos.',
@@ -1109,8 +1109,8 @@ def construir_repo():
     slide('R', 1, 'Un repositorio vivo', 'El compromiso y cómo enterarte', 'Un repositorio vivo, y tuyo',
           msg('El repositorio se mantiene **actualizado constantemente**, con **más tareas y más extras** en cada tema.')
           + '<div class="split2b2"><div class="col"><h3>Cómo enterarte de las novedades</h3>'
-            f'<div class="term"><div class="bar"><em>Terminal</em></div><pre class="src">git clone {REPO_URL}.git\ngit switch develop\ngit pull</pre></div>'
-            + lista(['`git pull` trae lo nuevo; `git switch develop` es la rama con todo el material, según la guía de S0.', 'El **índice de cada sesión** (`index.html`) dice qué hay y qué falta.']) + '</div>'
+            f'<div class="term"><div class="bar"><em>Terminal</em></div><pre class="src">git clone {REPO_URL}.git\ncd curso-ml-ia-desarrollo-produccion\ngit pull</pre></div>'
+            + lista(['`git pull` trae lo nuevo; `main` es la rama con todo el material, según la guía de S0.', 'El **índice de cada sesión** (`index.html`) dice qué hay y qué falta.']) + '</div>'
             '<div class="col"><h3>Tu repo es tuyo</h3>' + lista(['**Haz un fork** y practica sin miedo a romper nada.', 'Rehaz un laboratorio cambiando **una sola cosa**.', 'Sigue con tu caso: pruebas, workflow y, si puedes, la nube.'])
             + f'<p class="small">Repositorio del curso: <a href="{REPO_URL}" target="_blank" rel="noopener">{REPO_URL}</a></p></div></div>',
           nota('El compromiso del profesor: el repositorio se mantiene actualizado constantemente, con más tareas y más extras en cada tema. Para enterarte: git pull y el índice de cada sesión, que dice qué hay y qué falta.',

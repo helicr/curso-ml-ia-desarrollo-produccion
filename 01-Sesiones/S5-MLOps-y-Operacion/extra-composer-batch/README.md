@@ -38,7 +38,7 @@ Probado (ejecutado el 27/11/2026, ordenador Windows sin Docker):
 ## Relación con lo que ya existe
 
 - **`puntuar-lote.yml` (S4)**: el mismo lote, pero GitHub Actions entrena y puntúa en el mismo run y con una API en un contenedor (`--url`). Aquí el DAG puntúa con el modelo local de la imagen (sin `--url`) y los datos van en la imagen.
-- **La imagen**: sirve igual con el `Dockerfile` de develop (COPY del modelo) y con el multi-etapa de la rama `dockerfile-clon` (`--build-context modelo=…`): `lote.Dockerfile` parte de la imagen ya construida.
+- **La imagen**: sirve igual con el `Dockerfile` anterior (COPY del modelo) y con el multi-etapa de la rama `dockerfile-clon` (`--build-context modelo=…`): `lote.Dockerfile` parte de la imagen ya construida.
 - **Interfaz web** (`extra-mcp-notebooks/ui`): pestaña «Lote». Variables `AIRFLOW_URL`, `AIRFLOW_AUTH`, `AIRFLOW_USUARIO`, `AIRFLOW_CLAVE` o `AIRFLOW_TOKEN`. No guarda ni muestra secretos y no simula ejecuciones.
 
 ## Datos de producto citados (documentación oficial)

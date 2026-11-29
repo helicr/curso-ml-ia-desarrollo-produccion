@@ -129,5 +129,5 @@ python -m pytest -q -m "not lento"     # 127 passed, 4 deselected
 - **Análisis (40):** dice que la huella cambió y por qué; mira valid y test; mide el ruido; decide «no» con razones, coste y alternativa.
 
 ## Qué se probó
-- **Ejecutado** (Windows 11, 13/11/2026, muestra): los pasos 2 a 8, el parche (`git apply --check` sobre `develop`), `jupytext`, `pytest -k futuro` (2 passed) y `pytest -q` con la variable (22 failed, 109 passed, todos los fallos en la API) y los dos scripts.
+- **Ejecutado** (Windows 11, 13/11/2026, muestra): los pasos 2 a 8, el parche (`git apply --check` sobre la rama del curso, entonces `develop`, hoy fusionada en `main`), `jupytext`, `pytest -k futuro` (2 passed) y `pytest -q` con la variable (22 failed, 109 passed, todos los fallos en la API) y los dos scripts.
 - **Sin probar:** la misma variable con el dato completo.

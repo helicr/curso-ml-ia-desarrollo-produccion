@@ -296,11 +296,11 @@ def test_el_dockerfile_instala_el_mismo_lock_que_la_api_y_copia_solo_lo_que_hay(
 
 
 def test_compatible_con_las_dos_formas_de_construir_la_api(contexto):
-    """No usa ni el COPY de models/ del Dockerfile de develop ni `--from=modelo` del multietapa: depende solo de su propio contexto."""
+    """No usa ni el COPY de models/ del Dockerfile anterior ni `--from=modelo` del multietapa: depende solo de su propio contexto."""
     texto = '\n'.join(_instrucciones(DOCKERFILE))
     assert '--from=' not in texto and 'build-context' not in DOCKERFILE.split('FROM python')[1] and 'models/modelo_mlflow' not in texto
-    develop = (PROYECTO / 'deploy' / 'docker' / 'Dockerfile').read_text(encoding='utf-8')
-    assert 'requirements-api.lock' in develop and re.search(r'COPY (--from=\w+ )?(/src/)?ia_mlops/ ', develop)   # el lock y el código que también usa esta imagen (multietapa o no)
+    dockerfile = (PROYECTO / 'deploy' / 'docker' / 'Dockerfile').read_text(encoding='utf-8')
+    assert 'requirements-api.lock' in dockerfile and re.search(r'COPY (--from=\w+ )?(/src/)?ia_mlops/ ', dockerfile)   # el lock y el código que también usa esta imagen (multietapa o no)
     assert not (contexto / 'models').exists()
 
 

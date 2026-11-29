@@ -2,7 +2,7 @@
 #
 # El contexto de construcción NO es el proyecto: lo prepara `python preparar_contexto.py` (carpeta build/vertex) con
 #   Dockerfile.vertex · requirements-api.lock · vertex_adaptador.py · ia_mlops/{__init__,config,api/esquemas}.py · modelo/
-# Por eso sirve igual si la imagen de la API se construye con el Dockerfile de develop (COPY de models/modelo_mlflow) o con el
+# Por eso sirve igual si la imagen de la API se construye con el Dockerfile anterior (COPY de models/modelo_mlflow) o con el
 # multietapa (--build-context modelo=models): esta imagen no usa ninguno de los dos, solo el mismo requirements-api.lock.
 #
 #   python preparar_contexto.py --manifiesto vertex-manifiesto.json

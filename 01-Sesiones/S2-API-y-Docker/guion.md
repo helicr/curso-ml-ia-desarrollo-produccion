@@ -7,7 +7,7 @@ Lo que se dice en el aula debe separar lo **comprobado** (pruebas, Linux, GitHub
 - Abrir, comprobar audio. Mostrar agenda (diap. 2) en 1 minuto.
 - Diap. 3: cada persona ejecuta `conda activate env-ia-mlops`, `cd 04-Proyecto-Base`, `python -m ia_mlops.pipeline` y `python -m pytest -q -m "not lento"`. Esperado: `127 passed, 4 deselected`. Sin `models/modelo_mlflow/` la API no tiene qué servir.
 - En el Codespace: `docker version` debe mostrar **Client** y **Server**. Anotar quién no lo consigue y el mensaje.
-- Hoy se parte de `develop` limpio, **no** de la rama de la tarea de S1: la variable nueva vuelve a entrar en la tarea de S2.
+- Hoy se parte de `main` limpio, **no** de la rama de la tarea de S1: la variable nueva vuelve a entrar en la tarea de S2.
 - Quien falle: pareja. El CI construirá la imagen por esa persona. **No se detiene la sesión.**
 - Si pasan los 30 min y hay más de un tercio sin entorno: recortar teoría (diap. 16 y 17), no práctica.
 
@@ -57,7 +57,7 @@ Ritmo: 10 preparar · 25 arrancar · 30 romper · **10 pausa** · 25 comparar y 
 |---|---|
 | `/listo` da 503 | Leer el `detalle`: falta el modelo, o el esquema/los metadatos no coinciden con la firma. `python -m ia_mlops.pipeline`. |
 | `COPY failed` en `docker build` | No existe `models/modelo_mlflow/`: entrenar antes. |
-| `docker` no existe en el Codespace | Se abrió sin el `devcontainer`: abrir uno nuevo desde la rama `develop` o seguir con el CI. |
+| `docker` no existe en el Codespace | Se abrió sin el `devcontainer`: abrir uno nuevo desde la rama `main` o seguir con el CI. |
 | `Connection reset by peer` justo tras `docker run` | La API aún arranca: esperar unos segundos y repetir. |
 | Puerto 8080 ocupado | Cerrar la otra API/contenedor o usar `--port 8081`. |
 | `curl` falla en PowerShell | `curl.exe` y comillas dobles: `-d "@ruta"`. |

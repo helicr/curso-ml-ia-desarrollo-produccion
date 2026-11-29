@@ -9,9 +9,9 @@ Antes de nada, copia a tu repositorio los workflows de este laboratorio (no hace
 | `nueva-version.yml` | `.github/workflows/nueva-version.yml` |
 | `rollback.yml` | `.github/workflows/rollback.yml` |
 
-## 0. Hacer el fork con `develop` y activar las Actions (solo en un *fork*)
+## 0. Hacer el fork y activar las Actions (solo en un *fork*)
 
-**Al crear el fork, desmarca «Copy the `main` branch only».** Todo el material del laboratorio está en la rama `develop`; si el fork solo copia `main`, no tendrá `develop` y fallarán «Create codespace on develop» y `git switch develop`. Si ya lo hiciste así, entra en tu fork, **Code** › ramas › **View all branches** y, si `develop` no está, prueba **Sync fork**; si no aparece, borra el fork y rehazlo con la casilla desmarcada.
+Todo el material del laboratorio está en la rama `main`, que es la rama por defecto: al crear el fork vale con las opciones por defecto (incluida «Copy the `main` branch only», que ya no importa). Si tu fork lo hiciste hace tiempo, entra en él y pulsa **Sync fork** › **Update branch** para traer lo último.
 
 
 Los workflows de un fork **vienen desactivados**. En la pestaña **Actions** de tu fork pulsa el botón verde **«I understand my workflows, go ahead and enable them»** (el texto exacto puede cambiar). Los `schedule` (la puntuación diaria por lotes) tampoco corren solos en un fork: se lanzan a mano con **Run workflow**.
@@ -64,7 +64,7 @@ Los permisos por defecto del token pueden seguir en «solo lectura» (en la capt
 ## 4. Qué NO hace falta
 
 - Ningún secreto ni token personal: solo el `GITHUB_TOKEN` que GitHub crea en cada ejecución.
-- Ninguna protección de rama especial: los workflows **nunca** hacen push a `develop` ni a `main`; abren una rama nueva (`referencia/v<N>-<n.º de ejecución>`) y un pull request. Si tu repositorio ya protege `develop`, el pull request lo respeta tal cual.
+- Ninguna protección de rama especial: los workflows **nunca** hacen push a `main`; abren una rama nueva (`referencia/v<N>-<n.º de ejecución>`) y un pull request. Si tu repositorio ya protege `main`, el pull request lo respeta tal cual.
 
 ## 5. Cosas que conviene saber (no son fallos)
 

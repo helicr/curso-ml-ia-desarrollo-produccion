@@ -113,7 +113,7 @@ jobs:
   > **Trampa real:** un run que está **esperando aprobación bloquea al siguiente del mismo grupo**. Si lanzas otra ejecución y se queda «en cola» sin motivo aparente, mira si hay una anterior esperando: **apruébala o cancélala** (**Cancel workflow**).
 - **Permisos mínimos** (`permissions:`): el token del workflow solo debería poder lo imprescindible. Patrón del curso: `contents: read` para todo el workflow y **ampliar solo en el job que lo necesita**: `packages: write` solo en el job que publica en GHCR; `contents: write` y `pull-requests: write` solo en el que abre el *pull request*; `id-token: write` solo en el que entra en Google Cloud. Si un job es comprometido, el daño queda acotado.
 - **`timeout-minutes`**: un job colgado no debe consumir minutos indefinidamente. Los workflows del curso lo fijan en cada job.
-- **Los workflows nunca empujan a `develop` ni a `main`**: cuando hay que cambiar una referencia (`models/referencia.json`), **abren un pull request** que alguien revisa y fusiona.
+- **Los workflows nunca empujan a `main`**: cuando hay que cambiar una referencia (`models/referencia.json`), **abren un pull request** que alguien revisa y fusiona.
 
 ## 8. CI frente a CD, y las aprobaciones
 

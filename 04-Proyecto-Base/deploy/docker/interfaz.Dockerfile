@@ -21,7 +21,7 @@ ARG FUENTE=git
 
 FROM python:3.11-slim AS fuente-git
 ARG REPO_URL=https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git
-ARG REF=develop
+ARG REF=main
 ARG CARPETA=04-Proyecto-Base
 RUN apt-get update && apt-get install -y --no-install-recommends git ca-certificates && rm -rf /var/lib/apt/lists/*
 RUN --mount=type=secret,id=git_token,required=false \

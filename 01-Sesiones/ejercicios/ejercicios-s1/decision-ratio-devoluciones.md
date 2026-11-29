@@ -1,6 +1,6 @@
 # Evidencia S1 · decisión sobre la variable nueva
 
-**Nombre:** solución del profesor  **Fecha:** 13/11/2026  **Rama / carpeta:** copia aparte de `develop` (cambios en `solucion-ratio-devoluciones.patch`)
+**Nombre:** solución del profesor  **Fecha:** 13/11/2026  **Rama / carpeta:** copia aparte de la rama del curso (entonces `develop`, hoy fusionada en `main`) (cambios en `solucion-ratio-devoluciones.patch`)
 
 ## 1. La variable
 - Nombre: `ratio_devoluciones`

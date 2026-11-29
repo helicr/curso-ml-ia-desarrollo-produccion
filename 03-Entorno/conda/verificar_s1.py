@@ -242,7 +242,7 @@ def c_repositorio(_):
     resultados = []
     if faltan:
         resultados.append((FALLA, 'repositorio', 'faltan: ' + ', '.join(faltan),
-                           'Clona el repositorio y usa la rama que tiene el material:  git clone --branch develop https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git'))
+                           'Clona el repositorio completo (el material está en la rama main, la rama por defecto):  git clone https://github.com/helicr/curso-ml-ia-desarrollo-produccion.git'))
     else:
         resultados.append((OK, 'repositorio', 'material del curso completo en la carpeta clonada', ''))
     ruta = str(RAIZ)

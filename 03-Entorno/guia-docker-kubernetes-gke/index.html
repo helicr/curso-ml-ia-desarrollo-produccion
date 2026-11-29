@@ -312,14 +312,14 @@ kubectl version --client</pre>
   <div class="pie"><span>Docker · Kubernetes · GKE</span><span>B · Práctica</span></div>
 </section>
 
-<section class="slide" data-title="Preparación 1 · Codespace nuevo" data-notes="Secuencia validada por el profesor en un Codespace nuevo de 2 núcleos (semana del 17/11/2026). Un Codespace nuevo trae las herramientas pero no el modelo ni siempre lo último de develop. Las salidas exactas de esta diapositiva no las ejecutó el autor de la guía: se describe lo que verificar.sh imprime según su código.">
+<section class="slide" data-title="Preparación 1 · Codespace nuevo" data-notes="Secuencia validada por el profesor en un Codespace nuevo de 2 núcleos (semana del 17/11/2026). Un Codespace nuevo trae las herramientas pero no el modelo ni siempre lo último de main. Las salidas exactas de esta diapositiva no las ejecutó el autor de la guía: se describe lo que verificar.sh imprime según su código.">
   <div class="kick">B · Preparación <span class="tag doc">Secuencia del profesor · salidas no ejecutadas por el autor</span></div>
   <h1><span class="paso">P1</span> Un Codespace nuevo: comprobar y actualizar</h1>
   <div class="g2">
     <div>
 <pre class="cmd"><span class="c"># En la terminal del Codespace, en la RAÍZ del repositorio (bash)</span>
 bash .devcontainer/verificar.sh
-git pull origin develop
+git pull origin main
 cd 04-Proyecto-Base</pre>
       <div class="card ok" style="margin-top:12px"><h3>Qué debes ver</h3><p class="small">Cinco líneas <code>[OK   ]</code> (docker, hello, kind, kubectl, python) y al final <code>Fallos: 0</code>.</p></div>
       <div class="card bad" style="margin-top:12px"><h3>Si falla</h3><p class="small">Alguna <code>[FALLA]</code>: <code>bash .devcontainer/postcreate.sh</code> y repite <code>verificar.sh</code>. Si faltan <code>docker</code> o <code>kubectl</code>: paleta de comandos (<b>F1</b>) → <b>Codespaces: Rebuild Container</b>.</p></div>
@@ -328,7 +328,7 @@ cd 04-Proyecto-Base</pre>
       <li><b>Docker</b> (feature docker-in-docker) y <b>kubectl</b> (feature kubectl-helm-minikube).</li>
       <li><b>kind</b> v0.27.0 y el entorno <code>env-ia-mlops</code>: los instala <code>postcreate.sh</code>.</li>
       <li><b>No trae el modelo</b>: <code>models/</code> está en <code>.gitignore</code>. Hay que entrenarlo (siguiente diapositiva).</li>
-      <li><b>No siempre trae lo último</b> de <code>develop</code>: por eso el <code>git pull</code>.</li></ul></div>
+      <li><b>No siempre trae lo último</b> de <code>main</code>: por eso el <code>git pull</code>.</li></ul></div>
   </div>
   <div class="pie"><span>Docker · Kubernetes · GKE</span><span>B · Preparación 1</span></div>
 </section>

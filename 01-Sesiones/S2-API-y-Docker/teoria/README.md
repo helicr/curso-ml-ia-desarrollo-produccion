@@ -47,7 +47,7 @@ La **imagen** es una receta congelada, de solo lectura; el **contenedor** es esa
 - La imagen construida ocupa 826 MB en disco (pandas, scipy y scikit-learn pesan), de los cuales unos 183 MB son «contenido» según `docker image ls`.
 
 ## 11. El primer workflow (diap. 17)
-`deploy/github-actions/ci.yml` es una plantilla: se copia a `.github/workflows/ci.yml`. En cada `push` o `pull_request` a `develop` o `main`: instala dependencias, ejecuta el pipeline, pasa las pruebas, construye la imagen, arranca el contenedor y comprueba `/listo`, `/modelo`, una predicción, que un campo fuera del contrato da 422 y que el proceso corre como `10001`. Permisos mínimos (solo lectura), sin secretos y sin publicar nada: publicar y desplegar llegan en S4.
+`deploy/github-actions/ci.yml` es una plantilla: se copia a `.github/workflows/ci.yml`. En cada `push` o `pull_request` a `main`: instala dependencias, ejecuta el pipeline, pasa las pruebas, construye la imagen, arranca el contenedor y comprueba `/listo`, `/modelo`, una predicción, que un campo fuera del contrato da 422 y que el proceso corre como `10001`. Permisos mínimos (solo lectura), sin secretos y sin publicar nada: publicar y desplegar llegan en S4.
 
 ## Qué está comprobado
 Las pruebas, la imagen y el workflow se verificaron en Linux y en GitHub Actions. **Sin probar:** el Codespace del curso (`.devcontainer`), Docker en un equipo propio y los comandos en Windows. Ver la sección «Verificación» de `docs/api-y-contenedor.md`.

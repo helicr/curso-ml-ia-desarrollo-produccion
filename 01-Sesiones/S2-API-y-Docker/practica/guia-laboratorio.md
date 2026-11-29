@@ -17,7 +17,7 @@ Los comandos valen en Linux, macOS y CMD. Donde PowerShell cambia, se dice. `mak
 Los números son los del **proyecto base con la muestra** (23 070 filas). La probabilidad del cliente de ejemplo debe ser `0.8278889191932133`; en otro sistema operativo los últimos decimales pueden variar.
 
 ## 0. Preparar (10 min)
-Parte de `develop` limpio, no de la rama de la tarea de S1.
+Parte de `main` limpio, no de la rama de la tarea de S1.
 ```bash
 conda activate env-ia-mlops
 cd 04-Proyecto-Base
@@ -137,7 +137,7 @@ Ahora **rompe una regla del esquema y mira qué prueba lo detecta**. Una por vez
 Anota en tu incidencia cuál falló y qué mensaje daba. **Pregunta:** ¿qué pasaría si nadie hubiera escrito esa prueba?
 
 ## 4. Docker en Codespaces (25 min)
-Docker no se instala en tu equipo. Abre un **Codespace** del repositorio del curso (rama `develop`; botón verde *Code* → *Codespaces*). Antes de la clase, repasa la guía en diapositivas `03-Entorno/guia-codespaces/index.html` (en texto: [`codespaces-para-el-alumnado.md`](../../../03-Entorno/guias/codespaces-para-el-alumnado.md)): cómo abrirlo en el navegador o desde tu VS Code, qué hacer si falla y cuánta cuota gastas. Si Docker es nuevo para ti, haz antes el autoestudio de contenedores ([`guia-practica.md`](../contenedores/guia-practica.md) y sus dos presentaciones; unos 60 min como mínimo). En su terminal:
+Docker no se instala en tu equipo. Abre un **Codespace** del repositorio del curso (rama `main`; botón verde *Code* → *Codespaces*). Antes de la clase, repasa la guía en diapositivas `03-Entorno/guia-codespaces/index.html` (en texto: [`codespaces-para-el-alumnado.md`](../../../03-Entorno/guias/codespaces-para-el-alumnado.md)): cómo abrirlo en el navegador o desde tu VS Code, qué hacer si falla y cuánta cuota gastas. Si Docker es nuevo para ti, haz antes el autoestudio de contenedores ([`guia-practica.md`](../contenedores/guia-practica.md) y sus dos presentaciones; unos 60 min como mínimo). En su terminal:
 ```bash
 cd 04-Proyecto-Base
 docker version
@@ -166,7 +166,7 @@ Esperado: la comparación coincide también contra el **contenedor**; `docker lo
 ## 5. El primer workflow (10 min)
 La plantilla es `deploy/github-actions/ci.yml`. Para probarla necesitas un repositorio **tuyo** en GitHub:
 1. Copia `deploy/github-actions/ci.yml` a `.github/workflows/ci.yml` en tu repositorio. Si tu repositorio es el clon del curso (el proyecto está en `04-Proyecto-Base/`), cambia en el archivo `PROYECTO: "."` por `PROYECTO: "04-Proyecto-Base"`.
-2. Sube una rama `develop` (el workflow se ejecuta en `push` a `develop` o `main`).
+2. Sube a `main` (el workflow se ejecuta en `push` o `pull_request` a `main`).
 3. En GitHub, pestaña **Actions**: abre la ejecución y despliega **Probar el contenedor**. Debe mostrar `/listo`, `/modelo`, la predicción y terminar sin error.
 
 El workflow no publica nada ni usa secretos. **Pregunta:** ¿qué pasos del workflow ya habías hecho a mano hoy?
@@ -176,7 +176,7 @@ El workflow no publica nada ni usa secretos. **Pregunta:** ¿qué pasos del work
 |---|---|
 | `COPY failed … models/modelo_mlflow` al construir | Falta entrenar: `python -m ia_mlops.pipeline` antes de `docker build`. |
 | `pull access denied for modelo` (o `modelo_mlflow: not found`) al construir | Falta `--build-context modelo=models` en el `docker build` (el modelo entra por ese contexto), o `models/` está vacío: entrena antes. |
-| La imagen no lleva tu último cambio de `ia_mlops/` | Sin `--build-arg FUENTE=contexto`, el Dockerfile **clona el repositorio** (rama `develop`) en vez de usar tu carpeta. |
+| La imagen no lleva tu último cambio de `ia_mlops/` | Sin `--build-arg FUENTE=contexto`, el Dockerfile **clona el repositorio** (rama `main`) en vez de usar tu carpeta. |
 | `/listo` da 503 | Lee el `detalle`: falta el modelo, o el esquema/los metadatos no coinciden con la firma. |
 | `Address already in use` / el puerto 8080 no responde | Otra API (o contenedor) ya lo usa: ciérrala o usa `--port 8081`. |
 | El navegador no llega al contenedor | Falta `-p 8080:8080`, o la API escucha en `127.0.0.1` dentro del contenedor. |

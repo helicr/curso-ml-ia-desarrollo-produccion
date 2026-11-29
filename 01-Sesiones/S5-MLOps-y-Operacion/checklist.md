@@ -3,10 +3,10 @@
 Plan de hoy (10:00–14:00, hora de Perú): teoría corta, laboratorio de MLOps clásico (deriva, alias `champion`, monitoreo), laboratorio de agentes (L1 a L6) y la tarea final. **Hoy no se crea nada en Google Cloud.** Guía de la sesión: [`practica/guia-laboratorio.md`](practica/guia-laboratorio.md) · guion: [`guion.md`](guion.md).
 
 ## Antes de la sesión (docente)
-- [ ] **Fork propio** del repositorio del curso con la rama `develop` copiada: al crearlo, **desmarcada** la casilla «Copy the main branch only». Comprobar que existe `develop`.
+- [ ] **Fork propio** del repositorio del curso (su rama por defecto es `main`, que ya trae todo el material: vale con las opciones por defecto). Comprobar que existe `main` con las carpetas del curso.
 - [ ] **Actions activado** en el fork (pestaña Actions; los cuatro workflows «Agente · …» visibles tras copiarlos a `.github/workflows/`, según [`laboratorio-agentes/guia.md`](laboratorio-agentes/guia.md), 7.1).
 - [ ] ***Environment* `produccion` con revisores** (tú mismo) y el permiso «Allow GitHub Actions to create and approve pull requests»: [`CONFIGURAR-REPOSITORIO.md`](laboratorio-agentes/CONFIGURAR-REPOSITORIO.md) y el de S4. Sin revisores, la publicación no espera.
-- [ ] **Codespace propio** desde `develop`, arrancado y con `04-Proyecto-Base` preparado (`python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline`, `python -m ia_mlops.explotacion`), y las pruebas en verde.
+- [ ] **Codespace propio** desde `main`, arrancado y con `04-Proyecto-Base` preparado (`python -m ia_mlops.operacional`, `python -m ia_mlops.pipeline`, `python -m ia_mlops.explotacion`), y las pruebas en verde.
 - [ ] **Ollama del docente servido** (puerto `11435` por defecto) con el modelo `hf.co/Qwen/Qwen2.5-3B-Instruct-GGUF:Q4_K_M` ya descargado (2,1 GB: **no se baja en directo**). `mcp==1.30.0` instalado.
 - [ ] **Runs de referencia a mano**, por si los runners van lentos: CI (nº 45067003924), «igual» (45067009924), evaluar (45067018776), «rechazo» (45067472249), «prompt-nuevo» (45069539053), rollback parado (45277896553) y rollback con PR (45278456252), en la cuenta del profesor; y los de tu fork, si los repites.
 - [ ] **Ninguna ejecución esperando aprobación** de otra prueba (bloquea a las demás del grupo): cancelarla o aprobarla.
@@ -19,9 +19,9 @@ Plan de hoy (10:00–14:00, hora de Perú): teoría corta, laboratorio de MLOps 
 
 ## Antes de la sesión (alumnado)
 - [ ] Avance 4 entregado (el del pipeline orquestado), según indique el instructor.
-- [ ] **Fork** del repositorio del curso con `develop` (casilla «Copy the main branch only» **desmarcada**) y **Actions activado**.
+- [ ] **Fork** del repositorio del curso con la rama `main` y **Actions activado**.
 - [ ] ***Environment* `produccion`** con revisores (tú) y permiso de PR configurados (los de S4, si ya los hiciste, valen).
-- [ ] **Codespace** desde tu fork en `develop`, con `04-Proyecto-Base` preparado como arriba; o tu equipo local con el entorno de S4.
+- [ ] **Codespace** desde tu fork en `main`, con `04-Proyecto-Base` preparado como arriba; o tu equipo local con el entorno de S4.
 - [ ] El **repositorio de tu caso propio** (el de los avances) a mano: es el de la tarea.
 - [ ] Opcional: Ollama y el modelo ya bajados (2,1 GB; usa el nombre `hf.co/...`).
 

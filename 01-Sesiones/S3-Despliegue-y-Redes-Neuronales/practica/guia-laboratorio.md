@@ -22,7 +22,7 @@ Esta guía sirve para **hacer la práctica de GCP en tu cuenta y con tu caso** (
 
 ## Dónde se ejecuta
 
-- **En el Codespace del curso** (rama `develop`), en su terminal: es `bash` y trae Docker y el entorno `env-ia-mlops`. Todas las órdenes de esta guía son de `bash` y se lanzan **desde `04-Proyecto-Base`**, salvo que se diga otra cosa.
+- **En el Codespace del curso** (rama `main`), en su terminal: es `bash` y trae Docker y el entorno `env-ia-mlops`. Todas las órdenes de esta guía son de `bash` y se lanzan **desde `04-Proyecto-Base`**, salvo que se diga otra cosa.
 - **Plan B: Cloud Shell** (el terminal de Google Cloud en el navegador). Trae `gcloud`, pero **no** trae `env-ia-mlops` ni el repositorio: tendrías que traerlos (sin verificar).
 - **No uses PowerShell ni CMD de Windows**: los scripts son de `bash` y su equivalente en Windows no se ha probado ni se documenta.
 - Para el Codespace: arráncalo solo cuando vayas a trabajar y **páralo al terminar** (las horas son limitadas).
@@ -77,7 +77,7 @@ python -m pytest -q tests/test_migracion.py
 ```
 
 **Qué debes ver** (ejecutado en local el 20/11/2026): `44 passed`.
-**Si falla:** `No module named ia_mlops.migracion` → no estás en `04-Proyecto-Base` o tu copia de `develop` no tiene aún el material de S3 (actualiza la rama). `Falta pyarrow` → no has activado `env-ia-mlops`.
+**Si falla:** `No module named ia_mlops.migracion` → no estás en `04-Proyecto-Base` o tu copia de `main` no tiene aún el material de S3 (actualiza la rama). `Falta pyarrow` → no has activado `env-ia-mlops`.
 
 ## 2. Ver todos los scripts en modo «mostrar» (rutas A y B · 10 min · REAL · mostrar)
 

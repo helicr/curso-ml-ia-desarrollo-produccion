@@ -1,7 +1,7 @@
 # Checklist S2
 
 ## Antes de la sesión (docente)
-- [ ] Rama `develop` actualizada y proyecto base clonado en tu máquina.
+- [ ] Rama `main` actualizada y proyecto base clonado en tu máquina.
 - [ ] `conda activate env-ia-mlops` y, en `04-Proyecto-Base`, `python -m ia_mlops.pipeline` y `python -m pytest -q -m "not lento"`: **127 passed, 4 deselected**.
 - [ ] `slides/index.html` abre sin conexión; probar las diapositivas 7, 8 (laboratorio de códigos), 11, 15, 17 y 18 (interactivas).
 - [ ] Abrir una vez el **Codespace del curso** (probado y arreglado el 12/11/2026; ver la guía de Codespaces): `docker version`, `cd 04-Proyecto-Base`, `python -m ia_mlops.pipeline` y `docker build -f deploy/docker/Dockerfile --build-arg FUENTE=contexto --build-context modelo=models -t retencion-api:local .`. Si falla, anotar el mensaje; plan B: el workflow construye la imagen.

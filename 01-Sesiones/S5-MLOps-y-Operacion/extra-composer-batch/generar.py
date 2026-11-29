@@ -293,11 +293,11 @@ def construir():
     slide('A', 4, 'Arquitectura', 'imagen → pod → salida → validación', 'La imagen lleva el modelo; el DAG la ejecuta, valida la salida y la resume', f'''
 <div class="card">{svg_arquitectura()}</div>
 <div class="grid3" style="margin-top:12px">
- {card('La imagen', ['La imagen de la API lleva el modelo, pero **no el SQL ni los datos** (su `.dockerignore` los excluye).', '`lote.Dockerfile` parte de ella y los añade: sirve con el Dockerfile de develop **y** con el multi-etapa (`--build-context modelo=…`).'])}
+ {card('La imagen', ['La imagen de la API lleva el modelo, pero **no el SQL ni los datos** (su `.dockerignore` los excluye).', '`lote.Dockerfile` parte de ella y los añade: sirve con el Dockerfile anterior **y** con el multi-etapa (`--build-context modelo=…`).'])}
  {card('Dos operadores', ['**Composer:** `KubernetesPodOperator` con la imagen de Artifact Registry.', '**Local:** `DockerOperator` con el socket de Docker.', 'Se elige con `LOTE_MODO`; si falta el proveedor, el DAG **se importa igual**.'])}
  {card('La salida', ['`explotacion` escribe `campana_<corte>.csv` y `.json` en `/tmp/reports` del contenedor.', 'El pod devuelve un **resumen pequeño** por XCom; no se guarda la lista de clientes fuera.'])}
 </div>''' + sin_verificar('El DAG no se ha ejecutado en un Airflow real: ni con Docker ni en Composer.'),
-          'La arquitectura. La imagen de la API lleva el modelo pero no el SQL ni los datos, porque su dockerignore los excluye; por eso lote punto Dockerfile parte de esa imagen y añade el SQL de la capa FS y la base de muestra. Como parte de la imagen ya construida, vale con el Dockerfile actual de develop y con el multi etapa que usa build context modelo. El DAG tiene dos variantes de operador; el pod devuelve un resumen pequeño por XCom y una tarea del worker lo valida.')
+          'La arquitectura. La imagen de la API lleva el modelo pero no el SQL ni los datos, porque su dockerignore los excluye; por eso lote punto Dockerfile parte de esa imagen y añade el SQL de la capa FS y la base de muestra. Como parte de la imagen ya construida, vale con el Dockerfile anterior y con el multi etapa que usa build context modelo. El DAG tiene dos variantes de operador; el pod devuelve un resumen pequeño por XCom y una tarea del worker lo valida.')
 
     # ---------------------------------------------------------------- B · Lote y DAG
     b0 = bloque('python -m ia_mlops.explotacion --corte 2011-12-10 --capacidad 0.1 --sin-guardar-fs\n')
